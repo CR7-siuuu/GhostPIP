@@ -11,7 +11,7 @@ const DEFAULT_ENGINE = {
   hotkeyErrors: [],
   protocolMismatch: false,
 };
-const MEDIA_ACTIONS = ["PLAY_PAUSE", "SEEK", "VOLUME"];
+const MEDIA_ACTIONS = ["PLAY_PAUSE", "SEEK", "SEEK_TO", "JUMP_LIVE", "VOLUME", "SET_VOLUME", "TOGGLE_MUTE"];
 
 let settingsQueue = Promise.resolve();
 let pipQueue = Promise.resolve();
@@ -27,6 +27,7 @@ let lastEngineJson = null;
 
 const lastFramesByTab = new Map();
 const lastSubtitlesByTab = new Map();
+const lastMediaStateByTab = new Map();
 const senderStreamPorts = new Map();
 let receiverPortSeq = 0;
 const receiverStreamPorts = new Map();
@@ -153,6 +154,8 @@ chrome.runtime.onConnect.addListener((port) => {
       } else if (msg.type === "SUBTITLE") {
         const text = typeof msg.text === "string" ? msg.text : "";
         lastSubtitlesByTab.set(sourceTabId, text);
+      } else if (msg.type === "MEDIA_STATE" && msg.state) {
+        lastMediaStateByTab.set(sourceTabId, msg.state);
       }
       if (msg.portId && receiverStreamPorts.has(msg.portId)) {
         try {
@@ -204,6 +207,12 @@ chrome.runtime.onConnect.addListener((port) => {
       if (cachedSub) {
         try {
           port.postMessage({ type: "SUBTITLE", text: cachedSub, sourceTabId: srcId });
+        } catch {}
+      }
+      const cachedMedia = lastMediaStateByTab.get(srcId);
+      if (cachedMedia) {
+        try {
+          port.postMessage({ type: "MEDIA_STATE", state: cachedMedia, sourceTabId: srcId });
         } catch {}
       }
     };
@@ -445,6 +454,7 @@ async function closePopupPipForSource(sourceTabId, { notifySource = false } = {}
   popupPipBySource.delete(sourceTabId);
   lastFramesByTab.delete(sourceTabId);
   lastSubtitlesByTab.delete(sourceTabId);
+  lastMediaStateByTab.delete(sourceTabId);
   if (info.popupWindowId != null) sourceByPopupWindow.delete(info.popupWindowId);
   if (info.popupTabId != null) sourceByPopupTab.delete(info.popupTabId);
   await persistPopupMaps();
@@ -824,11 +834,18 @@ chrome.windows?.onRemoved?.addListener(async (windowId) => {
   }
 });
 
+chrome.tabs.onUpdated?.addListener((tabId, changeInfo) => {
+  if (changeInfo?.mutedInfo && typeof changeInfo.mutedInfo.muted === "boolean") {
+    sendTab(tabId, { type: "TAB_MUTE_CHANGED", muted: Boolean(changeInfo.mutedInfo.muted) });
+  }
+});
+
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   await ready();
   forgetChatFramingTab(tabId);
   lastFramesByTab.delete(tabId);
   lastSubtitlesByTab.delete(tabId);
+  lastMediaStateByTab.delete(tabId);
   if (sourceByPopupTab.has(tabId)) {
     const srcId = sourceByPopupTab.get(tabId);
     await closePopupPipForSource(srcId, { notifySource: true });
@@ -863,14 +880,23 @@ function findMediaTargetTab(preferredTabId = null) {
   return findMuteTargetTab(preferredTabId);
 }
 
-async function executeMediaAction(action, { deltaSec = 0, deltaVolume = 0, tabId = null } = {}) {
+async function executeMediaAction(
+  action,
+  { deltaSec = 0, timeSec = null, deltaVolume = 0, volume = null, final = false, fromUi = false, tabId = null } = {},
+) {
   const { settings: rawSettings } = await chrome.storage.local.get("settings");
   const settings = GhostPiPSettings.merge(rawSettings);
-  if (!settings.enabled || !settings.media.enabled) return { ok: false };
+  if (!settings.enabled || (!fromUi && !settings.media.enabled)) return { ok: false };
   const tab = await findMediaTargetTab(tabId);
   if (!tab?.id) return { ok: false };
 
-  if (action === "VOLUME" && deltaVolume > 0 && tab.mutedInfo?.muted) {
+  const tabWasMuted = Boolean(tab.mutedInfo?.muted);
+  if (
+    tabWasMuted &&
+    ((action === "VOLUME" && deltaVolume > 0) ||
+      (action === "SET_VOLUME" && Number(volume) > 0) ||
+      action === "TOGGLE_MUTE")
+  ) {
     await chrome.tabs.update(tab.id, { muted: false }).catch(() => {});
   }
 
@@ -910,7 +936,11 @@ async function executeMediaAction(action, { deltaSec = 0, deltaVolume = 0, tabId
     type: "MEDIA_CONTROL",
     action,
     deltaSec,
+    timeSec,
     deltaVolume,
+    volume,
+    final,
+    tabWasMuted,
     handledSeekInMain,
   });
 
@@ -1022,10 +1052,18 @@ const handlers = {
     return {
       ...base,
       tabId: senderTabId,
+      tabMuted: Boolean(sender?.tab?.mutedInfo?.muted),
       engineConnected: Boolean(engine?.connected),
       peekActive: Boolean(enginePeekActive),
       ...getDocPipStatus(pip),
     };
+  },
+  async SET_TAB_MUTE({ muted = false, sourceTabId } = {}, sender) {
+    const targetTabId = await resolveTargetSourceTabId(sourceTabId, sender, true);
+    if (Number.isFinite(targetTabId)) {
+      await chrome.tabs.update(targetTabId, { muted: Boolean(muted) }).catch(() => {});
+    }
+    return { ok: true };
   },
   async FOCUS_SOURCE_TAB({ sourceTabId } = {}, sender) {
     const targetTabId = await resolveTargetSourceTabId(sourceTabId, sender, true);
@@ -1044,13 +1082,16 @@ const handlers = {
     }
     return { ok: true };
   },
-  async OPEN_POPUP_PIP({ width, height, ratio, chatUrl, showChat, subtitle } = {}, sender) {
+  async OPEN_POPUP_PIP({ width, height, ratio, chatUrl, showChat, subtitle, mediaState } = {}, sender) {
     const sourceTabId = sender?.tab?.id;
     if (!Number.isFinite(sourceTabId) || !chrome.windows?.create) return { ok: false };
     await ready();
     await closePopupPipForSource(sourceTabId, { notifySource: false });
     if (typeof subtitle === "string") {
       lastSubtitlesByTab.set(sourceTabId, subtitle);
+    }
+    if (mediaState && typeof mediaState === "object") {
+      lastMediaStateByTab.set(sourceTabId, mediaState);
     }
     const safeChatUrl = Protocol.isAllowedChatUrl(chatUrl) ? chatUrl : null;
     const w = Math.max(200, Math.round(Number(width) || 480));
@@ -1132,6 +1173,7 @@ const handlers = {
       ok: true,
       engineConnected: Boolean(engine?.connected),
       peekActive: Boolean(enginePeekActive),
+      tabMuted: Boolean(sender?.tab?.mutedInfo?.muted),
       multiPip: Object.keys(pip || {}).length > 1,
     };
   },
@@ -1229,12 +1271,19 @@ const handlers = {
     const fn = INTENTS[intent];
     return fn ? fn() : { ok: false };
   },
-  async MEDIA_ACTION({ action, deltaSec = 0, deltaVolume = 0, sourceTabId = null } = {}, sender) {
+  async MEDIA_ACTION(
+    { action, deltaSec = 0, timeSec = null, deltaVolume = 0, volume = null, final = false, fromUi = false, sourceTabId = null } = {},
+    sender,
+  ) {
     if (!MEDIA_ACTIONS.includes(action)) return { ok: false };
     const targetTabId = await resolveTargetSourceTabId(sourceTabId, sender);
     return executeMediaAction(action, {
       deltaSec: Number(deltaSec) || 0,
+      timeSec: Number.isFinite(Number(timeSec)) && timeSec !== null ? Number(timeSec) : null,
       deltaVolume: Number(deltaVolume) || 0,
+      volume: Number.isFinite(Number(volume)) && volume !== null ? Number(volume) : null,
+      final: Boolean(final),
+      fromUi: Boolean(fromUi),
       tabId: targetTabId,
     });
   },

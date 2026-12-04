@@ -3,8 +3,15 @@
 
   const Settings = globalThis.GhostPiPSettings;
   const Protocol = globalThis.GhostPiPProtocol;
+  const Controls = globalThis.GhostPiPControls;
   const { t, apply: applyI18n } = globalThis.GhostPiPI18n;
   applyI18n();
+
+  if (Controls?.CONTROLS_CSS) {
+    const ctrlStyle = document.createElement("style");
+    ctrlStyle.textContent = Controls.CONTROLS_CSS;
+    document.head.append(ctrlStyle);
+  }
 
   const {
     MIN_WIDTH: MIN_FLOAT_WIDTH,
@@ -41,6 +48,31 @@
   const pipHud = document.getElementById("pipHud");
   const pipSkipAd = document.getElementById("pipSkipAd");
   const pipBar = document.getElementById("pipBar");
+
+  const controls = Controls?.create?.(document, {
+    t,
+    isClickThrough: () => Boolean(settings.clickThrough),
+    onTogglePlay: () => {
+      send({ type: "MEDIA_ACTION", action: "PLAY_PAUSE", fromUi: true, sourceTabId });
+    },
+    onSeekStep: (sign) => {
+      const step = (settings.media?.seekSec || 5) * (sign < 0 ? -1 : 1);
+      send({ type: "MEDIA_ACTION", action: "SEEK", deltaSec: step, fromUi: true, sourceTabId });
+    },
+    onSeekTo: (target, { final } = {}) => {
+      send({ type: "MEDIA_ACTION", action: "SEEK_TO", timeSec: target, final: Boolean(final), fromUi: true, sourceTabId });
+    },
+    onJumpLive: () => {
+      send({ type: "MEDIA_ACTION", action: "JUMP_LIVE", fromUi: true, sourceTabId });
+    },
+    onToggleMute: () => {
+      send({ type: "MEDIA_ACTION", action: "TOGGLE_MUTE", fromUi: true, sourceTabId });
+    },
+    onSetVolume: (vol, { final } = {}) => {
+      send({ type: "MEDIA_ACTION", action: "SET_VOLUME", volume: vol, final: Boolean(final), fromUi: true, sourceTabId });
+    },
+  });
+  if (controls) stage.append(controls.el);
 
   stageCanvas.width = Math.max(1, Math.round(targetInitW));
   stageCanvas.height = Math.max(1, Math.round(targetInitH));
@@ -279,6 +311,7 @@
   function setClickThrough(enabled) {
     document.body.toggleAttribute("data-click-through", Boolean(enabled));
     if (enabled) pointerHovered = false;
+    controls?.syncClickThrough?.();
     syncHovered();
   }
 
@@ -425,9 +458,11 @@
       }
     },
   });
+  window.addEventListener("keydown", (e) => controls?.handleKeydown?.(e));
   window.addEventListener(
     "wheel",
     (e) => {
+      if (e.target?.closest?.(".pip-vol-wrap") && !HOLD[settings.hotkeys.hold]?.(e)) return;
       if (
         !engineConnected &&
         settings.enabled &&
@@ -592,6 +627,8 @@
           handleFrame(msg);
         } else if (msg.type === "SUBTITLE") {
           setSubtitle(msg.text);
+        } else if (msg.type === "MEDIA_STATE" && msg.state) {
+          controls?.update?.(msg.state);
         } else if (msg.type === "RTC_OFFER" && msg.sdp) {
           handleRtcOffer(msg.sdp);
         } else if (msg.type === "RTC_CANDIDATE" && rtcPeer && msg.candidate) {
@@ -719,6 +756,7 @@
 
       connectReceiver();
       requestFrame();
+      controls?.flashIntro?.();
 
       setTimeout(() => {
         if (!alive) return;
@@ -768,6 +806,7 @@
 
   window.addEventListener("pagehide", () => {
     alive = false;
+    controls?.destroy?.();
     clearInterval(rectSyncTimer);
     stopRtc();
     if (receiverPort) {

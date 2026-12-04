@@ -132,6 +132,40 @@
     return isVisibleElement(liveBadge);
   }
 
+  // CHZZK live time-machine (rewind) is a paid ("Cheat Key") feature. Allow live seeking only when
+  // CHZZK's own player has authenticated it and enabled its progress slider / timemachine_mode.
+  function hasChzzkLiveTimeMachine(video) {
+    try {
+      const root =
+        video?.closest?.(".chzzk_player") ||
+        video?.closest?.(".pzp-pc") ||
+        document.querySelector(".chzzk_player, .pzp-pc");
+      if (!root) return false;
+      if (root.matches?.(".is_preview") || root.closest?.(".is_preview")) return false;
+      const pzp = root.matches?.(".pzp-pc") ? root : root.querySelector(".pzp-pc");
+      if (
+        pzp?.classList?.contains("pzp-pc--beforeplay") ||
+        pzp?.classList?.contains("pzp-pc--ended") ||
+        pzp?.classList?.contains("pzp-pc--dialog") ||
+        pzp?.classList?.contains("pzp-pc--ad")
+      ) {
+        return false;
+      }
+      const inTimeMachine = Boolean(
+        root.classList?.contains("timemachine_mode") ||
+          root.closest?.(".timemachine_mode") ||
+          pzp?.classList?.contains("pzp-pc--seekable"),
+      );
+      if (!inTimeMachine) return false;
+      const slider = (pzp || root).querySelector(".pzp-pc__progress-slider, .pzp-pc-progress-slider");
+      if (!slider) return Boolean(root.classList?.contains("timemachine_mode") || root.closest?.(".timemachine_mode"));
+      const cs = getComputedStyle(slider);
+      return cs.display !== "none" && cs.visibility !== "hidden";
+    } catch {
+      return false;
+    }
+  }
+
   globalThis.GhostPiPHeuristics = Object.freeze({
     isAdSkipLabel,
     isAdSkipText: isAdSkipLabel,
@@ -142,5 +176,6 @@
     canSkipAd,
     triggerSkipAd,
     hasYouTubeLiveChat,
+    hasChzzkLiveTimeMachine,
   });
 })();

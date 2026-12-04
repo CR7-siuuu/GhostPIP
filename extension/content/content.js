@@ -47,6 +47,7 @@
     video: null,
     url: location.href,
     myTabId: null,
+    tabMuted: false,
     activeDocPipTabId: null,
     engineConnected: false,
     enginePeekActive: false,
@@ -356,6 +357,7 @@
     ctx.siteId = res.siteId;
     ctx.site = res.site;
     if (Number.isFinite(res.tabId)) ctx.myTabId = res.tabId;
+    ctx.tabMuted = Boolean(res.tabMuted);
     ctx.activeDocPipTabId = res.hasActiveDocPip ? (res.docPipTabId ?? null) : null;
     ctx.engineConnected = Boolean(res.engineConnected);
     ctx.enginePeekActive = Boolean(res.peekActive);
@@ -408,36 +410,81 @@
       current.engineStateChanged?.(ctx.engineConnected);
       return { ok: true };
     },
+    async TAB_MUTE_CHANGED(msg) {
+      ctx.tabMuted = Boolean(msg?.muted);
+      current.setTabMuted?.(ctx.tabMuted);
+      return { ok: true };
+    },
     async MEDIA_CONTROL(msg) {
       const video = current.video || findVideo();
       if (!video) return { ok: false };
       let hudText = "";
+      const clampSeekTarget = (target) => {
+        let minT = 0;
+        let maxT = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
+        if (video.seekable?.length > 0) {
+          const endT = video.seekable.end(video.seekable.length - 1);
+          if (endT > 0) {
+            minT = video.seekable.start(0);
+            maxT = endT;
+          }
+        }
+        return Math.max(minT, Math.min(maxT, target));
+      };
+      const allowSeekHere = () =>
+        Protocol.canSeekOnSite(ctx.siteId, location.hostname, location.pathname, {
+          chzzkLiveSeekable: Heuristics.hasChzzkLiveTimeMachine(video),
+        });
       if (msg?.action === "PLAY_PAUSE") {
-        if (video.paused) await video.play().catch(() => {});
+        if (video.paused || video.ended) await video.play().catch(() => {});
         else video.pause();
         hudText = video.paused ? "⏸" : "▶";
       } else if (msg?.action === "SEEK") {
+        if (!allowSeekHere()) return { ok: false };
         const deltaSec = Number(msg.deltaSec) || 0;
         if (!msg.handledSeekInMain) {
-          let minT = 0;
-          let maxT = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
-          if (video.seekable?.length > 0) {
-            const endT = video.seekable.end(video.seekable.length - 1);
-            if (endT > 0) {
-              minT = video.seekable.start(0);
-              maxT = endT;
-            }
-          }
-          video.currentTime = Math.max(minT, Math.min(maxT, (video.currentTime || 0) + deltaSec));
+          video.currentTime = clampSeekTarget((video.currentTime || 0) + deltaSec);
         }
         const signed = `${deltaSec > 0 ? "+" : ""}${deltaSec}`;
         hudText = t("mediaSeekSec", [signed]);
+      } else if (msg?.action === "SEEK_TO") {
+        if (!allowSeekHere()) return { ok: false };
+        const targetSec = Number(msg.timeSec);
+        if (!Number.isFinite(targetSec)) return { ok: false };
+        video.currentTime = clampSeekTarget(targetSec);
+      } else if (msg?.action === "JUMP_LIVE") {
+        if (!allowSeekHere()) return { ok: false };
+        if (video.seekable?.length > 0) {
+          const startT = video.seekable.start(0);
+          const endT = video.seekable.end(video.seekable.length - 1);
+          if (Number.isFinite(endT) && endT > startT) {
+            video.currentTime = Math.max(startT, endT - 0.5);
+          }
+        }
+        if (video.paused) await video.play().catch(() => {});
       } else if (msg?.action === "VOLUME") {
         const deltaVolume = Number(msg.deltaVolume) || 0;
         if (deltaVolume > 0 && video.muted) video.muted = false;
         const nextVol = Math.max(0, Math.min(1, Math.round(((video.volume ?? 1) + deltaVolume) * 100) / 100));
         video.volume = nextVol;
         hudText = t("hudVolume", [String(Math.round(nextVol * 100))]);
+      } else if (msg?.action === "SET_VOLUME") {
+        const nextVol = Math.max(0, Math.min(1, Math.round((Number(msg.volume) || 0) * 100) / 100));
+        video.volume = nextVol;
+        video.muted = nextVol <= 0.001;
+        if (msg.final) {
+          hudText = nextVol <= 0.001 ? t("mute") : t("hudVolume", [String(Math.round(nextVol * 100))]);
+        }
+      } else if (msg?.action === "TOGGLE_MUTE") {
+        const wasMuted = Boolean(msg.tabWasMuted || video.muted || (video.volume ?? 1) <= 0.001);
+        if (wasMuted) {
+          video.muted = false;
+          if ((video.volume ?? 1) <= 0.001) video.volume = 0.5;
+          hudText = t("hudVolume", [String(Math.round(video.volume * 100))]);
+        } else {
+          video.muted = true;
+          hudText = t("mute");
+        }
       } else {
         return { ok: false };
       }
@@ -447,6 +494,7 @@
         paused: video.paused,
         currentTime: video.currentTime,
         volume: video.volume,
+        muted: video.muted,
         hudText,
       };
     },

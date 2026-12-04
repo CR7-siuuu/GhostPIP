@@ -5,7 +5,7 @@
   const Subtitles = globalThis.GhostPiPSubtitles;
   const boostVideoSdp = Protocol.boostVideoSdp;
 
-  function createMediaSender(video, { onSubtitle, canSkipAd, triggerSkipAd, getChatUrl } = {}) {
+  function createMediaSender(video, { onSubtitle, canSkipAd, triggerSkipAd, getChatUrl, isLiveHint, allowSeek, getTabMuted } = {}) {
     const capCanvas = document.createElement("canvas");
     const capCtx = capCanvas.getContext("2d", { alpha: false });
     let alive = true;
@@ -16,7 +16,33 @@
     let keepAliveSink = null;
     let keepAliveTracks = [];
     let currentSubtitle = "";
+    let lastMediaSentAt = 0;
+    let lastMediaKey = "";
     const rtcPeers = new Map();
+
+    function getMediaState() {
+      return Protocol.readVideoMediaState(video, {
+        isLiveHint: Boolean(isLiveHint?.()),
+        allowSeek: allowSeek ? Boolean(allowSeek()) : true,
+        tabMuted: Boolean(getTabMuted?.()),
+      });
+    }
+
+    function pushMediaState(force = false, portId = null) {
+      if (!alive || !senderPort) return;
+      const now = performance.now();
+      if (!force && now - lastMediaSentAt < 220) return;
+      const state = getMediaState();
+      const key = `${state.paused ? 1 : 0}|${Math.round(state.currentTime * 4)}|${Math.round((state.duration ?? -1) * 2)}|${Math.round(state.seekEnd)}|${Math.round(state.volume * 100)}|${state.muted ? 1 : 0}|${state.isLive ? 1 : 0}`;
+      if (!force && key === lastMediaKey) return;
+      lastMediaSentAt = now;
+      lastMediaKey = key;
+      const msg = { type: "MEDIA_STATE", state };
+      if (portId) msg.portId = portId;
+      try {
+        senderPort.postMessage(msg);
+      } catch {}
+    }
 
     function stopRtcPeer(portId) {
       const entry = rtcPeers.get(portId);
@@ -121,6 +147,7 @@
           if (currentSubtitle) {
             senderPort.postMessage({ type: "SUBTITLE", text: currentSubtitle, portId });
           }
+          pushMediaState(true, portId);
         }
       } catch {}
     }
@@ -192,6 +219,7 @@
             port.postMessage({ type: "SUBTITLE", text: currentSubtitle });
           } catch {}
         }
+        pushMediaState(true);
       } catch {}
     }
 
@@ -216,13 +244,23 @@
           for (const pid of activePortIds) startRtcSender(pid);
         }
       });
+      pushMediaState(true);
     };
+    const onImmediateMediaEvent = () => pushMediaState(true);
+    const onProgressMediaEvent = () => pushMediaState(false);
+    const IMMEDIATE_EVENTS = ["play", "pause", "volumechange", "durationchange", "seeked", "loadedmetadata", "ended"];
+    const THROTTLED_EVENTS = ["timeupdate", "progress"];
+    for (const ev of IMMEDIATE_EVENTS) video.addEventListener(ev, onImmediateMediaEvent);
+    for (const ev of THROTTLED_EVENTS) video.addEventListener(ev, onProgressMediaEvent);
     video.addEventListener("loadeddata", onLoadedData);
     startKeepAlive();
     connectSender();
 
     const frameWarmTimer = setInterval(() => {
-      if (alive && senderPort && receiversActive) captureFrame(640);
+      if (alive && senderPort && receiversActive) {
+        captureFrame(640);
+        pushMediaState(false);
+      }
     }, 220);
 
     function querySource() {
@@ -238,6 +276,7 @@
         chatUrl: getChatUrl?.() ?? null,
         frame: snapshotFrame(640),
         subtitle: currentSubtitle,
+        mediaState: getMediaState(),
       };
     }
 
@@ -246,6 +285,8 @@
       alive = false;
       clearInterval(frameWarmTimer);
       subObs?.stop?.();
+      for (const ev of IMMEDIATE_EVENTS) video.removeEventListener(ev, onImmediateMediaEvent);
+      for (const ev of THROTTLED_EVENTS) video.removeEventListener(ev, onProgressMediaEvent);
       video.removeEventListener("loadeddata", onLoadedData);
       if (senderPort) {
         try {
@@ -261,6 +302,8 @@
       querySource,
       snapshotFrame,
       getSubtitle: () => currentSubtitle,
+      getMediaState,
+      pushMediaState: () => pushMediaState(true),
       stop,
     };
   }

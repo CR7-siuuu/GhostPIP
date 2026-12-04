@@ -24,6 +24,7 @@
   const CONTENT_JS = Object.freeze([
     "shared/settings.js",
     "shared/protocol.js",
+    "shared/pip-controls.js",
     "content/dodge.js",
     "content/subtitles.js",
     "content/heuristics.js",
@@ -302,6 +303,166 @@
     }
   }
 
+  function canSeekOnSite(siteId, hostname = "", pathname = "", { chzzkLiveSeekable = false } = {}) {
+    const host = String(hostname || "").toLowerCase();
+    const path = String(pathname || "");
+    if (siteId === "chzzk" || (host === "chzzk.naver.com" && path.startsWith("/live/"))) {
+      return Boolean(chzzkLiveSeekable);
+    }
+    if (siteId === "twitch") return false;
+    if ((siteId === "soop" && /^play\./i.test(host)) || /^play\.sooplive\.(com|co\.kr)$/i.test(host)) return false;
+    return true;
+  }
+
+  function formatMediaTime(sec) {
+    if (!Number.isFinite(sec)) return "0:00";
+    const neg = sec < 0;
+    const total = Math.floor(Math.abs(sec));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    const prefix = neg ? "-" : "";
+    if (h > 0) return `${prefix}${h}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    return `${prefix}${m}:${String(s).padStart(2, "0")}`;
+  }
+
+  function readVideoMediaState(video, { isLiveHint = false, allowSeek = true, tabMuted = false } = {}) {
+    const seekAllowed = Boolean(allowSeek);
+    if (!video) {
+      return {
+        paused: true,
+        ended: false,
+        currentTime: 0,
+        duration: null,
+        seekStart: 0,
+        seekEnd: 0,
+        bufferedEnd: 0,
+        isLive: Boolean(isLiveHint),
+        behindLiveSec: 0,
+        atLiveEdge: true,
+        canSeek: false,
+        hideSeekBar: !seekAllowed,
+        progress: isLiveHint ? 1 : 0,
+        bufferedRatio: isLiveHint ? 1 : 0,
+        volume: 1,
+        muted: Boolean(tabMuted),
+        tabMuted: Boolean(tabMuted),
+      };
+    }
+
+    const paused = Boolean(video.paused);
+    const ended = Boolean(video.ended);
+    const currentTime = Number.isFinite(video.currentTime) && video.currentTime >= 0 ? video.currentTime : 0;
+    const rawDuration = video.duration;
+    const finiteDuration = Number.isFinite(rawDuration) && rawDuration > 0 ? rawDuration : null;
+
+    let seekStart = 0;
+    let seekEnd = 0;
+    try {
+      const sk = video.seekable;
+      if (sk && sk.length > 0) {
+        const s0 = sk.start(0);
+        const e0 = sk.end(sk.length - 1);
+        if (Number.isFinite(s0) && Number.isFinite(e0) && e0 >= s0) {
+          seekStart = Math.max(0, s0);
+          seekEnd = Math.max(seekStart, e0);
+        }
+      }
+    } catch {}
+
+    let bufferedEnd = currentTime;
+    try {
+      const bf = video.buffered;
+      if (bf && bf.length > 0) {
+        for (let i = 0; i < bf.length; i++) {
+          const bs = bf.start(i);
+          const be = bf.end(i);
+          if (Number.isFinite(bs) && Number.isFinite(be) && currentTime >= bs - 0.5 && currentTime <= be + 0.5) {
+            bufferedEnd = Math.max(bufferedEnd, be);
+          }
+        }
+        const lastEnd = bf.end(bf.length - 1);
+        if (Number.isFinite(lastEnd) && bufferedEnd <= currentTime) {
+          bufferedEnd = Math.max(currentTime, lastEnd);
+        }
+      }
+    } catch {}
+
+    const isLive = Boolean(!finiteDuration || isLiveHint);
+    const volume = Number.isFinite(video.volume) ? Math.min(1, Math.max(0, video.volume)) : 1;
+    const muted = Boolean(video.muted || tabMuted || volume <= 0.001);
+
+    if (isLive) {
+      const effEnd = Math.max(seekEnd, finiteDuration ?? 0, currentTime);
+      const effStart = Math.min(seekStart, effEnd);
+      const span = effEnd - effStart;
+      const canSeek = seekAllowed && span > 15;
+      const behindLiveSec = canSeek ? Math.max(0, effEnd - currentTime) : 0;
+      const atLiveEdge = !canSeek || behindLiveSec <= 12;
+      const progress = canSeek ? Math.min(1, Math.max(0, (currentTime - effStart) / span)) : 1;
+      const bufferedRatio = canSeek
+        ? Math.min(1, Math.max(progress, (Math.max(bufferedEnd, currentTime) - effStart) / span))
+        : 1;
+      return {
+        paused,
+        ended,
+        currentTime,
+        duration: null,
+        seekStart: effStart,
+        seekEnd: effEnd,
+        bufferedEnd,
+        isLive: true,
+        behindLiveSec,
+        atLiveEdge,
+        canSeek,
+        hideSeekBar: !seekAllowed,
+        progress,
+        bufferedRatio,
+        volume,
+        muted,
+        tabMuted: Boolean(tabMuted),
+      };
+    }
+
+    const duration = finiteDuration;
+    const clampedCur = Math.min(duration, Math.max(0, currentTime));
+    const progress = Math.min(1, Math.max(0, clampedCur / duration));
+    const bufferedRatio = Math.min(1, Math.max(progress, Math.max(0, bufferedEnd) / duration));
+    return {
+      paused,
+      ended,
+      currentTime: clampedCur,
+      duration,
+      seekStart: 0,
+      seekEnd: duration,
+      bufferedEnd,
+      isLive: false,
+      behindLiveSec: 0,
+      atLiveEdge: false,
+      canSeek: seekAllowed,
+      hideSeekBar: !seekAllowed,
+      progress,
+      bufferedRatio,
+      volume,
+      muted,
+      tabMuted: Boolean(tabMuted),
+    };
+  }
+
+  function seekTimeFromRatio(state, ratio) {
+    if (!state || !state.canSeek) return null;
+    const r = Math.min(1, Math.max(0, Number(ratio)));
+    if (!Number.isFinite(r)) return null;
+    if (state.isLive) {
+      const span = (state.seekEnd ?? 0) - (state.seekStart ?? 0);
+      if (span <= 0) return null;
+      if (r >= 0.99) return Math.max(state.seekStart, state.seekEnd - 0.5);
+      return state.seekStart + r * span;
+    }
+    if (!Number.isFinite(state.duration) || state.duration <= 0) return null;
+    return r * state.duration;
+  }
+
   globalThis.GhostPiPProtocol = Object.freeze({
     PIP_KINDS,
     CHAT_FRAME_REGEX,
@@ -333,5 +494,9 @@
     isBottomEdgeChatResize,
     computeResizeRect,
     moveWindowWithinScreen,
+    canSeekOnSite,
+    formatMediaTime,
+    readVideoMediaState,
+    seekTimeFromRatio,
   });
 })();

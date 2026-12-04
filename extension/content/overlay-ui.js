@@ -2,6 +2,7 @@
   "use strict";
 
   const Protocol = globalThis.GhostPiPProtocol;
+  const Controls = globalThis.GhostPiPControls;
   const MIN_FLOAT_HEIGHT = Protocol?.LAYOUT?.MIN_HEIGHT ?? 90;
   const PIP_CHAT_HEIGHT = Protocol?.LAYOUT?.PIP_CHAT_HEIGHT ?? 420;
 
@@ -45,12 +46,14 @@
       text-shadow: -1.5px -1.5px 0 rgba(0, 0, 0, 0.96), 1.5px -1.5px 0 rgba(0, 0, 0, 0.96), -1.5px 1.5px 0 rgba(0, 0, 0, 0.96), 1.5px 1.5px 0 rgba(0, 0, 0, 0.96), 0 -1.5px 0 rgba(0, 0, 0, 0.96), 0 1.5px 0 rgba(0, 0, 0, 0.96), -1.5px 0 0 rgba(0, 0, 0, 0.96), 1.5px 0 0 rgba(0, 0, 0, 0.96), 0 2px 6px rgba(0, 0, 0, 0.85);
       box-sizing: border-box; }
     .pip-subtitles[hidden] { display: none !important; }
-    .pip-bar { position: absolute; bottom: 14px; left: 50%; z-index: 12; opacity: 0; pointer-events: auto;
+    .pip-bar { position: absolute; top: 10px; left: 50%; z-index: 13; opacity: 0; pointer-events: none;
       transform: translateX(-50%); transition: opacity 0.14s ease; }
-    .pip-bar button { padding: 7px 14px; font-size: 12.5px; pointer-events: auto; }
+    .pip-bar button { padding: 5px 11px; font-size: 11.5px; pointer-events: auto; }
     .pip-bar button[hidden] { display: none !important; }
     body:not([data-click-through]):hover .pip-bar,
-    body[data-hovered] .pip-bar { opacity: 1; pointer-events: auto; }
+    body[data-hovered] .pip-bar,
+    body[data-controls-open] .pip-bar,
+    body:not([data-click-through])[data-paused] .pip-bar { opacity: 1; pointer-events: auto; }
     .pip-handle { position: fixed; z-index: 11; pointer-events: none; opacity: 0; transition: opacity 0.16s ease; }
     body:not([data-click-through]):hover .pip-handle,
     body[data-hovered] .pip-handle,
@@ -78,7 +81,7 @@
     .pip-handle.ne::after { top: 3px; right: 3px; }
     .pip-handle.sw::after { bottom: 3px; left: 3px; }
     .pip-handle.se::after { bottom: 3px; right: 3px; }
-    .pip-skip-ad { position: absolute; right: 12px; bottom: 12px; z-index: 12; opacity: 0; pointer-events: none;
+    .pip-skip-ad { position: absolute; right: 12px; bottom: 64px; z-index: 13; opacity: 0; pointer-events: none;
       display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.92); border: 1.5px solid rgba(56, 189, 248, 0.78);
       color: #f8fafc; font: 700 11.5px/1 "Pretendard", system-ui, "Malgun Gothic", sans-serif;
@@ -86,10 +89,11 @@
     .pip-skip-ad[hidden] { display: none !important; }
     body:not([data-click-through]) .pip-skip-ad,
     body[data-hovered] .pip-skip-ad { opacity: 1; pointer-events: auto; }
-    .pip-hud { position: absolute; top: 8px; left: 8px; z-index: 10; padding: 4px 8px; border-radius: 5px; pointer-events: none;
+    .pip-hud { position: absolute; top: 14px; left: 18px; z-index: 15; padding: 4px 8px; border-radius: 5px; pointer-events: none;
       background: rgba(18, 18, 22, 0.85); color: #fff; font: 600 12px/1 system-ui, "Malgun Gothic", sans-serif;
       opacity: 0; transition: opacity 0.15s ease-out; }
-    .pip-hud[data-show] { opacity: 1; }`;
+    .pip-hud[data-show] { opacity: 1; }
+    ${Controls?.CONTROLS_CSS ?? ""}`;
 
   const t = (key, subs) => {
     try {

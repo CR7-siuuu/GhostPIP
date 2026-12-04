@@ -2,6 +2,8 @@
   "use strict";
 
   const Protocol = globalThis.GhostPiPProtocol;
+  const Controls = globalThis.GhostPiPControls;
+  const Heuristics = globalThis.GhostPiPHeuristics;
   const Settings = globalThis.GhostPiPSettings;
   const Subtitles = globalThis.GhostPiPSubtitles;
   const OverlayUI = globalThis.GhostPiPOverlayUI;
@@ -30,13 +32,55 @@
 
   const HOLD = Settings.HOLD_MATCH;
   const resizeDocPipWindow = Protocol.resizePipWindow;
+  const MEDIA_EVENTS = [
+    "play",
+    "pause",
+    "timeupdate",
+    "durationchange",
+    "volumechange",
+    "progress",
+    "seeking",
+    "seeked",
+    "loadedmetadata",
+    "ended",
+  ];
+
+  function detectIsLiveStream(ctx, chatUrl) {
+    if (chatUrl) return true;
+    if (ctx?.siteId === "chzzk" || ctx?.siteId === "twitch") return true;
+    if (ctx?.siteId === "soop" && /^play\./i.test(location.hostname)) return true;
+    if (ctx?.siteId === "youtube") {
+      try {
+        const badge = document.querySelector(".ytp-live-badge");
+        if (badge && getComputedStyle(badge).display !== "none" && badge.getBoundingClientRect().width > 0) {
+          return true;
+        }
+      } catch {}
+    }
+    return false;
+  }
 
   function buildPipDocument(
     win,
     stream,
     chatUrl,
     showChat,
-    { ctx, persistLayout, onClosePip, onToggleChat, onResizeChat, onSkipAd, isClickThrough, isHoldEvent } = {},
+    {
+      ctx,
+      persistLayout,
+      onClosePip,
+      onToggleChat,
+      onResizeChat,
+      onSkipAd,
+      onTogglePlay,
+      onSeekStep,
+      onSeekTo,
+      onJumpLive,
+      onToggleMute,
+      onSetVolume,
+      isClickThrough,
+      isHoldEvent,
+    } = {},
   ) {
     const doc = win.document;
     const style = doc.createElement("style");
@@ -119,7 +163,17 @@
         pipBar.append(btn);
       }
     }
-    stage.append(mirror, pipSubtitles, pipHud, pipSkipAd, pipBar);
+    const controls = Controls?.create?.(doc, {
+      t,
+      isClickThrough,
+      onTogglePlay,
+      onSeekStep,
+      onSeekTo,
+      onJumpLive,
+      onToggleMute,
+      onSetVolume,
+    });
+    stage.append(mirror, pipSubtitles, pipHud, pipSkipAd, pipBar, ...(controls ? [controls.el] : []));
     doc.body.append(stage, ...handles);
 
     let engineHovered = false;
@@ -344,6 +398,7 @@
     function setClickThrough(enabled) {
       doc.body.toggleAttribute("data-click-through", Boolean(enabled));
       if (enabled) pointerHovered = false;
+      controls?.syncClickThrough?.();
       syncHovered();
     }
 
@@ -367,6 +422,7 @@
       mirror,
       pipHud,
       pipSubtitles,
+      controls,
       syncChat,
       setFeatureEnabled,
       toggleChatOpen,
@@ -398,6 +454,7 @@
     let mirror = null;
     let pipHud = null;
     let pipSubtitles = null;
+    let controls = null;
     let setFeatureEnabled = null;
     let toggleChatOpen = null;
     let setHovered = null;
@@ -408,8 +465,46 @@
     let hudTimer = null;
     let rectSyncTimer = null;
     let adPollTimer = null;
+    let mediaSyncTimer = null;
     let engineConnected = Boolean(ctx.engineConnected);
     let latestSubtitle = "";
+
+    function isSeekAllowed() {
+      return Protocol.canSeekOnSite(ctx.siteId, location.hostname, location.pathname, {
+        chzzkLiveSeekable: Heuristics?.hasChzzkLiveTimeMachine?.(video),
+      });
+    }
+
+    function readMediaState() {
+      return Protocol.readVideoMediaState(video, {
+        isLiveHint: detectIsLiveStream(ctx, chatUrl),
+        allowSeek: isSeekAllowed(),
+        tabMuted: Boolean(ctx.tabMuted),
+      });
+    }
+
+    function syncMediaState() {
+      controls?.update?.(readMediaState());
+    }
+
+    function seekVideoTo(target) {
+      if (!Number.isFinite(target)) return;
+      let minT = 0;
+      let maxT = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
+      try {
+        if (video.seekable?.length > 0) {
+          const s0 = video.seekable.start(0);
+          const e0 = video.seekable.end(video.seekable.length - 1);
+          if (Number.isFinite(s0) && Number.isFinite(e0) && e0 > s0) {
+            minT = s0;
+            maxT = e0;
+          }
+        }
+      } catch {}
+      try {
+        video.currentTime = Math.max(minT, Math.min(maxT, target));
+      } catch {}
+    }
 
     const subObs = Subtitles?.observe?.(
       () => video,
@@ -483,12 +578,73 @@
           triggerSkipAd(video);
           setSkipAdVisible?.(canSkipAd(video));
         },
+        onTogglePlay: () => {
+          if (video.paused || video.ended) {
+            video.play().catch(() => {});
+            showHud("▶");
+          } else {
+            video.pause();
+            showHud("⏸");
+          }
+          syncMediaState();
+        },
+        onSeekStep: (sign) => {
+          if (!isSeekAllowed()) return;
+          const step = (ctx.settings.media?.seekSec || 5) * (sign < 0 ? -1 : 1);
+          seekVideoTo((video.currentTime || 0) + step);
+          showHud(t("mediaSeekSec", [`${step > 0 ? "+" : ""}${step}`]));
+          syncMediaState();
+        },
+        onSeekTo: (target) => {
+          if (!isSeekAllowed()) return;
+          seekVideoTo(target);
+          syncMediaState();
+        },
+        onJumpLive: () => {
+          if (!isSeekAllowed()) return;
+          const st = readMediaState();
+          if (st.seekEnd > st.seekStart) {
+            seekVideoTo(Math.max(st.seekStart, st.seekEnd - 0.5));
+          }
+          if (video.paused) video.play().catch(() => {});
+          syncMediaState();
+        },
+        onToggleMute: () => {
+          const isMutedNow = Boolean(video.muted || ctx.tabMuted || video.volume <= 0.001);
+          if (isMutedNow) {
+            video.muted = false;
+            if (video.volume <= 0.001) video.volume = 0.5;
+            if (ctx.tabMuted) {
+              ctx.tabMuted = false;
+              send({ type: "SET_TAB_MUTE", muted: false, sourceTabId: ctx.myTabId });
+            }
+            showHud(t("hudVolume", [String(Math.round(video.volume * 100))]));
+          } else {
+            video.muted = true;
+            showHud(t("mute"));
+          }
+          syncMediaState();
+        },
+        onSetVolume: (vol, { final } = {}) => {
+          const clamped = Math.max(0, Math.min(1, Math.round(vol * 100) / 100));
+          video.volume = clamped;
+          video.muted = clamped <= 0.001;
+          if (clamped > 0 && ctx.tabMuted) {
+            ctx.tabMuted = false;
+            send({ type: "SET_TAB_MUTE", muted: false, sourceTabId: ctx.myTabId });
+          }
+          if (final) {
+            showHud(clamped <= 0.001 ? t("mute") : t("hudVolume", [String(Math.round(clamped * 100))]));
+          }
+          syncMediaState();
+        },
         isClickThrough: () => Boolean(ctx.settings.clickThrough),
         isHoldEvent: (e) => Boolean(HOLD[ctx.settings.hotkeys.hold]?.(e)),
       });
       mirror = built.mirror;
       pipHud = built.pipHud;
       pipSubtitles = built.pipSubtitles;
+      controls = built.controls;
       setFeatureEnabled = built.setFeatureEnabled;
       toggleChatOpen = built.toggleChatOpen;
       setHovered = built.setHovered;
@@ -498,11 +654,20 @@
       setChatOpacity = built.setChatOpacity;
       setSubtitle(latestSubtitle);
       setSkipAdVisible(canSkipAd(video));
+      syncMediaState();
+      controls?.flashIntro?.();
       syncPipOpacity(false);
+      for (const ev of MEDIA_EVENTS) {
+        video.addEventListener(ev, syncMediaState, { signal: ac.signal });
+      }
+      mediaSyncTimer = setInterval(() => {
+        if (!ac.signal.aborted && !w.closed) syncMediaState();
+      }, 250);
       adPollTimer = setInterval(() => {
         if (!ac.signal.aborted && !w.closed) setSkipAdVisible?.(canSkipAd(video));
       }, 400);
       w.addEventListener("pagehide", leave, { signal: ac.signal });
+      w.addEventListener("keydown", (e) => controls?.handleKeydown?.(e), { signal: ac.signal });
       attachPeekAndShortcutListeners(w, ac.signal, ctx.myTabId, {
         onHoldKey: (hovered) => setHovered?.(hovered),
       });
@@ -559,6 +724,10 @@
           ctx.engineConnected = engineConnected;
           if (typeof res?.peekActive === "boolean") {
             ctx.enginePeekActive = res.peekActive;
+          }
+          if (typeof res?.tabMuted === "boolean") {
+            ctx.tabMuted = res.tabMuted;
+            syncMediaState();
           }
           syncPipOpacity(false);
           if (!engineConnected && !res?.multiPip && ctx.layout.pipPos) {
@@ -627,12 +796,18 @@
       setHovered: (hovered) => {
         setHovered?.(hovered);
       },
+      setTabMuted: (muted) => {
+        ctx.tabMuted = Boolean(muted);
+        syncMediaState();
+      },
       exit() {
         ac.abort();
+        controls?.destroy?.();
         subObs?.stop?.();
         clearTimeout(hudTimer);
         clearInterval(rectSyncTimer);
         clearInterval(adPollTimer);
+        clearInterval(mediaSyncTimer);
         video.classList.remove(DOCPIP_SOURCE_CLASS);
         if (!originalHasClass && !video.getAttribute("class")) video.removeAttribute("class");
         for (const tr of stream.getTracks()) tr.stop();
@@ -653,6 +828,12 @@
       canSkipAd,
       triggerSkipAd,
       getChatUrl: () => chatUrlFor(ctx.site),
+      isLiveHint: () => detectIsLiveStream(ctx, chatUrl),
+      allowSeek: () =>
+        Protocol.canSeekOnSite(ctx.siteId, location.hostname, location.pathname, {
+          chzzkLiveSeekable: Heuristics?.hasChzzkLiveTimeMachine?.(video),
+        }),
+      getTabMuted: () => Boolean(ctx.tabMuted),
     });
 
     send({
@@ -663,6 +844,7 @@
       chatUrl,
       showChat,
       subtitle: mediaSender.getSubtitle(),
+      mediaState: mediaSender.getMediaState?.() ?? null,
     }).then((res) => {
       if (!closed && !res?.ok) {
         leave();
@@ -673,6 +855,10 @@
       video,
       connectSender: mediaSender.connectSender,
       querySource: mediaSender.querySource,
+      setTabMuted: (muted) => {
+        ctx.tabMuted = Boolean(muted);
+        mediaSender.pushMediaState?.();
+      },
       exit() {
         if (closed) return;
         closed = true;

@@ -225,3 +225,109 @@ test("isBottomEdgeChatResize, computeResizeRect, resizePipWindow, and moveWindow
   assert.equal(win.screenX, 1920 - 480);
   assert.equal(win.screenY, 0);
 });
+
+test("formatMediaTime formats seconds, minutes, hours, negatives, and non-finite inputs", () => {
+  assert.equal(P.formatMediaTime(0), "0:00");
+  assert.equal(P.formatMediaTime(5.9), "0:05");
+  assert.equal(P.formatMediaTime(125), "2:05");
+  assert.equal(P.formatMediaTime(3661), "1:01:01");
+  assert.equal(P.formatMediaTime(-95), "-1:35");
+  assert.equal(P.formatMediaTime(NaN), "0:00");
+  assert.equal(P.formatMediaTime(Infinity), "0:00");
+});
+
+test("readVideoMediaState and seekTimeFromRatio handle VOD, live, live DVR, and mute states", () => {
+  const mkRange = (pairs) => ({
+    length: pairs.length,
+    start: (i) => pairs[i][0],
+    end: (i) => pairs[i][1],
+  });
+
+  // VOD video
+  const vod = P.readVideoMediaState({
+    paused: false,
+    ended: false,
+    currentTime: 30,
+    duration: 120,
+    volume: 0.75,
+    muted: false,
+    seekable: mkRange([[0, 120]]),
+    buffered: mkRange([[0, 60]]),
+  });
+  assert.equal(vod.isLive, false);
+  assert.equal(vod.canSeek, true);
+  assert.equal(vod.progress, 0.25);
+  assert.equal(vod.bufferedRatio, 0.5);
+  assert.equal(vod.muted, false);
+  assert.equal(P.seekTimeFromRatio(vod, 0.5), 60);
+
+  // Pure live stream without DVR
+  const pureLive = P.readVideoMediaState({
+    paused: false,
+    ended: false,
+    currentTime: 500,
+    duration: Infinity,
+    volume: 1,
+    muted: false,
+    seekable: mkRange([[495, 502]]),
+    buffered: mkRange([[498, 502]]),
+  });
+  assert.equal(pureLive.isLive, true);
+  assert.equal(pureLive.canSeek, false);
+  assert.equal(pureLive.atLiveEdge, true);
+  assert.equal(pureLive.progress, 1);
+  assert.equal(P.seekTimeFromRatio(pureLive, 0.5), null);
+
+  // Live DVR stream behind live edge + tab muted
+  const dvrLive = P.readVideoMediaState(
+    {
+      paused: false,
+      ended: false,
+      currentTime: 200,
+      duration: 400,
+      volume: 0.8,
+      muted: false,
+      seekable: mkRange([[100, 400]]),
+      buffered: mkRange([[100, 350]]),
+    },
+    { isLiveHint: true, tabMuted: true },
+  );
+  assert.equal(dvrLive.isLive, true);
+  assert.equal(dvrLive.canSeek, true);
+  assert.equal(dvrLive.atLiveEdge, false);
+  assert.equal(dvrLive.behindLiveSec, 200);
+  assert.equal(dvrLive.muted, true);
+  assert.ok(Math.abs(dvrLive.progress - 1 / 3) < 1e-6);
+  assert.equal(P.seekTimeFromRatio(dvrLive, 0.5), 250);
+  assert.equal(P.seekTimeFromRatio(dvrLive, 1), 399.5);
+
+  // Paywalled/live-restricted sites (e.g. CHZZK live) hide seekbar and forbid seeking unless CHZZK's own time-machine UI is active
+  assert.equal(P.canSeekOnSite("chzzk", "chzzk.naver.com", "/live/abc"), false);
+  assert.equal(P.canSeekOnSite("chzzk", "chzzk.naver.com", "/live/abc", { chzzkLiveSeekable: true }), true);
+  assert.equal(P.canSeekOnSite("generic", "chzzk.naver.com", "/live/abc"), false);
+  assert.equal(P.canSeekOnSite("generic", "chzzk.naver.com", "/live/abc", { chzzkLiveSeekable: true }), true);
+  assert.equal(P.canSeekOnSite("chzzkVod", "chzzk.naver.com", "/video/123"), true);
+  assert.equal(P.canSeekOnSite("twitch", "www.twitch.tv", "/channel"), false);
+  assert.equal(P.canSeekOnSite("twitchVod", "www.twitch.tv", "/videos/123"), true);
+  assert.equal(P.canSeekOnSite("soop", "play.sooplive.co.kr", "/x/1"), false);
+  assert.equal(P.canSeekOnSite("soop", "vod.sooplive.co.kr", "/player/1"), true);
+  assert.equal(P.canSeekOnSite("youtube", "www.youtube.com", "/watch"), true);
+
+  const restrictedLive = P.readVideoMediaState(
+    {
+      paused: false,
+      ended: false,
+      currentTime: 200,
+      duration: 400,
+      volume: 1,
+      muted: false,
+      seekable: mkRange([[0, 400]]),
+      buffered: mkRange([[0, 400]]),
+    },
+    { isLiveHint: true, allowSeek: false },
+  );
+  assert.equal(restrictedLive.isLive, true);
+  assert.equal(restrictedLive.canSeek, false);
+  assert.equal(restrictedLive.hideSeekBar, true);
+  assert.equal(P.seekTimeFromRatio(restrictedLive, 0.5), null);
+});
