@@ -227,10 +227,16 @@
     "message": "Pak <code>GhostPiP-Full-Package.zip</code> (of <code>GhostPiP-Engine-win-x64.zip</code>) uit."
   },
   "guideStep2b": {
-    "message": "Dubbelklik op <code>engine\\install.bat</code>. Geen beheerdersrechten nodig."
+    "message": "Dubbelklik op <code>install.bat</code>. Geen beheerdersrechten nodig."
   },
   "guideStep2c": {
     "message": "Je bent klaar als de status rechtsboven op deze pagina verandert in <b>Engine verbonden</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Engine downloaden (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Bekijken op GitHub"
   },
   "guideRetry": {
     "message": "Verbinding opnieuw controleren"

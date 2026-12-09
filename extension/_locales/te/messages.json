@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (లేదా <code>GhostPiP-Engine-win-x64.zip</code>)ను అన్‌జిప్ చేయండి."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code>ను డబుల్-క్లిక్ చేయండి. అడ్మినిస్ట్రేటర్ హక్కులు అవసరం లేదు."
+    "message": "<code>install.bat</code>ను డబుల్-క్లిక్ చేయండి. అడ్మినిస్ట్రేటర్ హక్కులు అవసరం లేదు."
   },
   "guideStep2c": {
     "message": "ఈ పేజీ ఎగువ కుడివైపున ఉన్న స్థితి <b>ఇంజిన్ కనెక్ట్ అయింది</b>గా మారితే పూర్తయినట్లే."
+  },
+  "guideDownloadEngine": {
+    "message": "ఇంజిన్‌ను డౌన్‌లోడ్ చేయండి (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHubలో చూడండి"
   },
   "guideRetry": {
     "message": "కనెక్షన్‌ను మళ్లీ తనిఖీ చేయి"

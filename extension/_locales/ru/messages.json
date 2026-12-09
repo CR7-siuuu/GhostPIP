@@ -227,10 +227,16 @@
     "message": "Распакуйте <code>GhostPiP-Full-Package.zip</code> (или <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Дважды щёлкните <code>engine\\install.bat</code>. Права администратора не нужны."
+    "message": "Дважды щёлкните <code>install.bat</code>. Права администратора не нужны."
   },
   "guideStep2c": {
     "message": "Готово, когда статус в правом верхнем углу этой страницы сменится на <b>Движок подключён</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Скачать движок (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Посмотреть на GitHub"
   },
   "guideRetry": {
     "message": "Проверить подключение снова"

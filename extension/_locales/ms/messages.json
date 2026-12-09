@@ -227,10 +227,16 @@
     "message": "Nyahzip <code>GhostPiP-Full-Package.zip</code> (atau <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Klik dua kali <code>engine\\install.bat</code>. Hak pentadbir tidak diperlukan."
+    "message": "Klik dua kali <code>install.bat</code>. Hak pentadbir tidak diperlukan."
   },
   "guideStep2c": {
     "message": "Selesai apabila status di bahagian atas kanan halaman ini bertukar kepada <b>Enjin disambungkan</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Muat turun enjin (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Lihat di GitHub"
   },
   "guideRetry": {
     "message": "Semak sambungan semula"

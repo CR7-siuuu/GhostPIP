@@ -782,8 +782,7 @@ function reinjectContentScripts() {
 }
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
-  // Only store installs carry update_url; unpacked/dev installs (and test runs) skip onboarding.
-  if (reason === "install" && chrome.runtime.getManifest().update_url) {
+  if (reason === "install") {
     chrome.tabs.create({ url: chrome.runtime.getURL("guide/guide.html") }).catch(() => {});
   }
   updateSettings((s) => ({ ok: true, settings: s }));

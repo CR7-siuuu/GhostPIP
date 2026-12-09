@@ -227,10 +227,16 @@
     "message": "Giải nén <code>GhostPiP-Full-Package.zip</code> (hoặc <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Nhấp đúp vào <code>engine\\install.bat</code>. Không cần quyền quản trị viên."
+    "message": "Nhấp đúp vào <code>install.bat</code>. Không cần quyền quản trị viên."
   },
   "guideStep2c": {
     "message": "Hoàn tất khi trạng thái ở góc trên bên phải trang này chuyển thành <b>Đã kết nối engine</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Tải xuống bộ máy xử lý (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Xem trên GitHub"
   },
   "guideRetry": {
     "message": "Kiểm tra lại kết nối"

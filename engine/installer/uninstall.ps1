@@ -28,6 +28,11 @@ foreach ($RegKey in $RegistryKeys) {
 
 if (Test-Path -LiteralPath $InstallDir) {
     Start-Sleep -Milliseconds 200
+    $CurrentDir = (Get-Location).Path.TrimEnd('\')
+    $InstallRoot = $InstallDir.TrimEnd('\')
+    if ($CurrentDir -eq $InstallRoot -or $CurrentDir.StartsWith("$InstallRoot\", [StringComparison]::OrdinalIgnoreCase)) {
+        Set-Location -LiteralPath $env:TEMP
+    }
     Remove-Item -LiteralPath $InstallDir -Recurse -Force
 }
 

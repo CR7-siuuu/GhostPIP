@@ -231,10 +231,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (या <code>GhostPiP-Engine-win-x64.zip</code>) को अनज़िप करें।"
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> पर डबल-क्लिक करें। एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं है।"
+    "message": "<code>install.bat</code> पर डबल-क्लिक करें। एडमिनिस्ट्रेटर अधिकारों की ज़रूरत नहीं है।"
   },
   "guideStep2c": {
     "message": "जब इस पेज के ऊपर दाईं ओर का स्टेटस <b>इंजन कनेक्ट है</b> में बदल जाए, तो काम पूरा हो गया।"
+  },
+  "guideDownloadEngine": {
+    "message": "इंजन डाउनलोड करें (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub पर देखें"
   },
   "guideRetry": {
     "message": "कनेक्शन फिर से जांचें"

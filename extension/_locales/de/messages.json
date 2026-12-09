@@ -227,10 +227,16 @@
     "message": "Entpacken Sie <code>GhostPiP-Full-Package.zip</code> (oder <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Doppelklicken Sie auf <code>engine\\install.bat</code>. Keine Administratorrechte erforderlich."
+    "message": "Doppelklicken Sie auf <code>install.bat</code>. Keine Administratorrechte erforderlich."
   },
   "guideStep2c": {
     "message": "Fertig, sobald der Status oben rechts auf dieser Seite zu <b>Engine verbunden</b> wechselt."
+  },
+  "guideDownloadEngine": {
+    "message": "Engine herunterladen (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Auf GitHub ansehen"
   },
   "guideRetry": {
     "message": "Verbindung erneut prüfen"

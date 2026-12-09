@@ -227,10 +227,16 @@
     "message": "Dezarhivează <code>GhostPiP-Full-Package.zip</code> (sau <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dă dublu clic pe <code>engine\\install.bat</code>. Nu sunt necesare drepturi de administrator."
+    "message": "Dă dublu clic pe <code>install.bat</code>. Nu sunt necesare drepturi de administrator."
   },
   "guideStep2c": {
     "message": "Ai terminat când starea din dreapta sus a acestei pagini se schimbă în <b>Motor conectat</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Descarcă motorul (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Vezi pe GitHub"
   },
   "guideRetry": {
     "message": "Verifică din nou conexiunea"

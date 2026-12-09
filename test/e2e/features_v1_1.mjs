@@ -5,6 +5,7 @@ import http from "node:http";
 import path from "node:path";
 import vm from "node:vm";
 import puppeteer from "puppeteer-core";
+import { dismissOnboardingTab } from "./onboarding.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, "test/e2e/out");
@@ -312,6 +313,7 @@ const browser = await puppeteer.launch({
 
 try {
   const extId = await browser.installExtension(path.join(ROOT, "extension"));
+  await dismissOnboardingTab(browser, extId);
   const swTarget = await browser.waitForTarget(
     (t) => t.type() === "service_worker" && t.url().startsWith(`chrome-extension://${extId}/`),
     { timeout: 10000 },

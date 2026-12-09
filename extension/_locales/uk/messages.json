@@ -227,10 +227,16 @@
     "message": "Розпакуйте <code>GhostPiP-Full-Package.zip</code> (або <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Двічі клацніть <code>engine\\install.bat</code>. Права адміністратора не потрібні."
+    "message": "Двічі клацніть <code>install.bat</code>. Права адміністратора не потрібні."
   },
   "guideStep2c": {
     "message": "Готово, коли статус у правому верхньому куті цієї сторінки зміниться на <b>Рушій підключено</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Завантажити рушій (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Переглянути на GitHub"
   },
   "guideRetry": {
     "message": "Перевірити підключення ще раз"

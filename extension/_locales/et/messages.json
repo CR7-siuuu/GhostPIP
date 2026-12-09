@@ -231,10 +231,16 @@
     "message": "Paki lahti <code>GhostPiP-Full-Package.zip</code> (või <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Topeltklõpsa failil <code>engine\\install.bat</code>. Administraatoriõigusi pole vaja."
+    "message": "Topeltklõpsa failil <code>install.bat</code>. Administraatoriõigusi pole vaja."
   },
   "guideStep2c": {
     "message": "Valmis, kui selle lehe paremas ülanurgas olev olek muutub: <b>Mootor ühendatud</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Laadi mootor alla (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Vaata GitHubis"
   },
   "guideRetry": {
     "message": "Kontrolli ühendust uuesti"

@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (அல்லது <code>GhostPiP-Engine-win-x64.zip</code>) கோப்பைப் பிரித்தெடுக்கவும்."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code>-ஐ இருமுறை கிளிக் செய்யவும். நிர்வாகி உரிமைகள் தேவையில்லை."
+    "message": "<code>install.bat</code>-ஐ இருமுறை கிளிக் செய்யவும். நிர்வாகி உரிமைகள் தேவையில்லை."
   },
   "guideStep2c": {
     "message": "இந்தப் பக்கத்தின் மேல் வலதுபுறத்தில் உள்ள நிலை <b>இன்ஜின் இணைக்கப்பட்டது</b> என மாறியதும் முடிந்தது."
+  },
+  "guideDownloadEngine": {
+    "message": "இயந்திரத்தைப் பதிவிறக்கவும் (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub இல் காண்க"
   },
   "guideRetry": {
     "message": "இணைப்பை மீண்டும் சரிபார்"

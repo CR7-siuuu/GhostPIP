@@ -231,10 +231,16 @@
     "message": "Pura <code>GhostPiP-Full-Package.zip</code> (tai <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Kaksoisnapsauta <code>engine\\install.bat</code>. Järjestelmänvalvojan oikeuksia ei tarvita."
+    "message": "Kaksoisnapsauta <code>install.bat</code>. Järjestelmänvalvojan oikeuksia ei tarvita."
   },
   "guideStep2c": {
     "message": "Valmista, kun tämän sivun oikean yläkulman tilaksi vaihtuu <b>Moottori yhdistetty</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Lataa moottori (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Näytä GitHubissa"
   },
   "guideRetry": {
     "message": "Tarkista yhteys uudelleen"

@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import puppeteer from "puppeteer-core";
+import { dismissOnboardingTab } from "./onboarding.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, "test/e2e/out");
@@ -14,6 +15,7 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, "extension/shared/settings.js
 const DEFAULTS = JSON.parse(JSON.stringify(lib.GhostPiPSettings.DEFAULTS));
 
 const STEPS = [
+  "0 first-install onboarding",
   "1 initial & engine live",
   "2 popup -> content live",
   "3 corner invariant",
@@ -54,6 +56,10 @@ async function step(name, fn) {
 
 try {
   const extId = await browser.installExtension(path.join(ROOT, "extension"));
+  await step("0 first-install onboarding", async () => {
+    const opened = await dismissOnboardingTab(browser, extId);
+    return { ok: opened, info: opened ? "guide tab opened" : "guide tab missing after install" };
+  });
   const swTarget = await browser.waitForTarget(
     (t) => t.type() === "service_worker" && t.url().startsWith(`chrome-extension://${extId}/`),
     { timeout: 10000 },

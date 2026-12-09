@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (অথবা <code>GhostPiP-Engine-win-x64.zip</code>) আনজিপ করুন।"
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code>-এ ডাবল-ক্লিক করুন। অ্যাডমিনিস্ট্রেটর অধিকার লাগবে না।"
+    "message": "<code>install.bat</code>-এ ডাবল-ক্লিক করুন। অ্যাডমিনিস্ট্রেটর অধিকার লাগবে না।"
   },
   "guideStep2c": {
     "message": "এই পৃষ্ঠার উপরের ডানদিকের স্ট্যাটাস <b>ইঞ্জিন সংযুক্ত</b> হয়ে গেলেই কাজ শেষ।"
+  },
+  "guideDownloadEngine": {
+    "message": "ইঞ্জিন ডাউনলোড করুন (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub-এ দেখুন"
   },
   "guideRetry": {
     "message": "আবার সংযোগ পরীক্ষা করুন"

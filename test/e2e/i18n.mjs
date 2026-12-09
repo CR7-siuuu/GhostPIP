@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import puppeteer from "puppeteer-core";
+import { dismissOnboardingTab } from "./onboarding.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -30,6 +31,7 @@ for (const { lang, loc, rtl, launcher } of LANGS) {
   });
   try {
     const extId = await browser.installExtension(path.join(ROOT, "extension"));
+    await dismissOnboardingTab(browser, extId);
     const page = (await browser.pages())[0] ?? (await browser.newPage());
 
     const inspect = () =>

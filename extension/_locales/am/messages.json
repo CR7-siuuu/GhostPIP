@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (ወይም <code>GhostPiP-Engine-win-x64.zip</code>) ከዚፕ ያውጡ።"
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> ላይ ሁለቴ ጠቅ ያድርጉ። የአስተዳዳሪ መብቶች አያስፈልጉም።"
+    "message": "<code>install.bat</code> ላይ ሁለቴ ጠቅ ያድርጉ። የአስተዳዳሪ መብቶች አያስፈልጉም።"
   },
   "guideStep2c": {
     "message": "በዚህ ገጽ ላይኛው ቀኝ ጥግ ያለው ሁኔታ ወደ <b>ሞተሩ ተገናኝቷል</b> ሲቀየር ጨርሰዋል።"
+  },
+  "guideDownloadEngine": {
+    "message": "ሞተሩን ያውርዱ (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "በGitHub ላይ ይመልከቱ"
   },
   "guideRetry": {
     "message": "ግንኙነቱን እንደገና አረጋግጥ"

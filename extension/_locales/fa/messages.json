@@ -231,10 +231,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (یا <code>GhostPiP-Engine-win-x64.zip</code>) را از حالت فشرده خارج کنید."
   },
   "guideStep2b": {
-    "message": "روی <code>engine\\install.bat</code> دوبار کلیک کنید. به دسترسی مدیر نیازی نیست."
+    "message": "روی <code>install.bat</code> دوبار کلیک کنید. به دسترسی مدیر نیازی نیست."
   },
   "guideStep2c": {
     "message": "وقتی وضعیت در بالا سمت چپ این صفحه به <b>موتور متصل است</b> تغییر کند، کار تمام است."
+  },
+  "guideDownloadEngine": {
+    "message": "دانلود موتور (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "مشاهده در GitHub"
   },
   "guideRetry": {
     "message": "بررسی دوباره اتصال"

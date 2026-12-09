@@ -227,10 +227,16 @@
     "message": "Разархивирайте <code>GhostPiP-Full-Package.zip</code> (или <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Щракнете двукратно върху <code>engine\\install.bat</code>. Не са нужни администраторски права."
+    "message": "Щракнете двукратно върху <code>install.bat</code>. Не са нужни администраторски права."
   },
   "guideStep2c": {
     "message": "Готово е, когато състоянието горе вдясно на тази страница се смени на <b>Двигателят е свързан</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Изтегли двигателя (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Виж в GitHub"
   },
   "guideRetry": {
     "message": "Провери връзката отново"

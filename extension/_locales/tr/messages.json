@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (veya <code>GhostPiP-Engine-win-x64.zip</code>) dosyasını ayıklayın."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> dosyasına çift tıklayın. Yönetici hakları gerekmez."
+    "message": "<code>install.bat</code> dosyasına çift tıklayın. Yönetici hakları gerekmez."
   },
   "guideStep2c": {
     "message": "Bu sayfanın sağ üstündeki durum <b>Motor bağlı</b> olarak değiştiğinde işlem tamamdır."
+  },
+  "guideDownloadEngine": {
+    "message": "Motoru indir (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub'da görüntüle"
   },
   "guideRetry": {
     "message": "Bağlantıyı yeniden kontrol et"

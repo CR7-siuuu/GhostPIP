@@ -227,10 +227,16 @@
     "message": "Toa faili kutoka <code>GhostPiP-Full-Package.zip</code> (au <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Bofya mara mbili <code>engine\\install.bat</code>. Haihitaji haki za msimamizi."
+    "message": "Bofya mara mbili <code>install.bat</code>. Haihitaji haki za msimamizi."
   },
   "guideStep2c": {
     "message": "Umemaliza hali iliyo juu kulia mwa ukurasa huu ikibadilika kuwa <b>Injini imeunganishwa</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Pakua injini (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Tazama kwenye GitHub"
   },
   "guideRetry": {
     "message": "Kagua muunganisho tena"

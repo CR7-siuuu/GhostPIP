@@ -241,12 +241,20 @@
     "description": "Keep the HTML tags and file names."
   },
   "guideStep2b": {
-    "message": "Double-click <code>engine\\install.bat</code>. No administrator rights needed.",
+    "message": "Double-click <code>install.bat</code>. No administrator rights needed.",
     "description": "Keep the HTML tags and file names."
   },
   "guideStep2c": {
     "message": "You're done when the status at the top right of this page changes to <b>Engine connected</b>.",
     "description": "Keep the HTML tags. Use the same wording as engineConnected."
+  },
+  "guideDownloadEngine": {
+    "message": "Download Engine (Windows x64)",
+    "description": "Button to download the Windows x64 engine ZIP."
+  },
+  "guideViewReleases": {
+    "message": "View on GitHub",
+    "description": "Link to the latest GhostPiP release on GitHub."
   },
   "guideRetry": {
     "message": "Check connection again"

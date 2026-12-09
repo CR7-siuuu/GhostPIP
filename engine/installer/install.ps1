@@ -60,6 +60,7 @@ if ($InPlace) {
     Copy-Item -LiteralPath $SourceFull -Destination $InstalledExe -Force
 }
 Copy-Item -LiteralPath (Join-Path $InstallerDir "uninstall.ps1") -Destination (Join-Path $InstallDir "uninstall.ps1") -Force
+Copy-Item -LiteralPath (Join-Path $InstallerDir "uninstall.bat") -Destination (Join-Path $InstallDir "uninstall.bat") -Force
 
 $Ids = @($DefaultExtensionIds + $ExtensionId | Where-Object { $_ } | Select-Object -Unique)
 $ManifestObj = [ordered]@{

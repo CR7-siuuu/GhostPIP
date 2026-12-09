@@ -227,10 +227,16 @@
     "message": "Rozbaľte <code>GhostPiP-Full-Package.zip</code> (alebo <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dvakrát kliknite na <code>engine\\install.bat</code>. Nevyžaduje práva správcu."
+    "message": "Dvakrát kliknite na <code>install.bat</code>. Nevyžaduje práva správcu."
   },
   "guideStep2c": {
     "message": "Hotovo, keď sa stav vpravo hore na tejto stránke zmení na <b>Jadro pripojené</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Stiahnuť jadro (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Zobraziť na GitHube"
   },
   "guideRetry": {
     "message": "Znova skontrolovať pripojenie"

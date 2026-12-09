@@ -231,10 +231,16 @@
     "message": "Raspakirajte <code>GhostPiP-Full-Package.zip</code> (ili <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dvaput kliknite <code>engine\\install.bat</code>. Administratorska prava nisu potrebna."
+    "message": "Dvaput kliknite <code>install.bat</code>. Administratorska prava nisu potrebna."
   },
   "guideStep2c": {
     "message": "Gotovo je kad se status u gornjem desnom kutu ove stranice promijeni u <b>Motor povezan</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Preuzmi pogon (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Pogledaj na GitHubu"
   },
   "guideRetry": {
     "message": "Ponovno provjeri vezu"

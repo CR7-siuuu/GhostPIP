@@ -227,10 +227,16 @@
     "message": "Ekstrak <code>GhostPiP-Full-Package.zip</code> (atau <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Klik dua kali <code>engine\\install.bat</code>. Tidak perlu hak administrator."
+    "message": "Klik dua kali <code>install.bat</code>. Tidak perlu hak administrator."
   },
   "guideStep2c": {
     "message": "Selesai jika status di kanan atas halaman ini berubah menjadi <b>Mesin terhubung</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Unduh mesin (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Lihat di GitHub"
   },
   "guideRetry": {
     "message": "Periksa koneksi lagi"

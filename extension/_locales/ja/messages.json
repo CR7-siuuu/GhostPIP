@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code>（または <code>GhostPiP-Engine-win-x64.zip</code>）を展開します。"
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> をダブルクリックします。管理者権限は不要です。"
+    "message": "<code>install.bat</code> をダブルクリックします。管理者権限は不要です。"
   },
   "guideStep2c": {
     "message": "このページの右上の状態が <b>エンジン接続済み</b> に変われば完了です。"
+  },
+  "guideDownloadEngine": {
+    "message": "エンジンをダウンロード（Windows x64）"
+  },
+  "guideViewReleases": {
+    "message": "GitHub で見る"
   },
   "guideRetry": {
     "message": "接続を再確認"

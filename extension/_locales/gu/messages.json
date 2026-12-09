@@ -231,10 +231,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (અથવા <code>GhostPiP-Engine-win-x64.zip</code>) અનઝિપ કરો."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> પર ડબલ-ક્લિક કરો. ઍડમિનિસ્ટ્રેટર અધિકારોની જરૂર નથી."
+    "message": "<code>install.bat</code> પર ડબલ-ક્લિક કરો. ઍડમિનિસ્ટ્રેટર અધિકારોની જરૂર નથી."
   },
   "guideStep2c": {
     "message": "આ પેજની ઉપર જમણી બાજુનું સ્ટેટસ <b>એન્જિન કનેક્ટ થયું</b> માં બદલાય ત્યારે કામ પૂરું થયું."
+  },
+  "guideDownloadEngine": {
+    "message": "એન્જિન ડાઉનલોડ કરો (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub પર જુઓ"
   },
   "guideRetry": {
     "message": "કનેક્શન ફરી તપાસો"

@@ -227,10 +227,16 @@
     "message": "Izpakojiet <code>GhostPiP-Full-Package.zip</code> (vai <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Veiciet dubultklikšķi uz <code>engine\\install.bat</code>. Administratora tiesības nav vajadzīgas."
+    "message": "Veiciet dubultklikšķi uz <code>install.bat</code>. Administratora tiesības nav vajadzīgas."
   },
   "guideStep2c": {
     "message": "Gatavs, kad statuss šīs lapas augšējā labajā stūrī mainās uz <b>Dzinējs savienots</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Lejupielādēt dzini (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Skatīt vietnē GitHub"
   },
   "guideRetry": {
     "message": "Vēlreiz pārbaudīt savienojumu"

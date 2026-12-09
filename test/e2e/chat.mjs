@@ -1,6 +1,7 @@
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import puppeteer from "puppeteer-core";
+import { dismissOnboardingTab } from "./onboarding.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
@@ -57,6 +58,7 @@ const browser = await puppeteer.launch({  executablePath: CHROME,
 
 try {
   const extId = await browser.installExtension(path.join(ROOT, "extension"));
+  await dismissOnboardingTab(browser, extId);
   const sw = await (await browser.waitForTarget(
     (t) => t.type() === "service_worker" && t.url().startsWith(`chrome-extension://${extId}/`),
   )).worker();

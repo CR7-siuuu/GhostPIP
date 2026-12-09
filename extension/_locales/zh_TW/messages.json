@@ -227,10 +227,16 @@
     "message": "解壓縮 <code>GhostPiP-Full-Package.zip</code>（或 <code>GhostPiP-Engine-win-x64.zip</code>）。"
   },
   "guideStep2b": {
-    "message": "按兩下 <code>engine\\install.bat</code>。不需要系統管理員權限。"
+    "message": "按兩下 <code>install.bat</code>。不需要系統管理員權限。"
   },
   "guideStep2c": {
     "message": "當本頁右上角的狀態變成 <b>引擎已連線</b> 即完成。"
+  },
+  "guideDownloadEngine": {
+    "message": "下載引擎（Windows x64）"
+  },
+  "guideViewReleases": {
+    "message": "在 GitHub 上查看"
   },
   "guideRetry": {
     "message": "重新檢查連線"

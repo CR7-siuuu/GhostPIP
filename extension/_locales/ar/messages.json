@@ -227,10 +227,16 @@
     "message": "فك ضغط <code>GhostPiP-Full-Package.zip</code> (أو <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "انقر نقرًا مزدوجًا على <code>engine\\install.bat</code>. لا حاجة إلى صلاحيات المسؤول."
+    "message": "انقر نقرًا مزدوجًا على <code>install.bat</code>. لا حاجة إلى صلاحيات المسؤول."
   },
   "guideStep2c": {
     "message": "يكتمل التثبيت عندما تتغير الحالة في أعلى يسار هذه الصفحة إلى <b>المحرك متصل</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "تنزيل المحرك (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "عرض على GitHub"
   },
   "guideRetry": {
     "message": "إعادة فحص الاتصال"

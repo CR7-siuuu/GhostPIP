@@ -227,10 +227,16 @@
     "message": "<code>GhostPiP-Full-Package.zip</code> (അല്ലെങ്കിൽ <code>GhostPiP-Engine-win-x64.zip</code>) അൺസിപ്പ് ചെയ്യുക."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code> ഡബിൾ ക്ലിക്ക് ചെയ്യുക. അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങൾ ആവശ്യമില്ല."
+    "message": "<code>install.bat</code> ഡബിൾ ക്ലിക്ക് ചെയ്യുക. അഡ്മിനിസ്ട്രേറ്റർ അവകാശങ്ങൾ ആവശ്യമില്ല."
   },
   "guideStep2c": {
     "message": "ഈ പേജിന്റെ മുകളിൽ വലതുവശത്തുള്ള നില <b>എഞ്ചിൻ കണക്റ്റ് ചെയ്തു</b> എന്ന് മാറുമ്പോൾ പൂർത്തിയായി."
+  },
+  "guideDownloadEngine": {
+    "message": "എഞ്ചിൻ ഡൗൺലോഡ് ചെയ്യുക (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub-ൽ കാണുക"
   },
   "guideRetry": {
     "message": "കണക്ഷൻ വീണ്ടും പരിശോധിക്കുക"

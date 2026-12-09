@@ -31,12 +31,26 @@
 
     <section class="card" id="engineCard">
       <h2 data-i18n="guideStep2Title"></h2>
+      <div class="download-actions">
+        <a id="downloadEngine" class="btn btn-primary"
+           href="https://github.com/CR7-siuuu/GhostPIP/releases/latest/download/GhostPiP-Engine-win-x64.zip"
+           target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 2v7m-3-3 3 3 3-3M2 10v3h12v-3" />
+          </svg>
+          <span data-i18n="guideDownloadEngine"></span>
+        </a>
+        <a id="viewReleases" class="btn btn-secondary"
+           href="https://github.com/CR7-siuuu/GhostPIP/releases/latest"
+           target="_blank" rel="noopener noreferrer" data-i18n="guideViewReleases"></a>
+      </div>
       <ol>
         <li data-i18n-html="guideStep2a"></li>
         <li data-i18n-html="guideStep2b"></li>
         <li data-i18n-html="guideStep2c"></li>
       </ol>
-      <button id="retry" type="button" data-i18n="guideRetry"></button>
+      <button id="retry" class="btn btn-secondary" type="button" data-i18n="guideRetry"></button>
       <p class="note" data-i18n-html="guideEngineNote"></p>
     </section>
 

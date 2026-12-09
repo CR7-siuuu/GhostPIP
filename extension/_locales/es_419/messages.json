@@ -231,10 +231,16 @@
     "message": "Descomprime <code>GhostPiP-Full-Package.zip</code> (o <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Haz doble clic en <code>engine\\install.bat</code>. No se necesitan permisos de administrador."
+    "message": "Haz doble clic en <code>install.bat</code>. No se necesitan permisos de administrador."
   },
   "guideStep2c": {
     "message": "Listo cuando el estado en la parte superior derecha de esta página cambie a <b>Motor conectado</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Descargar el motor (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Ver en GitHub"
   },
   "guideRetry": {
     "message": "Volver a comprobar la conexión"

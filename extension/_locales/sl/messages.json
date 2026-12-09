@@ -227,10 +227,16 @@
     "message": "Razširite <code>GhostPiP-Full-Package.zip</code> (ali <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dvokliknite <code>engine\\install.bat</code>. Skrbniške pravice niso potrebne."
+    "message": "Dvokliknite <code>install.bat</code>. Skrbniške pravice niso potrebne."
   },
   "guideStep2c": {
     "message": "Končano je, ko se stanje v zgornjem desnem kotu te strani spremeni v <b>Pogon povezan</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Prenesi pogon (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Prikaži na GitHubu"
   },
   "guideRetry": {
     "message": "Znova preveri povezavo"

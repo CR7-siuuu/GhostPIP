@@ -227,10 +227,16 @@
     "message": "Αποσυμπιέστε το <code>GhostPiP-Full-Package.zip</code> (ή το <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Κάντε διπλό κλικ στο <code>engine\\install.bat</code>. Δεν απαιτούνται δικαιώματα διαχειριστή."
+    "message": "Κάντε διπλό κλικ στο <code>install.bat</code>. Δεν απαιτούνται δικαιώματα διαχειριστή."
   },
   "guideStep2c": {
     "message": "Τελειώσατε όταν η κατάσταση πάνω δεξιά σε αυτή τη σελίδα αλλάξει σε <b>Η μηχανή συνδέθηκε</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Λήψη μηχανής (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Προβολή στο GitHub"
   },
   "guideRetry": {
     "message": "Νέος έλεγχος σύνδεσης"

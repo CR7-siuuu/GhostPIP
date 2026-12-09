@@ -227,10 +227,16 @@
     "message": "แตกไฟล์ <code>GhostPiP-Full-Package.zip</code> (หรือ <code>GhostPiP-Engine-win-x64.zip</code>)"
   },
   "guideStep2b": {
-    "message": "ดับเบิลคลิก <code>engine\\install.bat</code> ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ"
+    "message": "ดับเบิลคลิก <code>install.bat</code> ไม่ต้องใช้สิทธิ์ผู้ดูแลระบบ"
   },
   "guideStep2c": {
     "message": "เสร็จสิ้นเมื่อสถานะที่มุมขวาบนของหน้านี้เปลี่ยนเป็น <b>เชื่อมต่อเอนจินแล้ว</b>"
+  },
+  "guideDownloadEngine": {
+    "message": "ดาวน์โหลดเอนจิน (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "ดูบน GitHub"
   },
   "guideRetry": {
     "message": "ตรวจสอบการเชื่อมต่ออีกครั้ง"

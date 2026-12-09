@@ -227,10 +227,16 @@
     "message": "Csomagolja ki a <code>GhostPiP-Full-Package.zip</code> (vagy a <code>GhostPiP-Engine-win-x64.zip</code>) fájlt."
   },
   "guideStep2b": {
-    "message": "Kattintson duplán az <code>engine\\install.bat</code> fájlra. Nincs szükség rendszergazdai jogokra."
+    "message": "Kattintson duplán az <code>install.bat</code> fájlra. Nincs szükség rendszergazdai jogokra."
   },
   "guideStep2c": {
     "message": "Kész, amikor az oldal jobb felső sarkában az állapot <b>Motor csatlakoztatva</b> értékre vált."
+  },
+  "guideDownloadEngine": {
+    "message": "Motor letöltése (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Megtekintés a GitHubon"
   },
   "guideRetry": {
     "message": "Kapcsolat ellenőrzése újra"

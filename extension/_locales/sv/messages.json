@@ -227,10 +227,16 @@
     "message": "Packa upp <code>GhostPiP-Full-Package.zip</code> (eller <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dubbelklicka på <code>engine\\install.bat</code>. Inga administratörsrättigheter krävs."
+    "message": "Dubbelklicka på <code>install.bat</code>. Inga administratörsrättigheter krävs."
   },
   "guideStep2c": {
     "message": "Klart när statusen uppe till höger på den här sidan ändras till <b>Motorn ansluten</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Ladda ner motorn (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Visa på GitHub"
   },
   "guideRetry": {
     "message": "Kontrollera anslutningen igen"

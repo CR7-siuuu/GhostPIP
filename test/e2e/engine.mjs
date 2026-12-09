@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import puppeteer from "puppeteer-core";
+import { dismissOnboardingTab } from "./onboarding.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, "test/e2e/out");
@@ -151,6 +152,7 @@ const browser = await puppeteer.launch({
 
 try {
   const extId = await browser.installExtension(path.join(ROOT, "extension"));
+  await dismissOnboardingTab(browser, extId);
   assert.equal(extId, "iphdokhjjgakpbmhemjjgglcdgjfedea", "deterministic extension ID mismatch");
 
   const swTarget = await browser.waitForTarget(
@@ -192,7 +194,7 @@ try {
       st.badge === "엔진 연결됨" &&
       st.bannerHidden === true &&
       engineState?.connected === true &&
-      engineState?.engineVersion === "1.1.3" &&
+      engineState?.engineVersion === "1.1.4" &&
       spawnedPids.length >= 1;
     return {
       ok,

@@ -227,10 +227,16 @@
     "message": "Išarchyvuokite <code>GhostPiP-Full-Package.zip</code> (arba <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "Dukart spustelėkite <code>engine\\install.bat</code>. Administratoriaus teisių nereikia."
+    "message": "Dukart spustelėkite <code>install.bat</code>. Administratoriaus teisių nereikia."
   },
   "guideStep2c": {
     "message": "Baigta, kai būsena šio puslapio viršuje dešinėje pasikeičia į <b>Variklis prijungtas</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "Atsisiųsti variklį (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Peržiūrėti „GitHub“ svetainėje"
   },
   "guideRetry": {
     "message": "Dar kartą tikrinti ryšį"

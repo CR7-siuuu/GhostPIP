@@ -227,10 +227,16 @@
     "message": "배포 파일 <code>GhostPiP-Full-Package.zip</code>(또는 <code>GhostPiP-Engine-win-x64.zip</code>)의 압축을 풉니다."
   },
   "guideStep2b": {
-    "message": "<code>engine\\install.bat</code>을 더블클릭합니다. 관리자 권한은 필요 없습니다."
+    "message": "<code>install.bat</code>을 더블클릭합니다. 관리자 권한은 필요 없습니다."
   },
   "guideStep2c": {
     "message": "이 페이지 오른쪽 위 상태가 <b>엔진 연결됨</b>으로 바뀌면 끝입니다."
+  },
+  "guideDownloadEngine": {
+    "message": "엔진 다운로드 (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "GitHub 릴리즈 보기"
   },
   "guideRetry": {
     "message": "연결 다시 확인"

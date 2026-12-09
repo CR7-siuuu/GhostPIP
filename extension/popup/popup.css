@@ -193,6 +193,10 @@ body[data-disabled] .master {
   background: var(--surface);
 }
 
+.settings > :last-child {
+  margin-bottom: 0;
+}
+
 body[data-disabled] .settings {
   opacity: 0.4;
   pointer-events: none;
@@ -571,8 +575,9 @@ details[open] > summary::after {
   gap: 10px;
   width: 100%;
   padding: 9px 12px;
+  margin-bottom: 10px;
   border-radius: 12px;
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid rgba(56, 189, 248, 0.45);
   background: linear-gradient(135deg, rgba(14, 116, 144, 0.28) 0%, rgba(49, 46, 129, 0.36) 100%);
   color: #e0f2fe;
   font: inherit;

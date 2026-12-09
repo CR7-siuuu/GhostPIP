@@ -231,10 +231,16 @@
     "message": "חלצו את <code>GhostPiP-Full-Package.zip</code> (או <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "לחצו לחיצה כפולה על <code>engine\\install.bat</code>. אין צורך בהרשאות מנהל."
+    "message": "לחצו לחיצה כפולה על <code>install.bat</code>. אין צורך בהרשאות מנהל."
   },
   "guideStep2c": {
     "message": "סיימתם כשהסטטוס בפינה השמאלית העליונה של הדף משתנה ל-<b>המנוע מחובר</b>."
+  },
+  "guideDownloadEngine": {
+    "message": "הורדת המנוע (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "הצגה ב־GitHub"
   },
   "guideRetry": {
     "message": "בדיקת החיבור שוב"

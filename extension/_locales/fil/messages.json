@@ -231,10 +231,16 @@
     "message": "I-unzip ang <code>GhostPiP-Full-Package.zip</code> (o <code>GhostPiP-Engine-win-x64.zip</code>)."
   },
   "guideStep2b": {
-    "message": "I-double click ang <code>engine\\install.bat</code>. Hindi kailangan ng administrator rights."
+    "message": "I-double click ang <code>install.bat</code>. Hindi kailangan ng administrator rights."
   },
   "guideStep2c": {
     "message": "Tapos na kapag naging <b>Nakakonekta ang engine</b> ang status sa kanang itaas ng page na ito."
+  },
+  "guideDownloadEngine": {
+    "message": "I-download ang engine (Windows x64)"
+  },
+  "guideViewReleases": {
+    "message": "Tingnan sa GitHub"
   },
   "guideRetry": {
     "message": "Suriin muli ang koneksyon"
