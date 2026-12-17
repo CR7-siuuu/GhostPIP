@@ -70,7 +70,7 @@ public static unsafe partial class Program
     private static extern ushort RegisterClassExW(ref WNDCLASSEXW lpwcx);
 
     [DllImport("user32.dll", EntryPoint = "CreateWindowExW", CharSet = CharSet.Unicode, SetLastError = true)]
-    private static extern nint CreateWindowExW(
+    internal static extern nint CreateWindowExW(
         uint dwExStyle,
         string lpClassName,
         string lpWindowName,
@@ -85,7 +85,7 @@ public static unsafe partial class Program
         nint lpParam);
 
     [DllImport("user32.dll")]
-    private static extern bool DestroyWindow(nint hWnd);
+    internal static extern bool DestroyWindow(nint hWnd);
 
     [DllImport("user32.dll", EntryPoint = "DefWindowProcW")]
     private static extern nint DefWindowProcW(nint hWnd, uint uMsg, nint wParam, nint lParam);
@@ -362,6 +362,12 @@ public static unsafe partial class Program
             case Hotkeys.ID_PLAY_PAUSE:
                 if (_settings.EffectiveMedia.Enabled && HasActiveMediaSession())
                     _nativeHost?.Send(new IntentMessage("MEDIA_PLAY_PAUSE"));
+                break;
+
+            case Hotkeys.ID_PREV_ITEM:
+            case Hotkeys.ID_NEXT_ITEM:
+                if (_settings.EffectiveMedia.Enabled && HasActiveMediaSession())
+                    _nativeHost?.Send(new IntentMessage(id == Hotkeys.ID_PREV_ITEM ? "MEDIA_PREV_ITEM" : "MEDIA_NEXT_ITEM"));
                 break;
 
             case Hotkeys.ID_SEEK_BACK:

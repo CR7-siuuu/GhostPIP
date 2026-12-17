@@ -83,7 +83,7 @@
     "message": "Apabila dimatikan, ia hanya muncul pada tapak penstriman dan OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Kelegapan"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Langkau ke belakang"
+  },
+  "mediaAutoAdvance": {
+    "message": "Tatal automatik untuk Shorts dan Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Video pendek sebelumnya"
+  },
+  "mediaNextItem": {
+    "message": "Video / episod seterusnya"
+  },
+  "mediaNextEpisode": {
+    "message": "Episod seterusnya"
   },
   "mediaSeekForward": {
     "message": "Langkau ke hadapan"

@@ -28,6 +28,7 @@
     "content/dodge.js",
     "content/subtitles.js",
     "content/heuristics.js",
+    "content/navigation.js",
     "content/overlay-ui.js",
     "content/relay.js",
     "content/doc-pip.js",

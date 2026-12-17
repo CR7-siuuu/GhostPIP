@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "__MSG_extName__",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "__MSG_extDescription__",
   "default_locale": "en",
   "minimum_chrome_version": "116",
@@ -20,6 +20,10 @@
   "host_permissions": [
     "https://www.youtube.com/*",
     "https://m.youtube.com/*",
+    "https://www.instagram.com/*",
+    "https://instagram.com/*",
+    "https://www.tiktok.com/*",
+    "https://m.tiktok.com/*",
     "https://chzzk.naver.com/*",
     "https://play.sooplive.com/*",
     "https://vod.sooplive.com/*",
@@ -98,6 +102,10 @@
       "matches": [
         "https://www.youtube.com/*",
         "https://m.youtube.com/*",
+        "https://www.instagram.com/*",
+        "https://instagram.com/*",
+        "https://www.tiktok.com/*",
+        "https://m.tiktok.com/*",
         "https://chzzk.naver.com/*",
         "https://play.sooplive.com/*",
         "https://vod.sooplive.com/*",
@@ -140,6 +148,7 @@
         "content/dodge.js",
         "content/subtitles.js",
         "content/heuristics.js",
+        "content/navigation.js",
         "content/overlay-ui.js",
         "content/relay.js",
         "content/doc-pip.js",

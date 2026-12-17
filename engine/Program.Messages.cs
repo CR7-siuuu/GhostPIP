@@ -101,6 +101,8 @@ public static unsafe partial class Program
                         "playPause" => Hotkeys.ID_PLAY_PAUSE,
                         "seekBack" => Hotkeys.ID_SEEK_BACK,
                         "seekForward" => Hotkeys.ID_SEEK_FORWARD,
+                        "prevItem" => Hotkeys.ID_PREV_ITEM,
+                        "nextItem" => Hotkeys.ID_NEXT_ITEM,
                         _ => 0
                     };
                     if (hkId != 0)

@@ -34,6 +34,8 @@ test("the static content script covers exactly the supported sites with the shar
   const [main] = manifest.content_scripts;
   assert.deepEqual([...main.matches].sort(), supportedHosts);
   assert.deepEqual(main.js, [...P.CONTENT_JS]);
+  assert.equal(main.js[main.js.indexOf("content/heuristics.js") + 1], "content/navigation.js");
+  for (const script of main.js) assert.ok(read(script).length, script);
   assert.deepEqual(main.css, [...P.CONTENT_CSS]);
   for (const m of main.matches) assert.doesNotMatch(m, BROAD, m);
 });
@@ -41,6 +43,9 @@ test("the static content script covers exactly the supported sites with the shar
 test("every site's own hosts cover the URLs its pattern accepts", () => {
   const samples = {
     youtube: ["https://www.youtube.com/watch?v=a", "https://m.youtube.com/watch?v=a"],
+    youtubeShorts: ["https://www.youtube.com/shorts/a", "https://m.youtube.com/shorts/a"],
+    instagram: ["https://www.instagram.com/reels/a/", "https://instagram.com/p/a/"],
+    tiktok: ["https://www.tiktok.com/@a/video/1", "https://m.tiktok.com/"],
     soop: ["https://play.sooplive.co.kr/x/1", "https://vod.sooplive.com/player/1"],
     primevideo: ["https://www.amazon.co.jp/gp/video/detail/x", "https://www.primevideo.com/detail/x"],
     max: ["https://play.max.com/video/x", "https://hbomax.com/x"],

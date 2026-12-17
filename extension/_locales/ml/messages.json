@@ -83,7 +83,7 @@
     "message": "ഓഫാണെങ്കിൽ, സ്ട്രീമിംഗ്, OTT സൈറ്റുകളിൽ മാത്രം ദൃശ്യമാകും"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "അതാര്യത"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "പിന്നോട്ട് നീക്കുക"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts, Reels ഓട്ടോ സ്ക്രോൾ"
+  },
+  "mediaPrevItem": {
+    "message": "മുമ്പത്തെ ക്ലിപ്പ്"
+  },
+  "mediaNextItem": {
+    "message": "അടുത്ത ക്ലിപ്പ് / ഭാഗം"
+  },
+  "mediaNextEpisode": {
+    "message": "അടുത്ത ഭാഗം"
   },
   "mediaSeekForward": {
     "message": "മുന്നോട്ട് നീക്കുക"

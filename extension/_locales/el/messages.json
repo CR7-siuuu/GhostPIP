@@ -83,7 +83,7 @@
     "message": "Όταν είναι ανενεργό, εμφανίζεται μόνο σε ιστότοπους streaming και OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Αδιαφάνεια"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Μετακίνηση πίσω"
+  },
+  "mediaAutoAdvance": {
+    "message": "Αυτόματη κύλιση σε Shorts και Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Προηγούμενο βίντεο"
+  },
+  "mediaNextItem": {
+    "message": "Επόμενο βίντεο / επεισόδιο"
+  },
+  "mediaNextEpisode": {
+    "message": "Επόμενο επεισόδιο"
   },
   "mediaSeekForward": {
     "message": "Μετακίνηση εμπρός"

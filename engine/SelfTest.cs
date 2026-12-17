@@ -308,7 +308,8 @@ public static class SelfTest
                sm.Settings.ClickThrough && Math.Abs(sm.Settings.Opacity - 1.0) < 1e-9 &&
                sm.Settings.EffectiveMedia == Settings.DefaultMedia &&
                sm.Settings.EffectivePeek == Settings.DefaultPeek &&
-               sm.Settings.Hotkeys is { PlayPause: "Alt+Space", SeekBack: "Alt+Left", SeekForward: "Alt+Right", Peek: "Alt+P" },
+               sm.Settings.Hotkeys is { PlayPause: "Alt+Space", SeekBack: "Alt+Left", SeekForward: "Alt+Right",
+                                        Peek: "Alt+P", PrevItem: "Alt+Up", NextItem: "Alt+Down" },
                "Valid legacy STATE parsed with media/peek/hotkey defaults and opacity clamped to 1.0");
 
         const string mediaAndPeekStateJson = """
@@ -333,6 +334,8 @@ public static class SelfTest
               "playPause": "Alt+K",
               "seekBack": "Alt+J",
               "seekForward": "Alt+L",
+              "prevItem": "Ctrl+Up",
+              "nextItem": "Ctrl+Down",
               "peek": "Alt+`"
             },
             "media": {
@@ -356,7 +359,8 @@ public static class SelfTest
                smMp.Settings.EffectivePeek is { Enabled: true, Key: "Mouse4" } pk &&
                Math.Abs(pk.IdleOpacity - 0.2) < 1e-9 &&
                Math.Abs(pk.ActiveOpacity - 1.0) < 1e-9 &&
-               smMp.Settings.Hotkeys is { PlayPause: "Alt+K", SeekBack: "Alt+J", SeekForward: "Alt+L", Peek: "Alt+`" },
+               smMp.Settings.Hotkeys is { PlayPause: "Alt+K", SeekBack: "Alt+J", SeekForward: "Alt+L",
+                                          Peek: "Alt+`", PrevItem: "Ctrl+Up", NextItem: "Ctrl+Down" },
                "STATE with media, peek (clamped), and extended hotkeys parsed");
 
         const string invalidPeekKeyJson = """
@@ -473,15 +477,15 @@ public static class SelfTest
                msg4 is LocaleMessage lm && lm.Tray == TrayStrings.English,
                "LOCALE falls back to English for missing strings");
 
-        byte[] helloBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.4", ["Alt+G"], Elevated: false));
+        byte[] helloBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.5", ["Alt+G"], Elevated: false));
         using var helloDoc = JsonDocument.Parse(helloBytes);
         Assert(helloDoc.RootElement.GetProperty("type").GetString() == "HELLO" &&
-               helloDoc.RootElement.GetProperty("engineVersion").GetString() == "1.1.4" &&
+               helloDoc.RootElement.GetProperty("engineVersion").GetString() == "1.1.5" &&
                !helloDoc.RootElement.GetProperty("elevated").GetBoolean() &&
                helloDoc.RootElement.GetProperty("hotkeyErrors")[0].GetString() == "Alt+G",
                "HELLO serialized with elevated=false");
 
-        byte[] helloElevBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.4", [], Elevated: true));
+        byte[] helloElevBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.5", [], Elevated: true));
         using var helloElevDoc = JsonDocument.Parse(helloElevBytes);
         Assert(helloElevDoc.RootElement.GetProperty("elevated").GetBoolean(),
                "HELLO serialized with elevated=true");
@@ -588,6 +592,10 @@ public static class SelfTest
             Assert(Protocol.TryParseIncoming("""{"v":1,"type":"TEST_HOTKEY","id":"peek"}""", out var msgHkPeek) &&
                    msgHkPeek is TestHotkeyMessage { Action: "peek" },
                    "TEST_HOTKEY peek parsed in GHOSTPIP_TEST_MODE");
+            Assert(Protocol.TryParseIncoming("""{"v":1,"type":"TEST_HOTKEY","id":"prevItem"}""", out var prev) &&
+                   prev is TestHotkeyMessage { Action: "prevItem" }, "TEST_HOTKEY prevItem parsed");
+            Assert(Protocol.TryParseIncoming("""{"v":1,"type":"TEST_HOTKEY","id":"nextItem"}""", out var next) &&
+                   next is TestHotkeyMessage { Action: "nextItem" }, "TEST_HOTKEY nextItem parsed");
             Assert(!Protocol.TryParseIncoming("""{"v":1,"type":"TEST_HOTKEY","id":"unknown"}""", out _),
                    "TEST_HOTKEY rejects unknown action");
             Assert(Protocol.TryParseIncoming("""{"v":1,"type":"TEST_WHEEL","x":50,"y":60,"delta":120,"altOnly":true}""", out var msgWheelAlt) &&
@@ -653,6 +661,31 @@ public static class SelfTest
 
         Assert(Hotkeys.TryParseHotkey("Alt+P", out uint m10, out uint vk10) &&
                m10 == Hotkeys.MOD_ALT && vk10 == 'P', "Alt+P parsed");
+
+        Assert(Hotkeys.TryParseHotkey("Alt+Up", out uint upMods, out uint up) &&
+               upMods == Hotkeys.MOD_ALT && up == 0x26, "Alt+Up parsed");
+        Assert(Hotkeys.TryParseHotkey("Alt+Down", out uint downMods, out uint down) &&
+               downMods == Hotkeys.MOD_ALT && down == 0x28, "Alt+Down parsed");
+
+        // Use a message-only window and register only the two navigation keys.
+        const int HWND_MESSAGE = -3;
+        nint hwnd = Program.CreateWindowExW(0, "STATIC", "", 0, 0, 0, 0, 0, HWND_MESSAGE, 0, 0, 0);
+        Assert(hwnd != 0, "Hotkey self-test window created");
+        try
+        {
+            using var hotkeys = new Hotkeys(hwnd);
+            var config = new HotkeyConfig("", "", "", "Ctrl+Alt", PlayPause: "", SeekBack: "", SeekForward: "");
+            var errors = hotkeys.Apply(config, peek: false, media: true);
+            Assert(hotkeys.IsRegistered(Hotkeys.ID_PREV_ITEM) && hotkeys.IsRegistered(Hotkeys.ID_NEXT_ITEM),
+                   $"Navigation hotkey registration failed: {string.Join(", ", errors)}");
+            hotkeys.Apply(config, peek: false, media: false);
+            Assert(!hotkeys.IsRegistered(Hotkeys.ID_PREV_ITEM) && !hotkeys.IsRegistered(Hotkeys.ID_NEXT_ITEM),
+                   "Navigation hotkeys released when media is disabled");
+        }
+        finally
+        {
+            Program.DestroyWindow(hwnd);
+        }
     }
 
     private static void TestNativeMessaging()

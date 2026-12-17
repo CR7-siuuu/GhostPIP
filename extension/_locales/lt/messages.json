@@ -83,7 +83,7 @@
     "message": "Išjungus rodoma tik srautinio perdavimo ir OTT svetainėse"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Nepermatomumas"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Prasukti atgal"
+  },
+  "mediaAutoAdvance": {
+    "message": "Automatinė „Shorts“ ir „Reels“ slinktis"
+  },
+  "mediaPrevItem": {
+    "message": "Ankstesnis vaizdo įrašas"
+  },
+  "mediaNextItem": {
+    "message": "Kitas vaizdo įrašas / serija"
+  },
+  "mediaNextEpisode": {
+    "message": "Kita serija"
   },
   "mediaSeekForward": {
     "message": "Prasukti pirmyn"

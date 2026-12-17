@@ -13,6 +13,8 @@
     { "spec": "Alt+Space", "valid": true },
     { "spec": "Alt+Left", "valid": true },
     { "spec": "Alt+Right", "valid": true },
+    { "spec": "Alt+Up", "valid": true },
+    { "spec": "Alt+Down", "valid": true },
     { "spec": "Alt+P", "valid": true },
     { "spec": "Ctrl+Shift+K", "valid": true },
     { "spec": "Win+K", "valid": true },

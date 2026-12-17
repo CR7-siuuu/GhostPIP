@@ -48,14 +48,13 @@
     .pip-subtitles[hidden] { display: none !important; }
     .pip-bar { position: absolute; top: 10px; left: 50%; z-index: 13; opacity: 0; pointer-events: none;
       transform: translateX(-50%); transition: opacity 0.14s ease; }
-    .pip-bar button { padding: 5px 11px; font-size: 11.5px; pointer-events: auto; }
+    .pip-bar button { padding: 5px 11px; font-size: 11.5px; }
     .pip-bar button[hidden] { display: none !important; }
-    body:not([data-click-through]):hover .pip-bar,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-bar,
     body[data-hovered] .pip-bar,
-    body[data-controls-open] .pip-bar,
-    body:not([data-click-through])[data-paused] .pip-bar { opacity: 1; pointer-events: auto; }
+    body[data-controls-open] .pip-bar { opacity: 1; pointer-events: auto; }
     .pip-handle { position: fixed; z-index: 11; pointer-events: none; opacity: 0; transition: opacity 0.16s ease; }
-    body:not([data-click-through]):hover .pip-handle,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-handle,
     body[data-hovered] .pip-handle,
     body[data-chat-resizing] .pip-handle.s { pointer-events: auto; opacity: 1; }
     .pip-handle.n { top: 0; left: 16px; right: 16px; height: 8px; cursor: ns-resize; }

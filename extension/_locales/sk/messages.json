@@ -83,7 +83,7 @@
     "message": "Ak je vypnuté, zobrazí sa len na streamovacích a OTT stránkach"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Nepriehľadnosť"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Posunúť späť"
+  },
+  "mediaAutoAdvance": {
+    "message": "Automatický posun v Shorts a Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Predchádzajúce krátke video"
+  },
+  "mediaNextItem": {
+    "message": "Ďalšie krátke video / epizóda"
+  },
+  "mediaNextEpisode": {
+    "message": "Ďalšia epizóda"
   },
   "mediaSeekForward": {
     "message": "Posunúť vpred"

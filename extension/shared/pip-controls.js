@@ -31,20 +31,17 @@
       user-select: none;
       transition: opacity 0.14s ease;
     }
-    body:not([data-click-through]):hover .pip-controls,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-controls,
     body[data-hovered] .pip-controls,
-    body[data-controls-open] .pip-controls,
-    body:not([data-click-through])[data-paused] .pip-controls {
+    body[data-controls-open] .pip-controls {
       opacity: 1;
     }
-    body:not([data-click-through]):hover .pip-controls .pip-seek,
-    body:not([data-click-through]):hover .pip-controls .pip-ctrl-row,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-controls .pip-seek,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-controls .pip-ctrl-row,
     body[data-hovered] .pip-controls .pip-seek,
     body[data-hovered] .pip-controls .pip-ctrl-row,
     body[data-controls-open] .pip-controls .pip-seek,
-    body[data-controls-open] .pip-controls .pip-ctrl-row,
-    body:not([data-click-through])[data-paused] .pip-controls .pip-seek,
-    body:not([data-click-through])[data-paused] .pip-controls .pip-ctrl-row {
+    body[data-controls-open] .pip-controls .pip-ctrl-row {
       pointer-events: auto;
     }
     .pip-seek {
@@ -162,6 +159,10 @@
     .pip-ctrl-btn:hover {
       background: rgba(255, 255, 255, 0.18);
     }
+    .pip-ctrl-btn[data-active] {
+      background: rgba(34, 211, 238, 0.18);
+      color: #67e8f9;
+    }
     .pip-ctrl-btn:active {
       transform: scale(0.92);
     }
@@ -273,15 +274,24 @@
     .pip-subtitles {
       transition: bottom 0.14s ease;
     }
-    body:not([data-click-through]):hover .pip-subtitles,
+    body:not([data-engine-connected]):not([data-click-through]):hover .pip-subtitles,
     body[data-hovered] .pip-subtitles,
-    body[data-controls-open] .pip-subtitles,
-    body:not([data-click-through])[data-paused] .pip-subtitles {
+    body[data-controls-open] .pip-subtitles {
       bottom: max(8%, 62px);
+    }
+    @media (max-width: 410px) {
+      .pip-controls[data-feed] .pip-ctrl-seek-step { display: none !important; }
     }
     @media (max-width: 350px) {
       .pip-ctrl-seek-step { display: none !important; }
       .pip-vol-slider { width: 42px; }
+      .pip-controls[data-feed] { padding-inline: 12px; }
+      .pip-controls[data-feed] .pip-ctrl-row { gap: 2px; }
+      .pip-controls[data-feed] .pip-time-wrap { margin-left: auto; padding-left: 6px; }
+    }
+    @media (max-width: 310px) {
+      .pip-controls[data-feed] .pip-vol-slider { display: none; }
+      .pip-controls[data-feed] .pip-time-wrap { font-size: 10.5px; }
     }
     @media (max-width: 260px) {
       .pip-vol-slider { display: none; }
@@ -312,11 +322,104 @@
     return Math.min(1, Math.max(0, (clientX - r.left) / r.width));
   }
 
+  // Chromium can keep :hover and the last pointer position after the engine moves a window.
+  // Keep the coordinates for resize gestures, but use only the OS hover signal while connected.
+  function bindHover(win, controls, { engineConnected = false, isClickThrough = () => false }) {
+    const doc = win.document;
+    let engineHovered = false;
+    let holdHovered = false;
+    let pointerHovered = false;
+    let pointerX = -999;
+    let pointerY = -999;
+    let pointerAt = 0;
+
+    function syncHovered() {
+      const hovered = engineConnected
+        ? Boolean(engineHovered)
+        : Boolean(holdHovered || (!isClickThrough() && pointerHovered));
+      if (!hovered && isClickThrough() && doc.body.hasAttribute("data-hovered")) {
+        controls?.cancelInteraction?.();
+      }
+      doc.body.toggleAttribute("data-hovered", hovered);
+    }
+
+    function setEngineConnected(connected) {
+      if (connected && !engineConnected) {
+        pointerHovered = false;
+        holdHovered = false;
+        controls?.cancelInteraction?.();
+      }
+      engineConnected = Boolean(connected);
+      if (!engineConnected) engineHovered = false;
+      doc.body.toggleAttribute("data-engine-connected", engineConnected);
+      syncHovered();
+    }
+
+    function setClickThrough(enabled) {
+      doc.body.toggleAttribute("data-click-through", Boolean(enabled));
+      if (enabled) {
+        pointerHovered = false;
+        controls?.cancelInteraction?.();
+      }
+      syncHovered();
+    }
+
+    function onPointer(e) {
+      if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
+        pointerX = e.clientX;
+        pointerY = e.clientY;
+        pointerAt = performance.now();
+      }
+      if (engineConnected || isClickThrough()) return;
+      pointerHovered = true;
+      syncHovered();
+    }
+
+    function leavePointer() {
+      pointerHovered = false;
+      syncHovered();
+    }
+
+    function resetInput() {
+      holdHovered = false;
+      leavePointer();
+      controls?.cancelInteraction?.();
+    }
+
+    doc.documentElement.addEventListener("pointerenter", onPointer);
+    doc.documentElement.addEventListener("pointermove", onPointer);
+    doc.documentElement.addEventListener("mouseleave", leavePointer);
+    doc.documentElement.addEventListener("pointerleave", leavePointer);
+    win.addEventListener("blur", resetInput);
+    doc.addEventListener("visibilitychange", () => {
+      if (doc.hidden) resetInput();
+    });
+    setEngineConnected(engineConnected);
+    setClickThrough(isClickThrough());
+
+    return {
+      setEngineConnected,
+      setClickThrough,
+      setEngineHovered(hovered) {
+        engineHovered = Boolean(hovered);
+        syncHovered();
+      },
+      setHoldHovered(hovered) {
+        holdHovered = !engineConnected && Boolean(hovered);
+        syncHovered();
+      },
+      pointerPosition: (now) => ({ pointerAgeMs: now - pointerAt, pointerX, pointerY }),
+    };
+  }
+
   function create(
     doc,
     {
       t = (k) => k,
       isClickThrough = () => false,
+      onPrevItem,
+      onNextItem,
+      onToggleAutoAdvance,
       onTogglePlay,
       onSeekStep,
       onSeekTo,
@@ -356,6 +459,32 @@
     // Controls row
     const row = doc.createElement("div");
     row.className = "pip-ctrl-row";
+
+    function navButton(action, label, icon, callback) {
+      const btn = doc.createElement("button");
+      btn.type = "button";
+      btn.className = "pip-ctrl-btn";
+      btn.dataset.action = action;
+      btn.title = t(label);
+      btn.setAttribute("aria-label", btn.title);
+      btn.append(makeSvg(doc, icon).svg);
+      btn.hidden = true;
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        callback?.();
+      });
+      return btn;
+    }
+    const prevBtn = navButton("prevItem", "mediaPrevItem", "M2 2h2v12H2zM14 2v12L5 8z", onPrevItem);
+    const nextBtn = navButton("nextItem", "mediaNextItem", "M12 2h2v12h-2zM2 2v12l9-6z", onNextItem);
+    const nextItemTitle = nextBtn.title;
+    const nextEpisodeTitle = t("mediaNextEpisode");
+    const autoAdvBtn = navButton(
+      "toggleAutoAdvance",
+      "mediaAutoAdvance",
+      "M6 4.8v6.4L11 8zM8 1a7 7 0 1 0 6.9 8h-1.6A5.4 5.4 0 1 1 12 4.4L10 6h5V1.5l-1.8 1.7A7 7 0 0 0 8 1",
+      onToggleAutoAdvance,
+    );
 
     const playBtn = doc.createElement("button");
     playBtn.type = "button";
@@ -427,7 +556,7 @@
     timeText.textContent = "0:00 / 0:00";
     timeWrap.append(liveBtn, timeText);
 
-    row.append(playBtn, backBtn, fwdBtn, volWrap, timeWrap);
+    row.append(prevBtn, playBtn, nextBtn, autoAdvBtn, backBtn, fwdBtn, volWrap, timeWrap);
     root.append(seekEl, row);
 
     let state = Protocol.readVideoMediaState(null);
@@ -444,7 +573,7 @@
     }
 
     function flashIntro(ms = 1800) {
-      if (isClickThrough()) return;
+      if (isClickThrough() || doc.body.hasAttribute("data-engine-connected")) return;
       introActive = true;
       syncControlsOpenAttr();
       clearTimeout(introTimer);
@@ -492,6 +621,21 @@
     function update(nextState) {
       if (!nextState || typeof nextState !== "object") return;
       state = nextState;
+
+      const nav = state.nav;
+      const feed = nav?.mode === "feed";
+      const episode = nav?.mode === "episode";
+      root.toggleAttribute("data-feed", feed);
+      prevBtn.hidden = !(feed && nav.canPrev);
+      nextBtn.hidden = !((feed || episode) && nav.canNext);
+      const nextLabel = episode ? nextEpisodeTitle : nextItemTitle;
+      if (nextBtn.title !== nextLabel) {
+        nextBtn.title = nextLabel;
+        nextBtn.setAttribute("aria-label", nextLabel);
+      }
+      autoAdvBtn.hidden = !feed;
+      autoAdvBtn.toggleAttribute("data-active", Boolean(nav?.autoAdvance));
+      autoAdvBtn.setAttribute("aria-pressed", String(Boolean(nav?.autoAdvance)));
 
       doc.body.toggleAttribute("data-paused", Boolean(state.paused));
       const pIcon = state.paused || state.ended ? ICON_PLAY : ICON_PAUSE;
@@ -626,7 +770,8 @@
       }
     };
     seekEl.addEventListener("pointerup", endSeek);
-    seekEl.addEventListener("pointercancel", endSeek);
+    seekEl.addEventListener("pointercancel", cancelInteraction);
+    seekEl.addEventListener("lostpointercapture", cancelInteraction);
     seekEl.addEventListener("pointerleave", () => {
       if (!draggingSeek) seekTip.removeAttribute("data-show");
     });
@@ -682,7 +827,8 @@
       }
     };
     volSlider.addEventListener("pointerup", endVol);
-    volSlider.addEventListener("pointercancel", endVol);
+    volSlider.addEventListener("pointercancel", cancelInteraction);
+    volSlider.addEventListener("lostpointercapture", cancelInteraction);
 
     volWrap.addEventListener(
       "wheel",
@@ -703,6 +849,13 @@
     function handleKeydown(e) {
       if (!e || e.ctrlKey || e.altKey || e.shiftKey || e.metaKey) return false;
       if (Settings?.isEditableTarget?.(e.target)) return false;
+      const key = e.code || e.key;
+      if (state.nav?.mode === "feed" && (key === "ArrowUp" || key === "ArrowDown")) {
+        e.preventDefault();
+        if (key === "ArrowUp") onPrevItem?.();
+        else onNextItem?.();
+        return true;
+      }
       if (e.code === "Space" || e.code === "KeyK") {
         e.preventDefault();
         onTogglePlay?.();
@@ -728,26 +881,33 @@
       return false;
     }
 
-    function destroy() {
+    function cancelInteraction() {
       clearTimeout(introTimer);
+      introTimer = null;
       draggingSeek = false;
       draggingVol = false;
+      pendingSeekTarget = null;
+      pendingVol = null;
       introActive = false;
+      seekEl.removeAttribute("data-scrubbing");
+      seekTip.removeAttribute("data-show");
+      syncControlsOpenAttr();
     }
 
     return {
       el: root,
       update,
       flashIntro,
-      syncClickThrough: syncControlsOpenAttr,
+      cancelInteraction,
       handleKeydown,
       isInteracting: () => draggingSeek || draggingVol,
-      destroy,
+      destroy: cancelInteraction,
     };
   }
 
   globalThis.GhostPiPControls = Object.freeze({
     CONTROLS_CSS,
+    bindHover,
     create,
   });
 })();

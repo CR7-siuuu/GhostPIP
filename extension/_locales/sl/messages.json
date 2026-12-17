@@ -83,7 +83,7 @@
     "message": "Ko je izklopljeno, se prikaže le na pretočnih in OTT spletnih mestih"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Neprosojnost"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Previj nazaj"
+  },
+  "mediaAutoAdvance": {
+    "message": "Samodejno pomikanje v Shorts in Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Prejšnji kratki posnetek"
+  },
+  "mediaNextItem": {
+    "message": "Naslednji posnetek / epizoda"
+  },
+  "mediaNextEpisode": {
+    "message": "Naslednja epizoda"
   },
   "mediaSeekForward": {
     "message": "Previj naprej"

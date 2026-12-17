@@ -83,7 +83,7 @@
     "message": "เมื่อปิด จะแสดงเฉพาะบนเว็บไซต์สตรีมมิงและ OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "ความทึบ"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "กรอกลับ"
+  },
+  "mediaAutoAdvance": {
+    "message": "เล่นวิดีโอถัดไปอัตโนมัติใน Shorts และ Reels"
+  },
+  "mediaPrevItem": {
+    "message": "วิดีโอสั้นก่อนหน้า"
+  },
+  "mediaNextItem": {
+    "message": "วิดีโอถัดไป / ตอนถัดไป"
+  },
+  "mediaNextEpisode": {
+    "message": "ตอนถัดไป"
   },
   "mediaSeekForward": {
     "message": "กรอไปข้างหน้า"

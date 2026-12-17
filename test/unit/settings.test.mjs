@@ -23,6 +23,7 @@ const {
   createPeekInput,
   stepPeekInput,
   matchShortcut,
+  bindPeekAndShortcuts,
 } = sandbox.GhostPiPSettings;
 const plain = (v) => JSON.parse(JSON.stringify(v));
 
@@ -150,11 +151,13 @@ test("media and peek defaults, constants, clamping, and per-field fallback", () 
   assert.equal(DEFAULTS.opacity, 0.7);
   assert.deepEqual(plain(PEEK_KEYS), ["Alt", "Mouse4", "Mouse5", "Backquote", "Ctrl", "Shift", "Ctrl+Alt"]);
   assert.deepEqual(plain(SEEK_STEPS), [5, 10]);
-  assert.deepEqual(plain(DEFAULTS.media), { enabled: true, seekSec: 5, wheelVolume: true });
+  assert.deepEqual(plain(DEFAULTS.media), { enabled: true, seekSec: 5, wheelVolume: true, autoAdvanceShorts: true });
   assert.deepEqual(plain(DEFAULTS.peek), { enabled: false, key: "Alt", idleOpacity: 0, activeOpacity: 0.8 });
   assert.equal(DEFAULTS.hotkeys.playPause, "Alt+Space");
   assert.equal(DEFAULTS.hotkeys.seekBack, "Alt+Left");
   assert.equal(DEFAULTS.hotkeys.seekForward, "Alt+Right");
+  assert.equal(DEFAULTS.hotkeys.prevItem, "Alt+Up");
+  assert.equal(DEFAULTS.hotkeys.nextItem, "Alt+Down");
   assert.equal(DEFAULTS.hotkeys.peek, "Alt+P");
 
   const clamped = merge({
@@ -189,7 +192,7 @@ test("patch deep-merges media, peek, and hotkeys and rejects invalid updates cle
 
   const okMedia = patch(base, { media: { wheelVolume: true } });
   assert.equal(okMedia.ok, true);
-  assert.deepEqual(plain(okMedia.settings.media), { enabled: true, seekSec: 10, wheelVolume: true });
+  assert.deepEqual(plain(okMedia.settings.media), { enabled: true, seekSec: 10, wheelVolume: true, autoAdvanceShorts: true });
   assert.deepEqual(plain(okMedia.settings.peek), plain(base.peek));
 
   const okPeek = patch(okMedia.settings, { peek: { key: "Backquote", idleOpacity: 0.5, activeOpacity: 1.5 } });
@@ -208,6 +211,9 @@ test("patch deep-merges media, peek, and hotkeys and rejects invalid updates cle
   for (const invalid of [
     { media: { seekSec: 7 } },
     { media: { enabled: "yes" } },
+    { media: { autoAdvanceShorts: "no" } },
+    { hotkeys: { prevItem: "Up" } },
+    { hotkeys: { nextItem: "Alt+Tab" } },
     { media: null },
     { peek: { key: "Enter" } },
     { peek: { idleOpacity: NaN } },
@@ -231,6 +237,58 @@ const hotkeyVectors = JSON.parse(fs.readFileSync(new URL("../../shared/hotkey-ve
 
 test("isValidHotkey satisfies every shared hotkey vector", () => {
   for (const { spec, valid } of hotkeyVectors.cases) assert.equal(isValidHotkey(spec), valid, JSON.stringify(spec));
+});
+
+test("legacy settings enable auto-next and allow independent media and navigation updates", () => {
+  const legacy = merge({ media: { enabled: false, wheelVolume: false, seekSec: 10 } });
+  assert.equal(legacy.media.autoAdvanceShorts, true);
+  assert.equal(merge({ media: { autoAdvanceShorts: 0 } }).media.autoAdvanceShorts, true);
+  const { ok, settings } = patch(legacy, {
+    media: { autoAdvanceShorts: false }, hotkeys: { prevItem: "Ctrl+Up", nextItem: "Ctrl+Down" },
+  });
+  assert.ok(ok);
+  assert.deepEqual(plain(merge(settings).media), { enabled: false, wheelVolume: false, seekSec: 10, autoAdvanceShorts: false });
+  assert.equal(settings.hotkeys.prevItem, "Ctrl+Up");
+  assert.equal(settings.hotkeys.nextItem, "Ctrl+Down");
+});
+
+test("navigation shortcuts respect custom keys, engine ownership, focus and media settings", () => {
+  const custom = merge({ hotkeys: { prevItem: "Ctrl+Up", nextItem: "Ctrl+Down" } });
+  for (const [code, action] of [["ArrowUp", "PREV_ITEM"], ["ArrowDown", "NEXT_ITEM"]]) {
+    const event = { code, altKey: true };
+    const expected = { type: "MEDIA_ACTION", action };
+    assert.deepEqual(plain(matchShortcut(event, DEFAULTS)), expected);
+    assert.deepEqual(plain(matchShortcut({ code, ctrlKey: true }, custom)), expected);
+    assert.equal(matchShortcut(event, custom), null);
+    assert.equal(matchShortcut(event, DEFAULTS, { engineConnected: true }), null);
+    assert.equal(matchShortcut(event, DEFAULTS, { hasOverlay: false }), null);
+    assert.equal(matchShortcut(event, merge({ media: { enabled: false } })), null);
+    assert.equal(matchShortcut({ ...event, repeat: true }, DEFAULTS), null);
+    assert.equal(matchShortcut({ ...event, target: { tagName: "INPUT" } }, DEFAULTS), null);
+  }
+});
+
+test("keyup, blur and a hidden document always release hold, even outside click-through", () => {
+  for (const clickThrough of [true, false]) {
+    const win = new EventTarget();
+    win.document = new EventTarget();
+    const held = [];
+    bindPeekAndShortcuts(win, {
+      peekState: createPeekInput(),
+      getSettings: () => merge({ clickThrough }),
+      onHoldKey: (v) => held.push(v),
+    });
+    const hold = () => win.dispatchEvent(Object.assign(new Event("keydown"), { ctrlKey: true, altKey: true }));
+    hold();
+    win.dispatchEvent(Object.assign(new Event("keyup"), { ctrlKey: true, altKey: true }));
+    win.dispatchEvent(Object.assign(new Event("keyup"), { ctrlKey: true }));
+    hold();
+    win.dispatchEvent(new Event("blur"));
+    hold();
+    win.document.hidden = true;
+    win.document.dispatchEvent(new Event("visibilitychange"));
+    assert.deepEqual(held, [true, false, true, false, true, false]);
+  }
 });
 
 test("reserved hotkeys mirror shared/hotkey-vectors.json and are all rejected", () => {

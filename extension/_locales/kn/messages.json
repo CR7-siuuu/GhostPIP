@@ -83,7 +83,7 @@
     "message": "ಆಫ್ ಆಗಿದ್ದರೆ, ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು OTT ಸೈಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಕಾಣಿಸುತ್ತದೆ"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "ಅಪಾರದರ್ಶಕತೆ"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "ಹಿಂದಕ್ಕೆ ಸರಿಸಿ"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts ಮತ್ತು Reels ಸ್ವಯಂ ಸ್ಕ್ರಾಲ್"
+  },
+  "mediaPrevItem": {
+    "message": "ಹಿಂದಿನ ಕ್ಲಿಪ್"
+  },
+  "mediaNextItem": {
+    "message": "ಮುಂದಿನ ಕ್ಲಿಪ್ / ಸಂಚಿಕೆ"
+  },
+  "mediaNextEpisode": {
+    "message": "ಮುಂದಿನ ಸಂಚಿಕೆ"
   },
   "mediaSeekForward": {
     "message": "ಮುಂದಕ್ಕೆ ಸರಿಸಿ"

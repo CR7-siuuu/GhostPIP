@@ -83,7 +83,7 @@
     "message": "বন্ধ থাকলে শুধু স্ট্রিমিং ও OTT সাইটে দেখা যায়"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "অস্বচ্ছতা"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "পিছনে টানুন"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts ও Reels-এ অটো স্ক্রল"
+  },
+  "mediaPrevItem": {
+    "message": "আগের ছোট ভিডিও"
+  },
+  "mediaNextItem": {
+    "message": "পরের ভিডিও / পর্ব"
+  },
+  "mediaNextEpisode": {
+    "message": "পরের পর্ব"
   },
   "mediaSeekForward": {
     "message": "সামনে টানুন"

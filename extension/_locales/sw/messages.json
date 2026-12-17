@@ -83,7 +83,7 @@
     "message": "Ikizimwa, inaonekana tu kwenye tovuti za utiririshaji na OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Uangavu"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Rudisha nyuma"
+  },
+  "mediaAutoAdvance": {
+    "message": "Sogeza Shorts na Reels kiotomatiki"
+  },
+  "mediaPrevItem": {
+    "message": "Video fupi iliyopita"
+  },
+  "mediaNextItem": {
+    "message": "Video / kipindi kinachofuata"
+  },
+  "mediaNextEpisode": {
+    "message": "Kipindi kinachofuata"
   },
   "mediaSeekForward": {
     "message": "Sogeza mbele"

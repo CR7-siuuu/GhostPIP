@@ -83,7 +83,7 @@
     "message": "Если выключено, появляется только на стриминговых и OTT-сайтах"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Непрозрачность"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Перемотать назад"
+  },
+  "mediaAutoAdvance": {
+    "message": "Автопрокрутка Shorts и Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Предыдущий ролик"
+  },
+  "mediaNextItem": {
+    "message": "Следующий ролик / серия"
+  },
+  "mediaNextEpisode": {
+    "message": "Следующая серия"
   },
   "mediaSeekForward": {
     "message": "Перемотать вперёд"

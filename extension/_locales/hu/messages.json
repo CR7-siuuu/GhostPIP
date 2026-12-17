@@ -83,7 +83,7 @@
     "message": "Kikapcsolva csak streaming- és OTT-oldalakon jelenik meg"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Átlátszatlanság"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Visszatekerés"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts és Reels automatikus léptetése"
+  },
+  "mediaPrevItem": {
+    "message": "Előző rövid videó"
+  },
+  "mediaNextItem": {
+    "message": "Következő videó / epizód"
+  },
+  "mediaNextEpisode": {
+    "message": "Következő epizód"
   },
   "mediaSeekForward": {
     "message": "Előretekerés"

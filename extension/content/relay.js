@@ -5,7 +5,9 @@
   const Subtitles = globalThis.GhostPiPSubtitles;
   const boostVideoSdp = Protocol.boostVideoSdp;
 
-  function createMediaSender(video, { onSubtitle, canSkipAd, triggerSkipAd, getChatUrl, isLiveHint, allowSeek, getTabMuted } = {}) {
+  function createMediaSender(video, {
+    onSubtitle, canSkipAd, triggerSkipAd, getChatUrl, isLiveHint, allowSeek, getTabMuted, nav,
+  } = {}) {
     const capCanvas = document.createElement("canvas");
     const capCtx = capCanvas.getContext("2d", { alpha: false });
     let alive = true;
@@ -19,13 +21,17 @@
     let lastMediaSentAt = 0;
     let lastMediaKey = "";
     const rtcPeers = new Map();
+    // A new source may have no tracks until loadeddata. Keep receiver subscriptions across that gap.
+    const rtcPortIds = new Set();
+    let videoAc = new AbortController();
 
     function getMediaState() {
-      return Protocol.readVideoMediaState(video, {
+      const state = Protocol.readVideoMediaState(video, {
         isLiveHint: Boolean(isLiveHint?.()),
         allowSeek: allowSeek ? Boolean(allowSeek()) : true,
         tabMuted: Boolean(getTabMuted?.()),
       });
+      return { ...state, nav: nav?.getState() };
     }
 
     function pushMediaState(force = false, portId = null) {
@@ -34,9 +40,10 @@
       if (!force && now - lastMediaSentAt < 220) return;
       const state = getMediaState();
       const key = `${state.paused ? 1 : 0}|${Math.round(state.currentTime * 4)}|${Math.round((state.duration ?? -1) * 2)}|${Math.round(state.seekEnd)}|${Math.round(state.volume * 100)}|${state.muted ? 1 : 0}|${state.isLive ? 1 : 0}`;
-      if (!force && key === lastMediaKey) return;
+      const mediaKey = key + "|" + JSON.stringify(state.nav);
+      if (!force && mediaKey === lastMediaKey) return;
       lastMediaSentAt = now;
-      lastMediaKey = key;
+      lastMediaKey = mediaKey;
       const msg = { type: "MEDIA_STATE", state };
       if (portId) msg.portId = portId;
       try {
@@ -85,6 +92,7 @@
       if (!alive || video.mediaKeys) return;
       try {
         const stream = video.captureStream();
+        for (const tr of stream.getAudioTracks()) tr.stop();
         keepAliveTracks = stream.getVideoTracks();
         if (!keepAliveTracks.length) return;
         for (const tr of keepAliveTracks) tr.contentHint = "detail";
@@ -116,7 +124,7 @@
       stopRtcPeer(portId);
       if (!alive || !senderPort || video.mediaKeys) return;
       try {
-        const baseTrack = keepAliveTracks[0] ?? video.captureStream().getVideoTracks()[0];
+        const baseTrack = keepAliveTracks[0];
         if (!baseTrack) return;
         const track = baseTrack.clone();
         track.contentHint = "detail";
@@ -193,12 +201,14 @@
           if (msg?.type === "PULL_FRAME") {
             captureFrame(msg.targetW, portId);
           } else if (msg?.type === "RTC_INIT") {
+            rtcPortIds.add(portId);
             startRtcSender(portId);
           } else if (msg?.type === "RTC_ANSWER" && msg.sdp) {
             rtcPeers.get(portId)?.pc.setRemoteDescription({ type: "answer", sdp: boostVideoSdp(msg.sdp) }).catch(() => {});
           } else if (msg?.type === "RTC_CANDIDATE" && msg.candidate) {
             rtcPeers.get(portId)?.pc.addIceCandidate(msg.candidate).catch(() => {});
           } else if (msg?.type === "RTC_CLOSE") {
+            rtcPortIds.delete(portId);
             stopRtcPeer(portId);
           } else if (msg?.type === "SKIP_AD") {
             triggerSkipAd?.(video);
@@ -212,6 +222,8 @@
           if (senderPort === port) {
             senderPort = null;
             receiversActive = false;
+            rtcPortIds.clear();
+            stopAllRtcPeers();
           }
         });
         if (currentSubtitle) {
@@ -238,21 +250,35 @@
 
     const onLoadedData = () => {
       if (!alive) return;
-      const activePortIds = [...rtcPeers.keys()];
-      startKeepAlive().then(() => {
-        if (senderPort) {
-          for (const pid of activePortIds) startRtcSender(pid);
-        }
-      });
+      nav?.reset();
+      // Capture happens synchronously before the keep-alive peer negotiates its connection.
+      startKeepAlive();
+      for (const pid of rtcPortIds) startRtcSender(pid);
+      subObs?.refresh?.();
       pushMediaState(true);
     };
-    const onImmediateMediaEvent = () => pushMediaState(true);
-    const onProgressMediaEvent = () => pushMediaState(false);
     const IMMEDIATE_EVENTS = ["play", "pause", "volumechange", "durationchange", "seeked", "loadedmetadata", "ended"];
     const THROTTLED_EVENTS = ["timeupdate", "progress"];
-    for (const ev of IMMEDIATE_EVENTS) video.addEventListener(ev, onImmediateMediaEvent);
-    for (const ev of THROTTLED_EVENTS) video.addEventListener(ev, onProgressMediaEvent);
-    video.addEventListener("loadeddata", onLoadedData);
+    function bindVideo() {
+      const options = { signal: videoAc.signal };
+      const onMediaEvent = (e) => {
+        nav?.checkAutoAdvance();
+        pushMediaState(IMMEDIATE_EVENTS.includes(e.type));
+      };
+      for (const ev of [...IMMEDIATE_EVENTS, ...THROTTLED_EVENTS]) video.addEventListener(ev, onMediaEvent, options);
+      video.addEventListener("loadeddata", onLoadedData, options);
+    }
+
+    function rebindVideo(nextVideo) {
+      if (!alive || !nextVideo?.isConnected) return;
+      videoAc.abort();
+      videoAc = new AbortController();
+      video = nextVideo;
+      bindVideo();
+      onLoadedData();
+    }
+
+    bindVideo();
     startKeepAlive();
     connectSender();
 
@@ -285,9 +311,8 @@
       alive = false;
       clearInterval(frameWarmTimer);
       subObs?.stop?.();
-      for (const ev of IMMEDIATE_EVENTS) video.removeEventListener(ev, onImmediateMediaEvent);
-      for (const ev of THROTTLED_EVENTS) video.removeEventListener(ev, onProgressMediaEvent);
-      video.removeEventListener("loadeddata", onLoadedData);
+      videoAc.abort();
+      rtcPortIds.clear();
       if (senderPort) {
         try {
           senderPort.disconnect();
@@ -303,6 +328,12 @@
       snapshotFrame,
       getSubtitle: () => currentSubtitle,
       getMediaState,
+      rebindVideo,
+      showHud(text) {
+        try {
+          senderPort?.postMessage({ type: "MEDIA_HUD", text });
+        } catch {}
+      },
       pushMediaState: () => pushMediaState(true),
       stop,
     };

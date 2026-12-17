@@ -10,6 +10,15 @@ const siteFor = (url) => sites.find((s) => s.re.test(url))?.id ?? "generic";
 
 const SUPPORTED = {
   "https://www.youtube.com/watch?v=jNQXAC9IVRw": "youtube",
+  "https://m.youtube.com/live/abc": "youtube",
+  "https://www.youtube.com/shorts/abc": "youtubeShorts",
+  "https://m.youtube.com/shorts/123?feature=share": "youtubeShorts",
+  "https://instagram.com/reel/abc/": "instagram",
+  "https://www.instagram.com/reels/": "instagram",
+  "https://www.instagram.com/p/abc/": "instagram",
+  "https://www.tiktok.com/@abc/video/123": "tiktok",
+  "https://m.tiktok.com/": "tiktok",
+  "https://tiktok.com/": "tiktok",
   "https://chzzk.naver.com/live/64a90ba95d1f9feb0a798a20bbf0f40c": "chzzk",
   "https://chzzk.naver.com/video/1234567": "chzzkVod",
   "https://play.sooplive.co.kr/streamer/123456789": "soop",
@@ -39,6 +48,10 @@ const SUPPORTED = {
 const NOT_SUPPORTED = [
   "https://www.amazon.com/dp/B0ABCDEFG",
   "https://www.youtube.com/",
+  "https://www.instagram.com/explore/",
+  "https://www.instagram.com.example/reels/a",
+  "https://eviltiktok.com/",
+  "https://example.com/shorts/abc",
   "https://www.reddit.com/r/videos/",
   "https://x.com/someone/status/1",
   "https://evilnetflix.com/watch/1",
@@ -51,6 +64,14 @@ test("streaming and OTT URLs resolve to their site entry", () => {
 
 test("other sites stay generic (gated by the allSites toggle)", () => {
   for (const url of NOT_SUPPORTED) assert.equal(siteFor(url), "generic", url);
+});
+
+test("short feeds use video selectors without chat popouts", () => {
+  for (const id of ["youtubeShorts", "instagram", "tiktok"]) {
+    assert.match(cfg.sites[id].video, /video/);
+    assert.equal(cfg.sites[id].chatPopoutUrl, null);
+  }
+  assert.match(cfg.sites.youtubeShorts.video, /ytd-reel-video-renderer\[is-active\] video/);
 });
 
 test("every entry anchors its pattern and declares chatPopoutUrl", () => {

@@ -83,7 +83,7 @@
     "message": "Kapalıyken yalnızca yayın ve OTT sitelerinde görünür"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Opaklık"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Geri sar"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts ve Reels için otomatik kaydırma"
+  },
+  "mediaPrevItem": {
+    "message": "Önceki kısa video"
+  },
+  "mediaNextItem": {
+    "message": "Sonraki kısa video / bölüm"
+  },
+  "mediaNextEpisode": {
+    "message": "Sonraki bölüm"
   },
   "mediaSeekForward": {
     "message": "İleri sar"

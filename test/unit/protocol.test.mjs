@@ -14,6 +14,26 @@ const chatFor = (href) => P.chatUrlFor(sites.find((s) => s.re.test(href))?.site 
 
 const RECT = { x: 10, y: 20, w: 480, h: 270 };
 
+test("dynamically injected scripts have navigation ready before relay, PiP and content", () => {
+  const files = [...P.CONTENT_JS];
+  const i = files.indexOf("content/navigation.js");
+  assert.ok(i > 0);
+  assert.equal(files[i - 1], "content/heuristics.js");
+  assert.equal(files.lastIndexOf("content/navigation.js"), i);
+  for (const consumer of ["relay", "doc-pip", "content"]) {
+    assert.ok(files.indexOf("content/" + consumer + ".js") > i);
+  }
+});
+
+test("short feeds remain seekable and never open live chat", () => {
+  for (const href of ["https://www.youtube.com/shorts/a", "https://instagram.com/reels/a", "https://m.tiktok.com/"]) {
+    const { hostname, pathname } = new URL(href);
+    const id = sites.find((s) => s.re.test(href)).id;
+    assert.equal(chatFor(href), null);
+    assert.equal(P.canSeekOnSite(id, hostname, pathname), true);
+  }
+});
+
 test("buildPipOpenedEngineMsg forwards in-contract entries and adds savedBounds only for a single PiP", () => {
   const saved = { tabId: 7, kind: "native", rect: RECT, dpr: 1.25 };
   assert.deepEqual(plain(P.buildPipOpenedEngineMsg(saved, { 7: saved }, null)), {

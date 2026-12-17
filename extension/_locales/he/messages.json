@@ -84,7 +84,7 @@
     "message": "כשהאפשרות כבויה, מופיע רק באתרי סטרימינג ו-OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "אטימות"
@@ -354,6 +354,18 @@
   },
   "mediaSeekBack": {
     "message": "דילוג אחורה"
+  },
+  "mediaAutoAdvance": {
+    "message": "גלילה אוטומטית ב-Shorts וב-Reels"
+  },
+  "mediaPrevItem": {
+    "message": "הסרטון הקצר הקודם"
+  },
+  "mediaNextItem": {
+    "message": "הסרטון הבא / הפרק הבא"
+  },
+  "mediaNextEpisode": {
+    "message": "הפרק הבא"
   },
   "mediaSeekForward": {
     "message": "דילוג קדימה"

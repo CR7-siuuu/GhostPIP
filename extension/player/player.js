@@ -52,6 +52,11 @@
   const controls = Controls?.create?.(document, {
     t,
     isClickThrough: () => Boolean(settings.clickThrough),
+    onPrevItem: () => send({ type: "MEDIA_ACTION", action: "PREV_ITEM", fromUi: true, sourceTabId }),
+    onNextItem: () => send({ type: "MEDIA_ACTION", action: "NEXT_ITEM", fromUi: true, sourceTabId }),
+    onToggleAutoAdvance: () => send({
+      type: "PATCH_SETTINGS", patch: { media: { autoAdvanceShorts: !settings.media.autoAdvanceShorts } },
+    }),
     onTogglePlay: () => {
       send({ type: "MEDIA_ACTION", action: "PLAY_PAUSE", fromUi: true, sourceTabId });
     },
@@ -292,44 +297,16 @@
     syncChat(!chatShown, true);
   }
 
-  let engineHovered = false;
-  let pointerHovered = false;
-  let lastPointerX = -999;
-  let lastPointerY = -999;
-  let lastPointerAt = 0;
-
-  function syncHovered() {
-    document.body.toggleAttribute("data-hovered", Boolean(engineHovered || pointerHovered));
-  }
-
-  function setHovered(hovered) {
-    engineHovered = Boolean(hovered);
-    if (!engineHovered) pointerHovered = false;
-    syncHovered();
-  }
-
-  function setClickThrough(enabled) {
-    document.body.toggleAttribute("data-click-through", Boolean(enabled));
-    if (enabled) pointerHovered = false;
-    controls?.syncClickThrough?.();
-    syncHovered();
-  }
-
-  const onPointerHover = (e) => {
-    if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
-      lastPointerX = e.clientX;
-      lastPointerY = e.clientY;
-      lastPointerAt = performance.now();
-    }
-    pointerHovered = Boolean(!settings.clickThrough || HOLD[settings.hotkeys.hold]?.(e));
-    syncHovered();
-  };
-  document.documentElement.addEventListener("pointerenter", onPointerHover);
-  document.documentElement.addEventListener("pointermove", onPointerHover);
-  document.documentElement.addEventListener("mouseleave", () => {
-    pointerHovered = false;
-    syncHovered();
+  const hover = Controls.bindHover(window, controls, {
+    engineConnected,
+    isClickThrough: () => settings.clickThrough,
   });
+
+  function setEngineConnected(connected) {
+    engineConnected = Boolean(connected);
+    hover.setEngineConnected(engineConnected);
+    syncPipOpacity(false);
+  }
 
   const handleS = handles.find((el) => el.dataset.resize === "s");
   handleS.title = t("chatResizeTitle");
@@ -401,9 +378,7 @@
       const startedOnBottomEdge = Protocol.isBottomEdgeChatResize({
         chatShown,
         frameConnected: Boolean(frame?.isConnected),
-        pointerAgeMs: now - lastPointerAt,
-        pointerX: lastPointerX,
-        pointerY: lastPointerY,
+        ...hover.pointerPosition(now),
         prevW,
         prevH,
         dw,
@@ -443,7 +418,7 @@
     peekState: peekInput,
     getSettings: () => settings,
     onPeekInput: recomputeLocalPeek,
-    onHoldKey: (h) => setHovered(h),
+    onHoldKey: hover.setHoldHovered,
     onShortcut: (e) => {
       const act = Settings.matchShortcut(e, settings, { engineConnected });
       if (!act) return;
@@ -527,6 +502,7 @@
   }
 
   async function handleRtcOffer(sdp) {
+    if (rtcPeer) controls?.cancelInteraction();
     stopRtc();
     if (!alive || !receiverPort) return;
     try {
@@ -629,6 +605,8 @@
           setSubtitle(msg.text);
         } else if (msg.type === "MEDIA_STATE" && msg.state) {
           controls?.update?.(msg.state);
+        } else if (msg.type === "MEDIA_HUD") {
+          showHudToast(msg.text);
         } else if (msg.type === "RTC_OFFER" && msg.sdp) {
           handleRtcOffer(msg.sdp);
         } else if (msg.type === "RTC_CANDIDATE" && rtcPeer && msg.candidate) {
@@ -662,7 +640,7 @@
     }
     if (!settings.peek?.enabled) enginePeekActive = false;
     recomputeLocalPeek();
-    setClickThrough(Boolean(settings.clickThrough));
+    hover.setClickThrough(Boolean(settings.clickThrough));
     const showChatPref = Boolean(settings.showChat);
     if (showChatPref !== lastShowChatSetting) {
       lastShowChatSetting = showChatPref;
@@ -675,7 +653,7 @@
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg) return false;
     if (msg.type === "PIP_HOVER") {
-      setHovered(Boolean(msg.hovered));
+      hover.setEngineHovered(msg.hovered);
       sendResponse({ ok: true });
       return false;
     }
@@ -696,8 +674,7 @@
       return false;
     }
     if (msg.type === "ENGINE_STATE") {
-      engineConnected = Boolean(msg.connected);
-      syncPipOpacity(false);
+      setEngineConnected(msg.connected);
       sendResponse({ ok: true });
       return false;
     }
@@ -713,8 +690,7 @@
 
   chrome.storage.onChanged.addListener((changes, area) => {
     if (area === "session" && changes.engine) {
-      engineConnected = Boolean(changes.engine.newValue?.connected);
-      syncPipOpacity(false);
+      setEngineConnected(changes.engine.newValue?.connected);
       return;
     }
     if (area !== "local") return;
@@ -769,11 +745,10 @@
           rect: r0,
           dpr: window.devicePixelRatio || 1,
         }).then((res) => {
-          engineConnected = Boolean(res?.engineConnected);
           if (typeof res?.peekActive === "boolean") {
             enginePeekActive = res.peekActive;
           }
-          syncPipOpacity(false);
+          setEngineConnected(res?.engineConnected);
           if (!engineConnected && !res?.multiPip && Protocol.moveWindowWithinScreen(window, layout?.pipPos)) {
             lastKnownPos = { x: window.screenX, y: window.screenY };
           }

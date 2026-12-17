@@ -83,7 +83,7 @@
     "message": "Si està desactivat, només apareix als llocs de streaming i OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Opacitat"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Retrocedeix"
+  },
+  "mediaAutoAdvance": {
+    "message": "Avanç automàtic a Shorts i Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Vídeo curt anterior"
+  },
+  "mediaNextItem": {
+    "message": "Vídeo curt o episodi següent"
+  },
+  "mediaNextEpisode": {
+    "message": "Episodi següent"
   },
   "mediaSeekForward": {
     "message": "Avança"

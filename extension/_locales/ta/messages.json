@@ -83,7 +83,7 @@
     "message": "முடக்கியிருந்தால், ஸ்ட்ரீமிங் மற்றும் OTT தளங்களில் மட்டும் தோன்றும்"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "ஒளிபுகாமை"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "பின்னால் நகர்த்து"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts, Reels தானியக்க உருட்டல்"
+  },
+  "mediaPrevItem": {
+    "message": "முந்தைய குறுவீடியோ"
+  },
+  "mediaNextItem": {
+    "message": "அடுத்த வீடியோ / பகுதி"
+  },
+  "mediaNextEpisode": {
+    "message": "அடுத்த பகுதி"
   },
   "mediaSeekForward": {
     "message": "முன்னால் நகர்த்து"

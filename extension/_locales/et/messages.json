@@ -84,7 +84,7 @@
     "message": "Väljalülitatuna kuvatakse ainult voogedastus- ja OTT-saitidel"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Läbipaistmatus"
@@ -354,6 +354,18 @@
   },
   "mediaSeekBack": {
     "message": "Keri tagasi"
+  },
+  "mediaAutoAdvance": {
+    "message": "Automaatne kerimine Shortsis ja Reelsis"
+  },
+  "mediaPrevItem": {
+    "message": "Eelmine lühivideo"
+  },
+  "mediaNextItem": {
+    "message": "Järgmine lühivideo / osa"
+  },
+  "mediaNextEpisode": {
+    "message": "Järgmine osa"
   },
   "mediaSeekForward": {
     "message": "Keri edasi"

@@ -20,6 +20,7 @@
 
   const Protocol = globalThis.GhostPiPProtocol;
   const Heuristics = globalThis.GhostPiPHeuristics;
+  const Navigation = globalThis.GhostPiPNavigation;
   const Settings = globalThis.GhostPiPSettings;
   const OverlayUI = globalThis.GhostPiPOverlayUI;
   const DocPip = globalThis.GhostPiPDocPip;
@@ -110,6 +111,7 @@
   const triggerSkipAd = (video) => Heuristics.triggerSkipAd(video || ctx.video || findVideo());
 
   function isRenderedVideo(v, minW, minH) {
+    if (v.dataset?.ghostpipPipHold === "1") return false;
     if (v.videoWidth <= 0 || !v.isConnected) return false;
     const r = v.getBoundingClientRect();
     if (r.width < minW || r.height < minH) return false;
@@ -117,7 +119,13 @@
     return cs.visibility !== "hidden" && cs.display !== "none" && Number(cs.opacity) > 0.05;
   }
 
+  function getFeedKind() {
+    return Navigation.detectShortFeed(ctx.siteId, location.hostname, location.pathname);
+  }
+
   function findVideo() {
+    const feedKind = getFeedKind();
+    if (feedKind) return Navigation.findActiveFeedVideo(feedKind);
     const area = (v) => {
       const r = v.getBoundingClientRect();
       return r.width * r.height;
@@ -132,7 +140,13 @@
     // Listed sites without a dedicated selector (OTT services) stay on even when allSites is off,
     // but still go through the generic filter so browse-page preview clips are skipped.
     if (ctx.siteId === "generic" && !ctx.settings.allSites) return null;
-    return pick(document.querySelectorAll("video"), (v) => isRenderedVideo(v, 280, 158) && !Heuristics.isGifLike(v));
+    const videos = document.querySelectorAll("video");
+    const eligible = (v) => isRenderedVideo(v, 280, 158) && !Heuristics.isGifLike(v);
+    if (Navigation.isOttEpisodeSite(ctx.siteId, location.hostname)) {
+      const playing = pick(videos, (v) => !v.paused && !v.ended && eligible(v));
+      if (playing) return playing;
+    }
+    return pick(videos, eligible);
   }
 
   // The pointer must be on the player itself, not on an image or card that merely overlaps the
@@ -175,6 +189,7 @@
     "enterpictureinpicture",
     (e) => {
       if (!ctx.settings.enabled || current.name !== "idle" || !(e.target instanceof HTMLVideoElement)) return;
+      if (e.target.dataset?.ghostpipPipHold === "1") return;
       ctx.video = e.target;
       go("nativePip", Promise.resolve(e.pictureInPictureWindow));
     },
@@ -192,6 +207,8 @@
     chatUrlFor,
     floatSize,
     videoRatio,
+    findVideo,
+    getFeedKind,
     attachPeekAndShortcutListeners,
   };
 
@@ -219,29 +236,37 @@
     nativePip: ["idle"],
   };
   const noop = () => {};
-  let current = { name: "idle", video: null, exit: noop, settingsChanged: noop, layoutChanged: noop };
+  let current = { name: "idle", exit: noop };
+  let disconnectTimer = null;
+  let followUrlUntil = 0;
 
   function go(next, arg) {
     if (!TRANSITIONS[current.name].includes(next)) return;
     if (next !== "idle" && !ctx.settings.enabled) return;
     if (next !== "idle" && !ctx.video) return;
+    clearTimeout(disconnectTimer);
+    disconnectTimer = null;
+    followUrlUntil = 0;
     current.exit();
-    const inst = { name: next, video: ctx.video, exit: noop, settingsChanged: noop, layoutChanged: noop };
+    const inst = { name: next, exit: noop, settingsChanged: noop, layoutChanged: noop };
     current = inst;
     Object.assign(inst, ENTER[next](arg, () => current === inst && go("idle")));
   }
 
-  function scan() {
+  function scan(disconnectExpired = false) {
     if (!ensureAlive()) return;
     removeStrayOverlays();
     if (location.href !== ctx.url) {
       ctx.url = location.href;
-      if (current.name === "idle" || (current.video && !current.video.isConnected)) {
+      if (current.name === "idle") {
         ctx.video = null;
         go("idle");
+      } else {
+        followUrlUntil = performance.now() + (Navigation.isOttEpisodeSite(ctx.siteId, location.hostname)
+          ? DocPip.OTT_FOLLOW_MS : DocPip.FEED_FOLLOW_MS);
       }
       loadSite();
-      return;
+      if (current.name === "idle") return;
     }
     if (!ctx.settings.enabled) {
       ctx.video = null;
@@ -249,8 +274,31 @@
       current.settingsChanged?.();
       return;
     }
-    if (current.name === "idle") ctx.video = findVideo();
-    else if (current.video && !current.video.isConnected) go("idle");
+    if (current.name === "idle") {
+      ctx.video = findVideo();
+      return;
+    }
+    const video = ctx.video;
+    const feed = getFeedKind();
+    const ott = Navigation.isOttEpisodeSite(ctx.siteId, location.hostname);
+    const followingUrl = performance.now() < followUrlUntil;
+    const transitioning = current.isTransitioning?.();
+    if (feed || (ott && (followingUrl || transitioning || video.paused || !video.isConnected))) {
+      const next = findVideo();
+      if (next && next !== video && (!video.isConnected || followingUrl || transitioning || !next.paused || video.paused)) {
+        current.rebindVideo?.(next);
+        followUrlUntil = 0;
+      }
+    }
+    if (ctx.video?.isConnected || transitioning) {
+      clearTimeout(disconnectTimer);
+      disconnectTimer = null;
+    } else if (disconnectExpired) {
+      ctx.video = null;
+      go("idle");
+    } else if (!disconnectTimer) {
+      disconnectTimer = setTimeout(() => scan(true), 1500);
+    }
   }
 
   const hasActiveOverlayOnPage = () => current.name !== "idle";
@@ -377,7 +425,7 @@
       return { ok: true };
     },
     async INTAB_SKIP_AD() {
-      triggerSkipAd(current.video || ctx.video);
+      triggerSkipAd(ctx.video);
       return { ok: true };
     },
     async PIP_SESSIONS_CHANGED(msg) {
@@ -416,8 +464,12 @@
       return { ok: true };
     },
     async MEDIA_CONTROL(msg) {
-      const video = current.video || findVideo();
+      const video = ctx.video || findVideo();
       if (!video) return { ok: false };
+      if (msg.action === "PREV_ITEM" || msg.action === "NEXT_ITEM") {
+        const direction = msg.action === "NEXT_ITEM" ? 1 : -1;
+        return { ok: Boolean(await current.navigate?.(direction)) };
+      }
       let hudText = "";
       const clampSeekTarget = (target) => {
         let minT = 0;
@@ -442,6 +494,7 @@
       } else if (msg?.action === "SEEK") {
         if (!allowSeekHere()) return { ok: false };
         const deltaSec = Number(msg.deltaSec) || 0;
+        current.suppressSeek?.();
         if (!msg.handledSeekInMain) {
           video.currentTime = clampSeekTarget((video.currentTime || 0) + deltaSec);
         }
@@ -451,6 +504,7 @@
         if (!allowSeekHere()) return { ok: false };
         const targetSec = Number(msg.timeSec);
         if (!Number.isFinite(targetSec)) return { ok: false };
+        current.suppressSeek?.();
         video.currentTime = clampSeekTarget(targetSec);
       } else if (msg?.action === "JUMP_LIVE") {
         if (!allowSeekHere()) return { ok: false };
@@ -508,6 +562,12 @@
   };
   chrome.runtime.onMessage.addListener(onRuntimeMessage);
 
+  window.addEventListener("message", (e) => {
+    if (current.name !== "nativePip" || e.source !== window || e.data?.source !== "ghostpip-ms") return;
+    const { action } = e.data;
+    if (action === "NEXT_ITEM" || action === "PREV_ITEM") MSG_HANDLERS.MEDIA_CONTROL({ action });
+  }, { signal: globalAc.signal });
+
   attachPeekAndShortcutListeners(window, globalAc.signal);
 
   window.addEventListener(
@@ -560,6 +620,7 @@
   mutObs.observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("loadedmetadata", () => scan(), { capture: true, signal: globalAc.signal });
   document.addEventListener("durationchange", () => scan(), { capture: true, signal: globalAc.signal });
+  document.addEventListener("playing", () => scan(), { capture: true, signal: globalAc.signal });
   const scanTimer = setInterval(scan, 1000);
 
   globalThis.__ghostpipCleanup = () => {
@@ -570,6 +631,7 @@
       mutObs.disconnect();
       clearInterval(scanTimer);
       clearTimeout(scanTimeout);
+      clearTimeout(disconnectTimer);
       clearTimeout(opacityPatchTimer);
       chrome.storage?.onChanged?.removeListener?.(onStorageChanged);
       chrome.runtime?.onMessage?.removeListener?.(onRuntimeMessage);

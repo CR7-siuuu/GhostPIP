@@ -11,7 +11,9 @@ const DEFAULT_ENGINE = {
   hotkeyErrors: [],
   protocolMismatch: false,
 };
-const MEDIA_ACTIONS = ["PLAY_PAUSE", "SEEK", "SEEK_TO", "JUMP_LIVE", "VOLUME", "SET_VOLUME", "TOGGLE_MUTE"];
+const MEDIA_ACTIONS = [
+  "PLAY_PAUSE", "SEEK", "SEEK_TO", "JUMP_LIVE", "VOLUME", "SET_VOLUME", "TOGGLE_MUTE", "PREV_ITEM", "NEXT_ITEM",
+];
 
 let settingsQueue = Promise.resolve();
 let pipQueue = Promise.resolve();
@@ -390,21 +392,28 @@ async function reconcileAllSitesScripts() {
     chrome.scripting.getRegisteredContentScripts({ ids: [Protocol.ALL_SITES_SCRIPT_ID] }).catch(() => []),
   ]);
   const want = granted && GhostPiPSettings.merge(settings).allSites;
-  if (want && registered.length === 0) {
-    await chrome.scripting
-      .registerContentScripts([
-        {
-          id: Protocol.ALL_SITES_SCRIPT_ID,
-          matches: [...Protocol.ALL_SITES_ORIGINS],
-          excludeMatches: supportedSiteMatches(),
-          js: [...Protocol.CONTENT_JS],
-          css: [...Protocol.CONTENT_CSS],
-          runAt: "document_idle",
-          persistAcrossSessions: true,
-        },
-      ])
-      .catch(() => {});
-  } else if (!want && registered.length > 0) {
+  if (want) {
+    const script = {
+      id: Protocol.ALL_SITES_SCRIPT_ID,
+      matches: [...Protocol.ALL_SITES_ORIGINS],
+      excludeMatches: supportedSiteMatches(),
+      js: [...Protocol.CONTENT_JS],
+      css: [...Protocol.CONTENT_CSS],
+      runAt: "document_idle",
+      persistAcrossSessions: true,
+    };
+    // Persistent registrations from older versions lack navigation.js and the new host exclusions.
+    const previous = registered[0];
+    if (!previous) {
+      await chrome.scripting.registerContentScripts([script]).catch(() => {});
+    } else if (
+      previous.js?.join() !== script.js.join() ||
+      previous.excludeMatches?.length !== script.excludeMatches.length ||
+      script.excludeMatches.some((host) => !previous.excludeMatches.includes(host))
+    ) {
+      await chrome.scripting.updateContentScripts([script]).catch(() => {});
+    }
+  } else if (registered.length > 0) {
     await chrome.scripting.unregisterContentScripts({ ids: [Protocol.ALL_SITES_SCRIPT_ID] }).catch(() => {});
   }
 }
@@ -971,6 +980,10 @@ const INTENTS = {
   },
   MEDIA_PLAY_PAUSE: (msg) =>
     executeMediaAction("PLAY_PAUSE", { tabId: Number.isFinite(msg?.tabId) ? msg.tabId : null }),
+  MEDIA_PREV_ITEM: (msg) =>
+    executeMediaAction("PREV_ITEM", { tabId: Number.isFinite(msg?.tabId) ? msg.tabId : null }),
+  MEDIA_NEXT_ITEM: (msg) =>
+    executeMediaAction("NEXT_ITEM", { tabId: Number.isFinite(msg?.tabId) ? msg.tabId : null }),
   MEDIA_SEEK_BACK: async (msg) => {
     const { settings } = await chrome.storage.local.get("settings");
     const step = GhostPiPSettings.merge(settings).media.seekSec;
@@ -1040,6 +1053,42 @@ async function resolveTargetSourceTabId(requestedId, sender, fallbackToSender = 
 }
 
 const handlers = {
+  async BIND_MEDIA_SESSION({ enabled, hasPrev, hasNext }, sender) {
+    const tabId = sender?.tab?.id;
+    if (!Number.isInteger(tabId) || tabId < 0 || sender.frameId !== 0) return { ok: false };
+    const result = await chrome.scripting.executeScript({
+      target: { tabId },
+      world: "MAIN",
+      args: [Boolean(enabled), Boolean(hasPrev), Boolean(hasNext)],
+      func: (active, prev, next) => {
+        // Only page JS sees this wrapper. Native close and the isolated content script still exit.
+        const guard = window.__ghostpipExitPipGuard;
+        const original = Document.prototype.exitPictureInPicture;
+        if (active && !guard && typeof original === "function") {
+          function wrapper(...args) {
+            if (document.pictureInPictureElement?.dataset?.ghostpipPipHold === "1") return Promise.resolve();
+            return original.apply(this, args);
+          }
+          Document.prototype.exitPictureInPicture = wrapper;
+          window.__ghostpipExitPipGuard = { original, wrapper };
+        } else if (!active && guard) {
+          if (Document.prototype.exitPictureInPicture === guard.wrapper) {
+            Document.prototype.exitPictureInPicture = guard.original;
+          }
+          delete window.__ghostpipExitPipGuard;
+        }
+        if (!navigator.mediaSession) return false;
+        function bind(track, action) {
+          const handler = () => window.postMessage({ source: "ghostpip-ms", action }, location.origin);
+          navigator.mediaSession.setActionHandler(track, active ? handler : null);
+        }
+        if (next) bind("nexttrack", "NEXT_ITEM");
+        if (prev) bind("previoustrack", "PREV_ITEM");
+        return true;
+      },
+    }).catch(() => null);
+    return { ok: Boolean(result?.[0]?.result) };
+  },
   async GET_SITE_CONFIG({ url }, sender) {
     const [found, { pip = {}, engine }] = await Promise.all([
       loadSites().then((list) => list.find(({ re }) => re.test(url))),

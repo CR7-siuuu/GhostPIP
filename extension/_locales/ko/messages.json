@@ -83,7 +83,7 @@
     "message": "끄면 스트리밍·OTT 사이트에서만 표시"
   },
   "allSitesList": {
-    "message": "유튜브, 치지직, SOOP, 트위치, 넷플릭스, 디즈니+, 프라임 비디오, 쿠팡플레이, 티빙, 웨이브, 왓챠, 라프텔, 시리즈온, Apple TV+, Max, Hulu, Paramount+, Peacock, 크런치롤"
+    "message": "유튜브, 치지직, SOOP, 트위치, 넷플릭스, 디즈니+, 프라임 비디오, 쿠팡플레이, 티빙, 웨이브, 왓챠, 라프텔, 시리즈온, Apple TV+, Max, Hulu, Paramount+, Peacock, 크런치롤, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "투명도"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "뒤로 이동"
+  },
+  "mediaAutoAdvance": {
+    "message": "쇼츠·릴스 자동 다음 넘김"
+  },
+  "mediaPrevItem": {
+    "message": "이전 영상"
+  },
+  "mediaNextItem": {
+    "message": "다음 영상 / 다음 화"
+  },
+  "mediaNextEpisode": {
+    "message": "다음 화"
   },
   "mediaSeekForward": {
     "message": "앞으로 이동"

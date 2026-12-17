@@ -83,7 +83,7 @@
     "message": "Indien uit, verschijnt het alleen op streaming- en OTT-sites"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Dekking"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Terugspoelen"
+  },
+  "mediaAutoAdvance": {
+    "message": "Automatisch verder bij Shorts en Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Vorige korte video"
+  },
+  "mediaNextItem": {
+    "message": "Volgende video / aflevering"
+  },
+  "mediaNextEpisode": {
+    "message": "Volgende aflevering"
   },
   "mediaSeekForward": {
     "message": "Vooruitspoelen"

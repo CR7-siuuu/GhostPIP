@@ -84,7 +84,7 @@
     "message": "وقتی خاموش است، فقط در سایت‌های پخش زنده و OTT نمایش داده می‌شود"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "کدری"
@@ -354,6 +354,18 @@
   },
   "mediaSeekBack": {
     "message": "عقب‌زدن"
+  },
+  "mediaAutoAdvance": {
+    "message": "پخش خودکار ویدیوی بعدی در Shorts و Reels"
+  },
+  "mediaPrevItem": {
+    "message": "ویدیوی کوتاه قبلی"
+  },
+  "mediaNextItem": {
+    "message": "ویدیوی بعدی / قسمت بعدی"
+  },
+  "mediaNextEpisode": {
+    "message": "قسمت بعدی"
   },
   "mediaSeekForward": {
     "message": "جلوزدن"

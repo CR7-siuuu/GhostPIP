@@ -83,7 +83,7 @@
     "message": "關閉時僅在直播和 OTT 網站上顯示"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "不透明度"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "倒轉"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts 和 Reels 自動播放下一部"
+  },
+  "mediaPrevItem": {
+    "message": "上一部短影片"
+  },
+  "mediaNextItem": {
+    "message": "下一部短影片 / 下一集"
+  },
+  "mediaNextEpisode": {
+    "message": "下一集"
   },
   "mediaSeekForward": {
     "message": "快轉"

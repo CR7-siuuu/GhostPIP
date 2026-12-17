@@ -84,7 +84,7 @@
     "message": "બંધ હોય ત્યારે, તે ફક્ત સ્ટ્રીમિંગ અને OTT સાઇટ પર દેખાય છે"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "અપારદર્શિતા"
@@ -354,6 +354,18 @@
   },
   "mediaSeekBack": {
     "message": "પાછળ ખસેડો"
+  },
+  "mediaAutoAdvance": {
+    "message": "Shorts અને Reels આપમેળે સ્ક્રોલ કરો"
+  },
+  "mediaPrevItem": {
+    "message": "પાછલો ટૂંકો વીડિયો"
+  },
+  "mediaNextItem": {
+    "message": "આગલો વીડિયો / એપિસોડ"
+  },
+  "mediaNextEpisode": {
+    "message": "આગલો એપિસોડ"
   },
   "mediaSeekForward": {
     "message": "આગળ ખસેડો"

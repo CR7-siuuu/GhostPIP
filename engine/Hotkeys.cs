@@ -18,6 +18,8 @@ public sealed class Hotkeys : IDisposable
     public const int ID_PLAY_PAUSE = 5;
     public const int ID_SEEK_BACK = 6;
     public const int ID_SEEK_FORWARD = 7;
+    public const int ID_PREV_ITEM = 8;
+    public const int ID_NEXT_ITEM = 9;
 
     /// <summary>Mirror of shared/hotkey-vectors.json "reserved"; the self-test fails if they drift.</summary>
     public static readonly HashSet<string> Reserved = new(StringComparer.Ordinal)
@@ -59,6 +61,8 @@ public sealed class Hotkeys : IDisposable
         Sync(ID_PLAY_PAUSE, media ? config.PlayPause : null, noRepeat: true, errors);
         Sync(ID_SEEK_BACK, media ? config.SeekBack : null, noRepeat: false, errors);
         Sync(ID_SEEK_FORWARD, media ? config.SeekForward : null, noRepeat: false, errors);
+        Sync(ID_PREV_ITEM, media ? config.PrevItem : null, noRepeat: true, errors);
+        Sync(ID_NEXT_ITEM, media ? config.NextItem : null, noRepeat: true, errors);
         return errors.ToArray();
     }
 

@@ -27,6 +27,8 @@
     "playPause",
     "seekBack",
     "seekForward",
+    "prevItem",
+    "nextItem",
     "peek",
   ]);
   const SPECIAL_KEYS = Object.freeze([
@@ -83,6 +85,7 @@
       enabled: true,
       seekSec: 5,
       wheelVolume: true,
+      autoAdvanceShorts: true,
     },
     peek: {
       enabled: false,
@@ -97,6 +100,8 @@
       playPause: "Alt+Space",
       seekBack: "Alt+Left",
       seekForward: "Alt+Right",
+      prevItem: "Alt+Up",
+      nextItem: "Alt+Down",
       peek: "Alt+P",
       hold: "Ctrl+Alt",
     },
@@ -233,7 +238,8 @@
       m &&
         typeof m.enabled === "boolean" &&
         SEEK_STEPS.includes(m.seekSec) &&
-        typeof m.wheelVolume === "boolean",
+        typeof m.wheelVolume === "boolean" &&
+        typeof m.autoAdvanceShorts === "boolean",
     );
   }
 
@@ -406,6 +412,8 @@
     if (hk.seekForward && hk.seekForward.toUpperCase() === upper) {
       return { type: "MEDIA_ACTION", action: "SEEK", deltaSec: settings.media.seekSec };
     }
+    if (hk.prevItem?.toUpperCase() === upper) return { type: "MEDIA_ACTION", action: "PREV_ITEM" };
+    if (hk.nextItem?.toUpperCase() === upper) return { type: "MEDIA_ACTION", action: "NEXT_ITEM" };
     return null;
   }
 
@@ -442,7 +450,7 @@
       (e) => {
         update("keyup", e);
         const s = getSettings();
-        if (s.clickThrough && !HOLD_MATCH[s.hotkeys?.hold]?.(e)) onHoldKey?.(false, e);
+        if (!HOLD_MATCH[s.hotkeys?.hold]?.(e)) onHoldKey?.(false, e);
       },
       opt,
     );
@@ -468,14 +476,17 @@
       "blur",
       () => {
         update("reset");
-        if (getSettings().clickThrough) onHoldKey?.(false);
+        onHoldKey?.(false);
       },
       signal ? { signal } : false,
     );
     targetWin.document?.addEventListener(
       "visibilitychange",
       () => {
-        if (targetWin.document.hidden) update("reset");
+        if (targetWin.document.hidden) {
+          update("reset");
+          onHoldKey?.(false);
+        }
         onVisibility?.(!targetWin.document.hidden);
       },
       signal ? { signal } : false,

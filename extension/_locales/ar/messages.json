@@ -83,7 +83,7 @@
     "message": "عند الإيقاف، يظهر فقط على مواقع البث ومواقع OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "العتامة"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "إرجاع"
+  },
+  "mediaAutoAdvance": {
+    "message": "الانتقال تلقائيًا للتالي في Shorts وReels"
+  },
+  "mediaPrevItem": {
+    "message": "الفيديو القصير السابق"
+  },
+  "mediaNextItem": {
+    "message": "الفيديو التالي / الحلقة التالية"
+  },
+  "mediaNextEpisode": {
+    "message": "الحلقة التالية"
   },
   "mediaSeekForward": {
     "message": "تقديم"

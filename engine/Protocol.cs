@@ -12,7 +12,9 @@ public sealed record HotkeyConfig(
     string PlayPause = "Alt+Space",
     string SeekBack = "Alt+Left",
     string SeekForward = "Alt+Right",
-    string Peek = "Alt+P"
+    string Peek = "Alt+P",
+    string PrevItem = "Alt+Up",
+    string NextItem = "Alt+Down"
 );
 
 public sealed record MediaConfig(
@@ -124,7 +126,7 @@ public sealed record PongMessage() : OutgoingMessage("PONG");
 public static class Protocol
 {
     public const int ProtocolVersion = 1;
-    public const string EngineVersion = "1.1.4";
+    public const string EngineVersion = "1.1.5";
     public const double MaxAbsCoord = 100000;
     public const double MaxSize = 20000;
     public const double MinDpr = 0.25;
@@ -254,7 +256,10 @@ public static class Protocol
             string hkSeekBack = GetStringOrDefault(hkEl, "seekBack", def.Hotkeys.SeekBack);
             string hkSeekForward = GetStringOrDefault(hkEl, "seekForward", def.Hotkeys.SeekForward);
             string hkPeek = GetStringOrDefault(hkEl, "peek", def.Hotkeys.Peek);
-            hotkeys = new HotkeyConfig(hkClick, hkDodge, hkMute, hkHold, hkPlayPause, hkSeekBack, hkSeekForward, hkPeek);
+            string hkPrevItem = GetStringOrDefault(hkEl, "prevItem", def.Hotkeys.PrevItem);
+            string hkNextItem = GetStringOrDefault(hkEl, "nextItem", def.Hotkeys.NextItem);
+            hotkeys = new HotkeyConfig(hkClick, hkDodge, hkMute, hkHold, hkPlayPause, hkSeekBack, hkSeekForward,
+                                       hkPeek, hkPrevItem, hkNextItem);
         }
 
         var media = Settings.DefaultMedia;
@@ -497,7 +502,8 @@ public static class Protocol
         string id = GetStringOrDefault(root, "id", "");
         if (string.IsNullOrEmpty(id))
             id = GetStringOrDefault(root, "action", "");
-        if (id is not ("playPause" or "seekBack" or "seekForward" or "peek" or "clickThrough" or "dodge" or "mute"))
+        if (id is not ("playPause" or "seekBack" or "seekForward" or "prevItem" or "nextItem" or
+                       "peek" or "clickThrough" or "dodge" or "mute"))
             return false;
 
         message = new TestHotkeyMessage(id);

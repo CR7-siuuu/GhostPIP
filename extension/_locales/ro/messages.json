@@ -83,7 +83,7 @@
     "message": "Când este dezactivat, apare doar pe site-urile de streaming și OTT"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "Opacitate"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "Derulează înapoi"
+  },
+  "mediaAutoAdvance": {
+    "message": "Derulare automată în Shorts și Reels"
+  },
+  "mediaPrevItem": {
+    "message": "Clipul scurt anterior"
+  },
+  "mediaNextItem": {
+    "message": "Următorul clip / episod"
+  },
+  "mediaNextEpisode": {
+    "message": "Următorul episod"
   },
   "mediaSeekForward": {
     "message": "Derulează înainte"

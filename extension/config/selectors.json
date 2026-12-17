@@ -8,6 +8,24 @@
       "chatPopoutUrl": "https://www.youtube.com/live_chat?is_popout=1&v={videoId}",
       "idFrom": [{ "param": "v" }, { "pathPrefix": "/live/", "pathIndex": 2 }]
     },
+    "youtubeShorts": {
+      "match": "^https://(www|m)\\.youtube\\.com/shorts/",
+      "hosts": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "video": "ytd-reel-video-renderer[is-active] video, #shorts-player video, video.html5-main-video",
+      "chatPopoutUrl": null
+    },
+    "instagram": {
+      "match": "^https://(www\\.)?instagram\\.com/(reels?|p)/",
+      "hosts": ["https://www.instagram.com/*", "https://instagram.com/*"],
+      "video": "video",
+      "chatPopoutUrl": null
+    },
+    "tiktok": {
+      "match": "^https://(www\\.|m\\.)?tiktok\\.com/",
+      "hosts": ["https://www.tiktok.com/*", "https://m.tiktok.com/*"],
+      "video": "video",
+      "chatPopoutUrl": null
+    },
     "chzzk": {
       "match": "^https://chzzk\\.naver\\.com/live/",
       "hosts": ["https://chzzk.naver.com/*"],

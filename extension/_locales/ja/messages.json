@@ -83,7 +83,7 @@
     "message": "オフの場合、ストリーミング サイトと OTT サイトでのみ表示されます"
   },
   "allSitesList": {
-    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll"
+    "message": "YouTube, CHZZK, SOOP, Twitch, Netflix, Disney+, Prime Video, Coupang Play, TVING, Wavve, Watcha, Laftel, Series On, Apple TV+, Max, Hulu, Paramount+, Peacock, Crunchyroll, YouTube Shorts, Instagram Reels, TikTok"
   },
   "opacity": {
     "message": "不透明度"
@@ -350,6 +350,18 @@
   },
   "mediaSeekBack": {
     "message": "巻き戻し"
+  },
+  "mediaAutoAdvance": {
+    "message": "ショートとリールで自動的に次の動画へ"
+  },
+  "mediaPrevItem": {
+    "message": "前のショート動画"
+  },
+  "mediaNextItem": {
+    "message": "次の動画 / 次のエピソード"
+  },
+  "mediaNextEpisode": {
+    "message": "次のエピソード"
   },
   "mediaSeekForward": {
     "message": "早送り"

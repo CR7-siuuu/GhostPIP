@@ -44,6 +44,7 @@
     peekActiveOpacity: document.getElementById("peekActiveOpacity"),
     seekSec: document.getElementById("seekSec"),
     wheelVolume: document.getElementById("wheelVolume"),
+    autoAdvanceShorts: document.getElementById("autoAdvanceShorts"),
     hold: document.getElementById("hold"),
     engineBanner: document.getElementById("engineBanner"),
   };
@@ -159,6 +160,7 @@
     selectNearestOption(els.peekActiveOpacity, peek.activeOpacity);
     if (els.seekSec) els.seekSec.value = String(media.seekSec);
     if (els.wheelVolume) els.wheelVolume.checked = Boolean(media.wheelVolume);
+    if (els.autoAdvanceShorts) els.autoAdvanceShorts.checked = media.autoAdvanceShorts;
     els.hold.value = hotkeys.hold;
     if (els.wheelSubHint) {
       els.wheelSubHint.textContent = t("wheelHint", [hotkeys.hold]);
@@ -279,6 +281,9 @@
   els.seekSec?.addEventListener("change", () => applyPatch({ media: { seekSec: Number(els.seekSec.value) } }));
   els.wheelVolume?.addEventListener("change", () =>
     applyPatch({ media: { wheelVolume: els.wheelVolume.checked } }),
+  );
+  els.autoAdvanceShorts?.addEventListener("change", () =>
+    applyPatch({ media: { autoAdvanceShorts: els.autoAdvanceShorts.checked } }),
   );
   els.hold.addEventListener("change", () => applyPatch({ hotkeys: { hold: els.hold.value } }));
 

@@ -4,6 +4,7 @@
   const Protocol = globalThis.GhostPiPProtocol;
   const Controls = globalThis.GhostPiPControls;
   const Heuristics = globalThis.GhostPiPHeuristics;
+  const Navigation = globalThis.GhostPiPNavigation;
   const Settings = globalThis.GhostPiPSettings;
   const Subtitles = globalThis.GhostPiPSubtitles;
   const OverlayUI = globalThis.GhostPiPOverlayUI;
@@ -31,6 +32,8 @@
   } = OverlayUI;
 
   const HOLD = Settings.HOLD_MATCH;
+  const FEED_FOLLOW_MS = 2500;
+  const OTT_FOLLOW_MS = 15000;
   const resizeDocPipWindow = Protocol.resizePipWindow;
   const MEDIA_EVENTS = [
     "play",
@@ -79,7 +82,9 @@
       onToggleMute,
       onSetVolume,
       isClickThrough,
-      isHoldEvent,
+      onPrevItem,
+      onNextItem,
+      onToggleAutoAdvance,
     } = {},
   ) {
     const doc = win.document;
@@ -114,7 +119,6 @@
       el.dataset.resize = dir;
       return el;
     });
-    doc.body.toggleAttribute("data-click-through", Boolean(isClickThrough?.()));
 
     const pipBar = doc.createElement("div");
     pipBar.className = "bar pip-bar";
@@ -166,6 +170,9 @@
     const controls = Controls?.create?.(doc, {
       t,
       isClickThrough,
+      onPrevItem,
+      onNextItem,
+      onToggleAutoAdvance,
       onTogglePlay,
       onSeekStep,
       onSeekTo,
@@ -176,29 +183,7 @@
     stage.append(mirror, pipSubtitles, pipHud, pipSkipAd, pipBar, ...(controls ? [controls.el] : []));
     doc.body.append(stage, ...handles);
 
-    let engineHovered = false;
-    let pointerHovered = false;
-    let lastPointerX = -999;
-    let lastPointerY = -999;
-    let lastPointerAt = 0;
-    const syncHovered = () => {
-      doc.body.toggleAttribute("data-hovered", Boolean(engineHovered || pointerHovered));
-    };
-    const onPointerHover = (e) => {
-      if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) {
-        lastPointerX = e.clientX;
-        lastPointerY = e.clientY;
-        lastPointerAt = performance.now();
-      }
-      pointerHovered = Boolean(!isClickThrough?.() || isHoldEvent?.(e));
-      syncHovered();
-    };
-    doc.documentElement.addEventListener("pointerenter", onPointerHover);
-    doc.documentElement.addEventListener("pointermove", onPointerHover);
-    doc.documentElement.addEventListener("mouseleave", () => {
-      pointerHovered = false;
-      syncHovered();
-    });
+    const hover = Controls.bindHover(win, controls, { engineConnected: ctx.engineConnected, isClickThrough });
 
     let frame = null;
     let chatShown = Boolean(showChat && chatUrl);
@@ -304,9 +289,7 @@
         const startedOnBottomEdge = Protocol.isBottomEdgeChatResize({
           chatShown,
           frameConnected: Boolean(frame?.isConnected),
-          pointerAgeMs: now - lastPointerAt,
-          pointerX: lastPointerX,
-          pointerY: lastPointerY,
+          ...hover.pointerPosition(now),
           prevW,
           prevH,
           dw,
@@ -389,19 +372,6 @@
       syncChat(!chatShown, true);
     }
 
-    function setHovered(hovered) {
-      engineHovered = Boolean(hovered);
-      if (!engineHovered) pointerHovered = false;
-      syncHovered();
-    }
-
-    function setClickThrough(enabled) {
-      doc.body.toggleAttribute("data-click-through", Boolean(enabled));
-      if (enabled) pointerHovered = false;
-      controls?.syncClickThrough?.();
-      syncHovered();
-    }
-
     function setSkipAdVisible(visible) {
       pipSkipAd.hidden = !Boolean(visible);
     }
@@ -426,11 +396,173 @@
       syncChat,
       setFeatureEnabled,
       toggleChatOpen,
-      setHovered,
-      setClickThrough,
+      hover,
       setSkipAdVisible,
       setSubtitle,
       setChatOpacity,
+    };
+  }
+
+  function markSource(video) {
+    const hadClass = video.hasAttribute("class");
+    video.classList.add(DOCPIP_SOURCE_CLASS);
+    return () => {
+      video.classList.remove(DOCPIP_SOURCE_CLASS);
+      if (!hadClass && !video.getAttribute("class")) video.removeAttribute("class");
+    };
+  }
+
+  // A feed can swap nodes, reuse a video with a new URL, or loop without firing ended.
+  // All PiP types share one tracker per source, independent of the number of receivers.
+  function createNavigation({ ctx, getFeedKind, findVideo }, rebindVideo, showHud, options = {}) {
+    const ac = new AbortController();
+    let pollTimer = null;
+    let transitionAc = null;
+    let transitionUntil = 0;
+    let clicking = false;
+    let cooldownUntil = 0;
+    let seekUntil = 0;
+    let prevTime = ctx.video.currentTime;
+    let source = ctx.video.currentSrc;
+    let handledEnd = false;
+
+    function stopFollowing() {
+      clearTimeout(pollTimer);
+      transitionAc?.abort();
+      transitionAc = null;
+      transitionUntil = 0;
+    }
+
+    function reset() {
+      if (transitionAc) stopFollowing();
+      source = ctx.video.currentSrc;
+      prevTime = ctx.video.currentTime;
+      handledEnd = false;
+      seekUntil = 0;
+    }
+
+    function getState() {
+      if (getFeedKind()) {
+        return { mode: "feed", canPrev: true, canNext: true, autoAdvance: ctx.settings.media.autoAdvanceShorts !== false };
+      }
+      if (Navigation.isOttEpisodeSite(ctx.siteId, location.hostname)) {
+        return { mode: "episode", canPrev: false, canNext: Navigation.canNextEpisode(ctx.siteId, ctx.video), autoAdvance: false };
+      }
+      return null;
+    }
+
+    function followChange(previous, previousSrc, feed) {
+      stopFollowing();
+      const deadline = performance.now() + (feed ? FEED_FOLLOW_MS : OTT_FOLLOW_MS);
+      const previousUrl = location.href;
+      let sawMediaReset = false;
+      if (!feed) {
+        transitionUntil = deadline;
+        transitionAc = new AbortController();
+        const onReset = () => { sawMediaReset = true; };
+        for (const event of ["emptied", "loadedmetadata"]) {
+          previous.addEventListener(event, onReset, { signal: transitionAc.signal });
+        }
+      }
+      function poll() {
+        if (ac.signal.aborted || !ctx.video || performance.now() >= deadline) return stopFollowing();
+        const next = findVideo();
+        if (next && (next !== previous || (next.currentSrc && next.currentSrc !== previousSrc) ||
+            (sawMediaReset && location.href !== previousUrl))) {
+          transitionAc?.abort();
+          if (!feed || next !== ctx.video || next.currentSrc !== source) rebindVideo(next);
+          if (feed && next.paused) next.play().catch(() => {});
+          return;
+        }
+        pollTimer = setTimeout(poll, 100);
+      }
+      pollTimer = setTimeout(poll, 100);
+    }
+
+    function watchEpisodeTransition() {
+      if (!ac.signal.aborted && ctx.video) followChange(ctx.video, ctx.video.currentSrc, false);
+    }
+
+    // Native PiP has its own capture listener to transfer ownership before the site tears down.
+    if (!options.beforeEpisodeClick && Navigation.isOttEpisodeSite(ctx.siteId, location.hostname)) {
+      document.addEventListener("pointerdown", (e) => {
+        if (e.isTrusted && e.button === 0 && Navigation.isNextEpisodeTarget(ctx.siteId, e.target, ctx.video)) {
+          watchEpisodeTransition();
+        }
+      }, { capture: true, signal: ac.signal });
+    }
+
+    function stepFeed(direction) {
+      const video = ctx.video;
+      const src = video.currentSrc;
+      cooldownUntil = performance.now() + 1800;
+      if (!Navigation.stepShortFeed(getFeedKind(), direction, video)) return false;
+      showHud?.(direction === 1 ? "⏭" : "⏮");
+      followChange(video, src, true);
+      return true;
+    }
+
+    async function triggerNextEpisode() {
+      if (clicking || performance.now() < transitionUntil) return false;
+      clicking = true;
+      let prepared = false;
+      let clicked = false;
+      try {
+        clicked = await Navigation.triggerNextEpisode(ctx.siteId, ctx.video, document, ac.signal, {
+          async beforeClick(button) {
+            prepared = true;
+            await options.beforeEpisodeClick?.(button);
+            // Observe before dispatch: a player can clear src and change URL inside click().
+            watchEpisodeTransition();
+          },
+        });
+        if (!clicked || ac.signal.aborted) return false;
+        showHud?.(t("mediaNextEpisode"));
+        return true;
+      } finally {
+        clicking = false;
+        if (prepared && !clicked) {
+          stopFollowing();
+          await options.onTransitionAbort?.();
+        }
+      }
+    }
+
+    function checkAutoAdvance() {
+      const video = ctx.video;
+      if (!video?.isConnected || !getFeedKind()) return;
+      if (source !== video.currentSrc) reset();
+      const { currentTime, duration, loop, ended, paused } = video;
+      const now = performance.now();
+      const advance = ctx.settings.media.autoAdvanceShorts !== false && Navigation.shouldAutoAdvance({
+        prevTime, currentTime, duration, loop, ended: ended && !handledEnd, paused,
+        seekSuppressed: now < seekUntil, cooldownActive: now < cooldownUntil,
+      });
+      prevTime = currentTime;
+      // A 1.5–1.8 s non-looping clip can end during the previous step's cooldown.
+      // Consume its end only after it actually advances.
+      handledEnd = ended && (handledEnd || advance);
+      if (advance) stepFeed(1);
+    }
+
+    // timeupdate can be slower than the 220 ms pre-loop window.
+    const sampleTimer = getFeedKind() ? setInterval(checkAutoAdvance, 100) : null;
+    return {
+      getState,
+      reset,
+      watchEpisodeTransition,
+      isTransitioning: () => performance.now() < transitionUntil,
+      checkAutoAdvance,
+      suppressSeek: () => { seekUntil = performance.now() + 1200; },
+      navigate(direction) {
+        if (getFeedKind()) return stepFeed(direction);
+        return direction === 1 && triggerNextEpisode();
+      },
+      stop() {
+        ac.abort();
+        clearInterval(sampleTimer);
+        stopFollowing();
+      },
     };
   }
 
@@ -445,9 +577,9 @@
       triggerSkipAd,
       attachPeekAndShortcutListeners,
     } = env;
-    const video = ctx.video;
-    const originalHasClass = video.hasAttribute("class");
-    video.classList.add(DOCPIP_SOURCE_CLASS);
+    let video = ctx.video;
+    let unmark = markSource(video);
+    let videoAc = new AbortController();
     const ac = new AbortController();
     let stream = firstStream;
     let win = null;
@@ -457,8 +589,7 @@
     let controls = null;
     let setFeatureEnabled = null;
     let toggleChatOpen = null;
-    let setHovered = null;
-    let setClickThrough = null;
+    let hover = null;
     let setSkipAdVisible = null;
     let setSubtitle = null;
     let setChatOpacity = null;
@@ -468,6 +599,7 @@
     let mediaSyncTimer = null;
     let engineConnected = Boolean(ctx.engineConnected);
     let latestSubtitle = "";
+    const nav = createNavigation(env, rebindVideo, showHud);
 
     function isSeekAllowed() {
       return Protocol.canSeekOnSite(ctx.siteId, location.hostname, location.pathname, {
@@ -484,11 +616,13 @@
     }
 
     function syncMediaState() {
-      controls?.update?.(readMediaState());
+      nav.checkAutoAdvance();
+      controls?.update({ ...readMediaState(), nav: nav.getState() });
     }
 
     function seekVideoTo(target) {
       if (!Number.isFinite(target)) return;
+      nav.suppressSeek();
       let minT = 0;
       let maxT = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : Infinity;
       try {
@@ -521,6 +655,12 @@
       pipHud.setAttribute("data-show", "");
       clearTimeout(hudTimer);
       hudTimer = setTimeout(() => pipHud?.removeAttribute("data-show"), 900);
+    }
+
+    function setEngineConnected(connected) {
+      engineConnected = Boolean(connected);
+      ctx.engineConnected = engineConnected;
+      hover?.setEngineConnected(engineConnected);
     }
 
     function syncPipOpacity(showToast = false) {
@@ -574,6 +714,11 @@
         },
         onToggleChat: handleToggleChat,
         onResizeChat: handleResizeChat,
+        onPrevItem: () => nav.navigate(-1),
+        onNextItem: () => nav.navigate(1),
+        onToggleAutoAdvance: () => send({
+          type: "PATCH_SETTINGS", patch: { media: { autoAdvanceShorts: !ctx.settings.media.autoAdvanceShorts } },
+        }),
         onSkipAd: () => {
           triggerSkipAd(video);
           setSkipAdVisible?.(canSkipAd(video));
@@ -639,7 +784,6 @@
           syncMediaState();
         },
         isClickThrough: () => Boolean(ctx.settings.clickThrough),
-        isHoldEvent: (e) => Boolean(HOLD[ctx.settings.hotkeys.hold]?.(e)),
       });
       mirror = built.mirror;
       pipHud = built.pipHud;
@@ -647,8 +791,7 @@
       controls = built.controls;
       setFeatureEnabled = built.setFeatureEnabled;
       toggleChatOpen = built.toggleChatOpen;
-      setHovered = built.setHovered;
-      setClickThrough = built.setClickThrough;
+      hover = built.hover;
       setSkipAdVisible = built.setSkipAdVisible;
       setSubtitle = built.setSubtitle;
       setChatOpacity = built.setChatOpacity;
@@ -657,9 +800,6 @@
       syncMediaState();
       controls?.flashIntro?.();
       syncPipOpacity(false);
-      for (const ev of MEDIA_EVENTS) {
-        video.addEventListener(ev, syncMediaState, { signal: ac.signal });
-      }
       mediaSyncTimer = setInterval(() => {
         if (!ac.signal.aborted && !w.closed) syncMediaState();
       }, 250);
@@ -669,7 +809,7 @@
       w.addEventListener("pagehide", leave, { signal: ac.signal });
       w.addEventListener("keydown", (e) => controls?.handleKeydown?.(e), { signal: ac.signal });
       attachPeekAndShortcutListeners(w, ac.signal, ctx.myTabId, {
-        onHoldKey: (hovered) => setHovered?.(hovered),
+        onHoldKey: hover.setHoldHovered,
       });
       w.addEventListener(
         "wheel",
@@ -720,8 +860,8 @@
           rect: readRect(),
           dpr: w.devicePixelRatio,
         }).then((res) => {
-          engineConnected = Boolean(res?.engineConnected);
-          ctx.engineConnected = engineConnected;
+          if (ac.signal.aborted) return;
+          setEngineConnected(res?.engineConnected);
           if (typeof res?.peekActive === "boolean") {
             ctx.enginePeekActive = res.peekActive;
           }
@@ -758,20 +898,50 @@
       });
     }, leave);
 
-    video.addEventListener(
-      "loadeddata",
-      () => {
-        for (const tr of stream.getTracks()) tr.stop();
-        stream = video.captureStream();
-        if (mirror) mirror.srcObject = stream;
-      },
-      { signal: ac.signal },
-    );
+    function bindVideo() {
+      for (const ev of MEDIA_EVENTS) {
+        video.addEventListener(ev, syncMediaState, { signal: videoAc.signal });
+      }
+      video.addEventListener("loadeddata", () => rebindVideo(video), { signal: videoAc.signal });
+    }
+
+    function rebindVideo(nextVideo) {
+      if (ac.signal.aborted || !nextVideo?.isConnected) return;
+      let nextStream;
+      try {
+        nextStream = nextVideo.captureStream();
+      } catch {
+        return;
+      }
+      if (video !== nextVideo) {
+        videoAc.abort();
+        unmark();
+        ctx.video = video = nextVideo;
+        unmark = markSource(video);
+        videoAc = new AbortController();
+        bindVideo();
+      }
+      nav.reset();
+      controls?.cancelInteraction();
+      const previous = stream;
+      stream = nextStream;
+      if (mirror) {
+        mirror.srcObject = stream;
+        mirror.play().catch(() => {});
+      }
+      for (const tr of previous.getTracks()) tr.stop();
+      subObs?.refresh?.();
+      syncMediaState();
+    }
+    bindVideo();
 
     let lastShowChat = Boolean(ctx.settings.showChat);
 
     return {
-      video,
+      rebindVideo,
+      isTransitioning: nav.isTransitioning,
+      navigate: nav.navigate,
+      suppressSeek: nav.suppressSeek,
       settingsChanged: () => {
         const showChat = Boolean(ctx.settings.showChat);
         if (showChat !== lastShowChat) {
@@ -779,13 +949,14 @@
           setFeatureEnabled?.(showChat);
         }
         syncPipOpacity(false);
-        setClickThrough?.(Boolean(ctx.settings.clickThrough));
+        hover?.setClickThrough(Boolean(ctx.settings.clickThrough));
+        syncMediaState();
       },
       peekChanged: () => {
         syncPipOpacity(false);
       },
       engineStateChanged: (connected) => {
-        engineConnected = Boolean(connected);
+        setEngineConnected(connected);
         syncPipOpacity(false);
       },
       showHud,
@@ -794,7 +965,7 @@
         syncPipOpacity(false);
       },
       setHovered: (hovered) => {
-        setHovered?.(hovered);
+        hover?.setEngineHovered(hovered);
       },
       setTabMuted: (muted) => {
         ctx.tabMuted = Boolean(muted);
@@ -802,14 +973,15 @@
       },
       exit() {
         ac.abort();
+        videoAc.abort();
+        nav.stop();
         controls?.destroy?.();
         subObs?.stop?.();
         clearTimeout(hudTimer);
         clearInterval(rectSyncTimer);
         clearInterval(adPollTimer);
         clearInterval(mediaSyncTimer);
-        video.classList.remove(DOCPIP_SOURCE_CLASS);
-        if (!originalHasClass && !video.getAttribute("class")) video.removeAttribute("class");
+        unmark();
         for (const tr of stream.getTracks()) tr.stop();
         if (!win) return;
         send({ type: "PIP_CLOSED" });
@@ -820,11 +992,12 @@
 
   function enterPopupPip({ width, height, ratio, chatUrl, showChat }, leave, env) {
     const { ctx, send, canSkipAd, triggerSkipAd, chatUrlFor } = env;
-    const video = ctx.video;
-    const originalHasClass = video.hasAttribute("class");
-    video.classList.add(DOCPIP_SOURCE_CLASS);
+    let video = ctx.video;
+    let unmark = markSource(video);
     let closed = false;
+    const nav = createNavigation(env, rebindVideo, (text) => mediaSender.showHud(text));
     const mediaSender = Relay.createMediaSender(video, {
+      nav,
       canSkipAd,
       triggerSkipAd,
       getChatUrl: () => chatUrlFor(ctx.site),
@@ -835,6 +1008,16 @@
         }),
       getTabMuted: () => Boolean(ctx.tabMuted),
     });
+
+    function rebindVideo(nextVideo) {
+      if (closed || !nextVideo?.isConnected) return;
+      if (video !== nextVideo) {
+        unmark();
+        ctx.video = video = nextVideo;
+        unmark = markSource(video);
+      }
+      mediaSender.rebindVideo(video);
+    }
 
     send({
       type: "OPEN_POPUP_PIP",
@@ -852,7 +1035,11 @@
     });
 
     return {
-      video,
+      rebindVideo,
+      isTransitioning: nav.isTransitioning,
+      navigate: nav.navigate,
+      suppressSeek: nav.suppressSeek,
+      settingsChanged: mediaSender.pushMediaState,
       connectSender: mediaSender.connectSender,
       querySource: mediaSender.querySource,
       setTabMuted: (muted) => {
@@ -862,20 +1049,184 @@
       exit() {
         if (closed) return;
         closed = true;
+        nav.stop();
         mediaSender.stop();
-        video.classList.remove(DOCPIP_SOURCE_CLASS);
-        if (!originalHasClass && !video.getAttribute("class")) video.removeAttribute("class");
+        unmark();
         send({ type: "CLOSE_POPUP_PIP" });
       },
     };
   }
 
+  function videoReady(video) {
+    return video.readyState >= 1 && video.videoWidth > 0;
+  }
+
+  function waitVideoReady(video, signal, timeout, ready = videoReady) {
+    if (signal.aborted || ready(video)) return Promise.resolve(!signal.aborted);
+    return new Promise((resolve) => {
+      const events = ["loadedmetadata", "loadeddata", "canplay", "playing"];
+      const deadline = performance.now() + timeout;
+      let timer = setTimeout(check, 100);
+      function check() {
+        clearTimeout(timer);
+        const left = deadline - performance.now();
+        if (ready(video) || left <= 0) finish();
+        else timer = setTimeout(check, Math.min(left, 100));
+      }
+      function finish() {
+        clearTimeout(timer);
+        signal.removeEventListener("abort", finish);
+        for (const event of events) video.removeEventListener(event, check);
+        resolve(!signal.aborted && ready(video));
+      }
+      for (const event of events) video.addEventListener(event, check);
+      signal.addEventListener("abort", finish, { once: true });
+    });
+  }
+
   function enterNativePip(request, leave, env) {
-    const { ctx, send, videoRatio } = env;
-    const video = ctx.video;
+    const { ctx, send, videoRatio, getFeedKind } = env;
+    let video = ctx.video;
     const ac = new AbortController();
+    const feedKind = getFeedKind();
+    const ott = Navigation.isOttEpisodeSite(ctx.siteId, location.hostname);
+    const useMediaSession = Boolean(feedKind) || ott;
+    const nav = createNavigation(env, rebindVideo, null, {
+      beforeEpisodeClick: beginHold,
+      onTransitionAbort: restoreVideo,
+    });
+    const bindTimers = [];
+    let pipWindow = null;
+    let videoAc = new AbortController();
     let opened = false;
     let currentSubtitle = "";
+    let holdVideo = null;
+    let holdAc = null;
+    let holdTimer = null;
+    let holdPending = null;
+    let handoffInProgress = null;
+    let rebindSeq = 0;
+    let pendingVideo = null;
+
+    function bindMediaSession(enabled) {
+      send({ type: "BIND_MEDIA_SESSION", enabled, hasPrev: Boolean(feedKind), hasNext: true });
+    }
+
+    function clearBindTimers() {
+      for (const timer of bindTimers) clearTimeout(timer);
+      bindTimers.length = 0;
+    }
+
+    function scheduleMediaSessionBind() {
+      if (!useMediaSession || ac.signal.aborted) return;
+      clearBindTimers();
+      bindMediaSession(true);
+      for (const delay of [1000, 2500]) bindTimers.push(setTimeout(() => bindMediaSession(true), delay));
+    }
+
+    function isHolding() {
+      return Boolean(holdVideo && document.pictureInPictureElement === holdVideo);
+    }
+
+    function releaseHold() {
+      clearTimeout(holdTimer);
+      holdTimer = null;
+      holdAc?.abort();
+      holdAc = null;
+      if (!holdVideo) return;
+      for (const track of holdVideo.srcObject?.getTracks() ?? []) track.stop();
+      holdVideo.srcObject = null;
+      holdVideo.remove();
+      holdVideo = null;
+    }
+
+    function handoff(target) {
+      // Set the marker before requestPictureInPicture can synchronously fire leave.
+      handoffInProgress = Promise.resolve().then(() => {
+        if (ac.signal.aborted) return;
+        target.disablePictureInPicture = false;
+        target.removeAttribute?.("disablepictureinpicture");
+        return target.requestPictureInPicture();
+      }).finally(() => { handoffInProgress = null; });
+      return handoffInProgress;
+    }
+
+    // A vanished button or a stalled episode should give the user their original player back.
+    async function restoreVideo() {
+      if (handoffInProgress) await handoffInProgress.catch(() => {});
+      if (ac.signal.aborted || !isHolding()) return;
+      clearTimeout(holdTimer);
+      ++rebindSeq;
+      pendingVideo = null;
+      nav.reset();
+      if (video?.isConnected && videoReady(video)) {
+        try {
+          const pw = await handoff(video);
+          releaseHold();
+          reportOpened(pw);
+          scheduleMediaSessionBind();
+          return;
+        } catch {}
+      }
+      // Keep the owner available to exit() so it can explicitly close native PiP.
+      if (!ac.signal.aborted) leave();
+      releaseHold();
+    }
+
+    function armHoldTimeout() {
+      clearTimeout(holdTimer);
+      holdTimer = setTimeout(restoreVideo, OTT_FOLLOW_MS);
+    }
+
+    // Chrome allows a gesture-free switch while another video still owns native PiP.
+    async function acquireHold() {
+      try {
+        holdAc = new AbortController();
+        const { signal } = holdAc;
+        const placeholder = holdVideo = document.createElement("video");
+        placeholder.dataset.ghostpipPipHold = "1";
+        placeholder.muted = placeholder.playsInline = placeholder.autoplay = true;
+        placeholder.style.cssText = "position:fixed;left:-9999px;top:-9999px;width:2px;height:2px;opacity:0;pointer-events:none;";
+        const canvas = document.createElement("canvas");
+        canvas.width = 320;
+        canvas.height = Math.max(120, Math.round(320 * videoRatio(video)) & ~1);
+        const context = canvas.getContext("2d");
+        context.fillStyle = "#0b0d12";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        placeholder.srcObject = canvas.captureStream(1);
+        document.documentElement.appendChild(placeholder);
+        const playing = placeholder.play().catch(() => {});
+        const ready = waitVideoReady(placeholder, signal, 1500, (v) => v.readyState >= 1);
+        // A hidden document can defer play() indefinitely, even after metadata is available.
+        await Promise.race([playing, ready]);
+        if (!await ready || signal.aborted || !document.pictureInPictureElement) {
+          releaseHold();
+          return false;
+        }
+        placeholder.addEventListener("leavepictureinpicture", () => {
+          if (handoffInProgress || ac.signal.aborted) return;
+          releaseHold();
+          leave();
+        }, { signal });
+        await handoff(placeholder);
+        if (signal.aborted) return false;
+        armHoldTimeout();
+        return true;
+      } catch {
+        releaseHold();
+        return false;
+      }
+    }
+
+    function beginHold() {
+      if (ac.signal.aborted || !opened || !document.pictureInPictureElement) return false;
+      if (isHolding()) {
+        armHoldTimeout();
+        return true;
+      }
+      holdPending ??= acquireHold().finally(() => { holdPending = null; });
+      return holdPending;
+    }
 
     const subObs = Subtitles?.observe?.(
       () => video,
@@ -895,17 +1246,20 @@
     }
 
     function reportOpened(pw) {
-      if (opened || !pw) return;
-      opened = true;
+      if (ac.signal.aborted || !pw || pw === pipWindow) return;
+      pipWindow = pw;
       pw.addEventListener?.(
         "resize",
         () => {
-          if (!ac.signal.aborted && pw.width > 0 && pw.height > 0) {
+          if (pw === pipWindow && pw.width > 0 && pw.height > 0) {
             send({ type: "PIP_RECT_UPDATED", rect: readNativeRect(pw) });
           }
         },
         { signal: ac.signal },
       );
+      if (opened) return;
+      opened = true;
+      scheduleMediaSessionBind();
       // The native PiP window's screen position is not exposed to pages; the opener's position is a
       // placeholder and the engine matches on size.
       send({
@@ -920,19 +1274,100 @@
         }
       });
     }
-    video.addEventListener("enterpictureinpicture", (e) => reportOpened(e.pictureInPictureWindow), { signal: ac.signal });
-    video.addEventListener("leavepictureinpicture", leave, { signal: ac.signal });
+    function bindVideo() {
+      const options = { signal: videoAc.signal };
+      video.addEventListener("enterpictureinpicture", (e) => reportOpened(e.pictureInPictureWindow), options);
+      video.addEventListener("leavepictureinpicture", () => {
+        if (handoffInProgress || isHolding()) return;
+        // The site's replacement may arrive shortly after it removes the old player.
+        if (video.isConnected || !useMediaSession) leave();
+      }, options);
+      video.addEventListener("ended", nav.checkAutoAdvance, options);
+      video.addEventListener("timeupdate", nav.checkAutoAdvance, options);
+    }
+
+    async function rebindVideo(nextVideo) {
+      // A readiness wait can be superseded, but a native PiP request cannot be cancelled.
+      if (handoffInProgress) await handoffInProgress.catch(() => {});
+      if (ac.signal.aborted || !opened || !nextVideo?.isConnected) return;
+      if (nextVideo === video && !isHolding()) return nav.reset();
+      // Both the document scan and the episode poll can discover the same video.
+      if (pendingVideo === nextVideo) return;
+      const seq = ++rebindSeq;
+      pendingVideo = nextVideo;
+      const ready = await waitVideoReady(nextVideo, ac.signal, 8000);
+      if (ac.signal.aborted || seq !== rebindSeq) return;
+      if (!ready || !nextVideo.isConnected) {
+        pendingVideo = null;
+        return;
+      }
+      videoAc.abort();
+      videoAc = new AbortController();
+      ctx.video = video = nextVideo;
+      nav.reset();
+      bindVideo();
+      subObs?.refresh?.();
+      clearBindTimers();
+      try {
+        const pw = await handoff(nextVideo);
+        if (ac.signal.aborted || seq !== rebindSeq) return;
+        releaseHold();
+        reportOpened(pw);
+        scheduleMediaSessionBind();
+      } catch {
+        if (ac.signal.aborted || seq !== rebindSeq) return;
+        if (!isHolding() && document.pictureInPictureElement !== nextVideo) {
+          releaseHold();
+          leave();
+        }
+      } finally {
+        if (seq === rebindSeq) pendingVideo = null;
+      }
+    }
+
+    bindVideo();
+    if (ott) {
+      const capture = { capture: true, signal: ac.signal };
+      const isNextTarget = (e) => e.isTrusted && Navigation.isNextEpisodeTarget(ctx.siteId, e.target, video, document);
+      document.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 || document.pictureInPictureElement !== video || !isNextTarget(e)) return;
+        beginHold();
+        nav.watchEpisodeTransition();
+      }, capture);
+      // A very short press can beat the first canvas frame. Only defer that click.
+      document.addEventListener("click", async (e) => {
+        if (!holdPending || isHolding() || !isNextTarget(e)) return;
+        const target = e.target;
+        const click = new MouseEvent("click", e);
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        await holdPending;
+        if (ac.signal.aborted) return;
+        if (target.isConnected) target.dispatchEvent(click);
+        else restoreVideo();
+      }, capture);
+    }
     Promise.resolve(request).then(reportOpened, leave);
     return {
-      video,
+      rebindVideo,
+      isTransitioning: () => isHolding() || nav.isTransitioning(),
+      navigate: nav.navigate,
+      suppressSeek: nav.suppressSeek,
       exit() {
         ac.abort();
+        videoAc.abort();
+        nav.stop();
+        clearBindTimers();
         subObs?.stop?.();
         if (opened) {
+          if (useMediaSession) bindMediaSession(false);
           send({ type: "PIP_SUBTITLE", text: "" });
           send({ type: "PIP_CLOSED" });
         }
-        if (document.pictureInPictureElement === video) document.exitPictureInPicture().catch(() => {});
+        if (document.pictureInPictureElement === video || isHolding()) {
+          document.exitPictureInPicture().catch(() => {});
+        }
+        releaseHold();
       },
     };
   }
@@ -957,7 +1392,10 @@
     const chatUrl = chatUrlFor(ctx.site);
     const showChat = Boolean(ctx.settings.showChat && chatUrl);
     const prefW = ctx.layout.pipWidth ?? DEFAULT_FLOAT_WIDTH;
-    const size = floatSize(video, prefW, Math.max(prefW, MAX_FLOAT_HEIGHT));
+    const maxHeight = videoRatio(video) > 1.1
+      ? Math.min(MAX_FLOAT_HEIGHT, Math.max(420, Math.round((window.screen?.availHeight || 900) * 0.56)))
+      : Math.max(prefW, MAX_FLOAT_HEIGHT);
+    const size = floatSize(video, prefW, maxHeight);
     const height = size.h + (showChat ? (ctx.layout.pipChatHeight ?? PIP_CHAT_HEIGHT) : 0);
     if (ctx.activeDocPipTabId != null && ctx.activeDocPipTabId !== ctx.myTabId) {
       for (const tr of stream.getTracks()) tr.stop();
@@ -967,6 +1405,8 @@
   }
 
   globalThis.GhostPiPDocPip = Object.freeze({
+    FEED_FOLLOW_MS,
+    OTT_FOLLOW_MS,
     resizeDocPipWindow,
     buildPipDocument,
     enterDocPip,
