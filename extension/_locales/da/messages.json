@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Gennemsigtigt billede-i-billede"
   },
   "extDescription": {
-    "message": "Gennemsigtig PiP, som klik går igennem, og som viger for markøren. Til streaming- og videosider."
+    "message": "Gennemsigtig PiP-video med livechat og undertekster over spil og apps. Du kan klikke igennem, og videoen viger for markøren."
   },
   "cmdClickThrough": {
     "message": "Slå klik igennem til/fra (spøgelsestilstand)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Giv adgang til alle websteder for at bruge dette."
+  },
+  "reviewPromptTitle": {
+    "message": "Kan du lide GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "En kort anmeldelse hjælper andre med at finde udvidelsen."
+  },
+  "reviewPromptAction": {
+    "message": "Skriv en anmeldelse"
+  },
+  "reviewPromptDismiss": {
+    "message": "Luk"
   }
 }

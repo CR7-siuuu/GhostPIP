@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: ಪಾರದರ್ಶಕ ಪಿಕ್ಚರ್-ಇನ್-ಪಿಕ್ಚರ್"
   },
   "extDescription": {
-    "message": "ಕರ್ಸರ್ ತಪ್ಪಿಸುವ ಪಾರದರ್ಶಕ, ಕ್ಲಿಕ್-ಥ್ರೂ PiP. ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ವೀಡಿಯೊ ತಾಣಗಳಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ."
+    "message": "ಆಟ ಮತ್ತು ಕೆಲಸಕ್ಕೆ ಪಾರದರ್ಶಕ ಫ್ಲೋಟಿಂಗ್ PiP ವೀಡಿಯೊ ಪ್ಲೇಯರ್. ಕ್ಲಿಕ್-ಥ್ರೂ, ಕರ್ಸರ್ ಆಟೋ-ಡಾಜ್, ಲೈವ್ ಚಾಟ್ ಮತ್ತು ಉಪಶೀರ್ಷಿಕೆಗಳಿವೆ."
   },
   "cmdClickThrough": {
     "message": "ಕ್ಲಿಕ್-ಥ್ರೂ ಆನ್/ಆಫ್ ಮಾಡಿ (ಘೋಸ್ಟ್ ಮೋಡ್)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "ಇದನ್ನು ಬಳಸಲು ಎಲ್ಲ ಸೈಟ್‌ಗಳಿಗೆ ಪ್ರವೇಶವನ್ನು ಅನುಮತಿಸಿ."
+  },
+  "reviewPromptTitle": {
+    "message": "ನಿಮಗೆ GhostPiP ಇಷ್ಟವಾಯಿತೇ?"
+  },
+  "reviewPromptBody": {
+    "message": "ನಿಮ್ಮ ಕಿರು ವಿಮರ್ಶೆ ಇತರರಿಗೂ ಇದನ್ನು ಹುಡುಕಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ."
+  },
+  "reviewPromptAction": {
+    "message": "ವಿಮರ್ಶೆ ಬರೆಯಿರಿ"
+  },
+  "reviewPromptDismiss": {
+    "message": "ಮುಚ್ಚಿ"
   }
 }

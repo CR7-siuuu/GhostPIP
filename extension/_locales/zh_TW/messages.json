@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP — 透明點擊穿透子母畫面 (PiP)"
   },
   "extDescription": {
-    "message": "透明、可點擊穿透並會自動閃避游標的子母畫面 (PiP)。支援各大直播與影片網站。"
+    "message": "不遮擋遊戲與工作的置頂透明懸浮影片子母畫面播放器。支援透明度調整、點擊穿透、游標自動閃避、即時聊天、字幕與多視窗 PiP。"
   },
   "cmdClickThrough": {
     "message": "切換點擊穿透（幽靈模式）"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "允許存取所有網站以使用此功能。"
+  },
+  "reviewPromptTitle": {
+    "message": "喜歡 GhostPiP 嗎？"
+  },
+  "reviewPromptBody": {
+    "message": "簡短的評價能幫助更多人發現它。"
+  },
+  "reviewPromptAction": {
+    "message": "撰寫評價"
+  },
+  "reviewPromptDismiss": {
+    "message": "關閉"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Permatomas vaizdas vaizde"
   },
   "extDescription": {
-    "message": "Permatomas PiP, praleidžiantis spustelėjimus ir vengiantis žymeklio. Veikia transliacijų ir vaizdo svetainėse."
+    "message": "Permatomas slankusis PiP grotuvas su pokalbiu gyvai ir subtitrais žaidimams ir darbui. Praleidžia paspaudimus ir vengia žymeklio."
   },
   "cmdClickThrough": {
     "message": "Įjungti / išjungti spustelėjimų praleidimą (vaiduoklio režimas)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Leiskite pasiekti visas svetaines, kad galėtumėte tai naudoti."
+  },
+  "reviewPromptTitle": {
+    "message": "Patinka „GhostPiP“?"
+  },
+  "reviewPromptBody": {
+    "message": "Trumpas atsiliepimas padės ir kitiems atrasti šį plėtinį."
+  },
+  "reviewPromptAction": {
+    "message": "Rašyti atsiliepimą"
+  },
+  "reviewPromptDismiss": {
+    "message": "Uždaryti"
   }
 }

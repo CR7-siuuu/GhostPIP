@@ -14,6 +14,76 @@ const chatFor = (href) => P.chatUrlFor(sites.find((s) => s.re.test(href))?.site 
 
 const RECT = { x: 10, y: 20, w: 480, h: 270 };
 
+test("sanitizeReviewPrompt resets missing, non-plain and malformed storage values", () => {
+  const fields = { count: 5, shown: true };
+  const invalid = [
+    undefined, null, 5, "5", true, {}, Object.assign([], fields), Object.assign(new Date(), fields),
+    Object.create(fields), Object.create({ __proto__: null, ...fields }),
+    { count: "5", shown: "true" }, { count: NaN, shown: 1 }, { count: Infinity, shown: [] },
+  ];
+  for (const raw of invalid) {
+    assert.deepEqual(plain(P.sanitizeReviewPrompt(raw)), { count: 0, shown: false });
+  }
+});
+
+test("sanitizeReviewPrompt clamps whole opens and preserves only a boolean shown flag", () => {
+  for (const [count, expected] of [[-4, 0], [0, 0], [1, 1], [4.99, 4], [5, 5], [Number.MAX_VALUE, 5]]) {
+    const raw = Object.freeze({ count, shown: true, extra: "ignored" });
+    assert.deepEqual(plain(P.sanitizeReviewPrompt(raw)), { count: expected, shown: true });
+  }
+  assert.deepEqual(plain(P.sanitizeReviewPrompt({ shown: true })), { count: 0, shown: true });
+  assert.deepEqual(plain(P.sanitizeReviewPrompt({ count: 3, shown: "false" })), { count: 3, shown: false });
+  assert.deepEqual(plain(P.sanitizeReviewPrompt({ __proto__: null, count: 2 })), { count: 2, shown: false });
+});
+
+test("recordPipOpenForReview counts five opens and stops requesting writes at the threshold or once shown", () => {
+  assert.equal(P.REVIEW_PROMPT_THRESHOLD, 5);
+  let state;
+  for (let count = 1; count <= 5; count++) {
+    const next = P.recordPipOpenForReview(state);
+    assert.deepEqual(plain(next), { state: { count, shown: false }, changed: true });
+    state = Object.freeze(next.state);
+  }
+  assert.deepEqual(plain(P.recordPipOpenForReview(state)), { state: { count: 5, shown: false }, changed: false });
+  for (const count of [0, 2, 5]) {
+    const shown = Object.freeze({ count, shown: true });
+    assert.deepEqual(plain(P.recordPipOpenForReview(shown)), { state: shown, changed: false });
+  }
+});
+
+test("the review prompt is eligible only when enabled, at threshold and still unshown", () => {
+  assert.equal(P.shouldShowReviewPrompt(undefined), false);
+  for (let count = 0; count < 5; count++) {
+    assert.equal(P.shouldShowReviewPrompt({ count, shown: false }), false);
+  }
+  for (const count of [5, 99]) {
+    const eligible = Object.freeze({ count, shown: false });
+    assert.equal(P.shouldShowReviewPrompt(eligible, { enabled: false }), false);
+    assert.equal(P.shouldShowReviewPrompt(eligible, { enabled: true }), true);
+    assert.equal(P.shouldShowReviewPrompt(eligible), true);
+    const shown = P.markReviewPromptShown(eligible);
+    assert.deepEqual(plain(shown), { count: 5, shown: true });
+    assert.equal(P.shouldShowReviewPrompt(shown), false);
+    assert.deepEqual(plain(P.markReviewPromptShown(shown)), plain(shown));
+  }
+  assert.deepEqual(plain(P.markReviewPromptShown({ count: 2 })), { count: 2, shown: true });
+});
+
+test("reviewUrlFor resolves Chrome and Edge store URLs and falls back to Chrome for unknown IDs", () => {
+  const id = "aobdinpjpmbnmbikjkmolfgeoooabfaa";
+  const url = "https://chromewebstore.google.com/detail/aobdinpjpmbnmbikjkmolfgeoooabfaa/reviews";
+  const edgeUrl = "https://microsoftedge.microsoft.com/addons/detail/bjoajcopnpdegaaglhdnagcpmeljlghm";
+  assert.ok(Object.isFrozen(P.STORE_REVIEW_URLS));
+  assert.equal(P.STORE_REVIEW_URLS[id], url);
+  assert.equal(P.DEFAULT_REVIEW_URL, url);
+  assert.equal(P.reviewUrlFor(id), url);
+  assert.equal(P.STORE_REVIEW_URLS.bjoajcopnpdegaaglhdnagcpmeljlghm, edgeUrl);
+  assert.equal(P.reviewUrlFor("bjoajcopnpdegaaglhdnagcpmeljlghm"), edgeUrl);
+  for (const unknown of ["abcdefghijklmnopabcdefghijklmnop", "dev", "", null, undefined, "constructor", "__proto__"]) {
+    assert.equal(P.reviewUrlFor(unknown), url);
+  }
+});
+
 test("dynamically injected scripts have navigation ready before relay, PiP and content", () => {
   const files = [...P.CONTENT_JS];
   const i = files.indexOf("content/navigation.js");

@@ -275,6 +275,22 @@
           </div>
         </details>
       </div>
+
+      <section id="reviewCard" class="review-card" hidden>
+        <div class="review-head">
+          <svg class="review-star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.75l2.86 5.79 6.39.93-4.62 4.5 1.09 6.36L12 17.32l-5.72 3.01 1.09-6.36-4.62-4.5 6.39-.93L12 2.75z" />
+          </svg>
+          <div class="label-stack review-copy">
+            <strong class="review-title" data-i18n="reviewPromptTitle"></strong>
+            <small data-i18n="reviewPromptBody"></small>
+          </div>
+          <button id="reviewDismiss" type="button" class="review-close" data-i18n-aria-label="reviewPromptDismiss" data-i18n-title="reviewPromptDismiss">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" /></svg>
+          </button>
+        </div>
+        <button id="reviewAction" type="button" class="btn review-btn" data-i18n="reviewPromptAction"></button>
+      </section>
     </main>
 
     <script src="../shared/i18n.js"></script>

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: ภาพซ้อนภาพแบบโปร่งใส"
   },
   "extDescription": {
-    "message": "PiP โปร่งใสที่คลิกทะลุได้และหลบเคอร์เซอร์ ใช้ได้กับเว็บสตรีมมิงและวิดีโอ"
+    "message": "ดูวิดีโอ PiP ในหน้าต่างลอยเหนือเกมและแอปต่าง ๆ พร้อมแชทสดและคำบรรยาย ปรับความโปร่งใสได้ คลิกทะลุได้ และหลบเคอร์เซอร์อัตโนมัติ"
   },
   "cmdClickThrough": {
     "message": "เปิด/ปิดคลิกทะลุ (โหมดผี)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "อนุญาตการเข้าถึงทุกเว็บไซต์เพื่อใช้สิ่งนี้"
+  },
+  "reviewPromptTitle": {
+    "message": "ชอบ GhostPiP ไหม"
+  },
+  "reviewPromptBody": {
+    "message": "รีวิวสั้น ๆ ของคุณช่วยให้คนอื่นพบส่วนขยายนี้ได้ง่ายขึ้น"
+  },
+  "reviewPromptAction": {
+    "message": "เขียนรีวิว"
+  },
+  "reviewPromptDismiss": {
+    "message": "ปิด"
   }
 }

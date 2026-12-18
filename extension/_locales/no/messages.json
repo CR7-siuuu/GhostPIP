@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Gjennomsiktig bilde-i-bilde"
   },
   "extDescription": {
-    "message": "Gjennomsiktig PiP med klikk gjennom som unngår markøren. Fungerer på strømme- og videosider."
+    "message": "Flytende, gjennomsiktig PiP-video med livechat og undertekster til spill og jobb. Du kan klikke gjennom, og videoen unngår pekeren."
   },
   "cmdClickThrough": {
     "message": "Slå klikk gjennom av/på (Ghost-modus)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Gi tilgang til alle nettsteder for å bruke dette."
+  },
+  "reviewPromptTitle": {
+    "message": "Liker du GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "En kort anmeldelse hjelper andre med å finne utvidelsen."
+  },
+  "reviewPromptAction": {
+    "message": "Skriv en anmeldelse"
+  },
+  "reviewPromptDismiss": {
+    "message": "Lukk"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: نافذة صورة داخل صورة شفافة"
   },
   "extDescription": {
-    "message": "نافذة PiP شفافة تمرّر النقرات وتتفادى المؤشر. تعمل على مواقع البث المباشر والفيديو."
+    "message": "شاهد الفيديو في نافذة PiP عائمة وشفافة مع دردشة مباشرة وترجمة أثناء اللعب والعمل. تمرّر النافذة النقرات وتتفادى المؤشر تلقائيًا."
   },
   "cmdClickThrough": {
     "message": "تبديل تمرير النقرات (وضع الشبح)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "اسمح بالوصول إلى جميع المواقع لاستخدام هذا."
+  },
+  "reviewPromptTitle": {
+    "message": "هل يعجبك GhostPiP؟"
+  },
+  "reviewPromptBody": {
+    "message": "تقييمك المختصر يساعد الآخرين على اكتشاف الإضافة."
+  },
+  "reviewPromptAction": {
+    "message": "كتابة تقييم"
+  },
+  "reviewPromptDismiss": {
+    "message": "إغلاق"
   }
 }

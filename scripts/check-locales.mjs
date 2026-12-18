@@ -13,6 +13,7 @@ export const STORE_LOCALES = [
   "pt_BR", "pt_PT", "ro", "ru", "sk", "sl", "sr", "sv", "sw", "ta", "te", "th", "tr", "uk", "vi", "zh_CN", "zh_TW",
 ];
 
+const THIRD_PARTY_BRAND = /youtube|twitch|chzzk|soop|afreeca|netflix|disney|prime\s*video|coupang|tving|wavve|watcha|laftel|hulu|paramount|peacock|crunchyroll|tiktok|instagram|apple\s*tv|hbomax|\bmax\b|serieson|유튜브|치지직|트위치|넷플릭스|틱톡|인스타그램/i;
 const errors = [];
 const read = (loc) => JSON.parse(fs.readFileSync(path.join(LOCALES, loc, "messages.json"), "utf8"));
 const tags = (s) => (s.match(/<\/?[a-z]+(?:\s[^>]*)?>/g) ?? []).sort().join("");
@@ -48,11 +49,14 @@ for (const loc of STORE_LOCALES) {
     if (enPh !== ph) errors.push(`${loc}.${key}: placeholders object differs from en`);
   }
   for (const key of Object.keys(msgs)) if (!(key in master)) errors.push(`${loc}.${key}: not in en`);
+  if (!/^GhostPiP\b/.test(msgs.extName.message)) errors.push(`${loc}.extName: must start with "GhostPiP"`);
+  if ([...msgs.extName.message].length > 45) errors.push(`${loc}.extName: over 45 characters`);
   if ([...msgs.extDescription.message].length > 132) errors.push(`${loc}.extDescription: over 132 characters`);
-  if (/youtube|twitch|chzzk|soop|afreeca|netflix|disney|prime video|coupang|tving|wavve|watcha|laftel|hulu|paramount|peacock|crunchyroll|유튜브|치지직|트위치|넷플릭스/i.test(msgs.extDescription.message)) {
-    errors.push(`${loc}.extDescription: must not mention specific third-party platform names`);
+  for (const key of ["extName", "extDescription"]) {
+    if (THIRD_PARTY_BRAND.test(msgs[key].message)) {
+      errors.push(`${loc}.${key}: must not mention specific third-party platform names`);
+    }
   }
-  if (msgs.extName.message !== "GhostPiP") errors.push(`${loc}.extName: must stay "GhostPiP"`);
 }
 
 for (const dir of fs.readdirSync(LOCALES)) {

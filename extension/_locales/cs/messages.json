@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Průhledný obraz v obraze"
   },
   "extDescription": {
-    "message": "Průhledné PiP, kterým procházejí kliknutí a které uhýbá kurzoru. Pro streamovací a video weby."
+    "message": "Plovoucí průhledný PiP přehrávač videa s živým chatem a titulky pro hry i práci. Propouští kliknutí a sám uhýbá kurzoru."
   },
   "cmdClickThrough": {
     "message": "Přepnout proklikávání (režim ducha)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Pro použití této funkce povolte přístup ke všem webům."
+  },
+  "reviewPromptTitle": {
+    "message": "Líbí se vám GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Krátká recenze pomůže ostatním rozšíření najít."
+  },
+  "reviewPromptAction": {
+    "message": "Napsat recenzi"
+  },
+  "reviewPromptDismiss": {
+    "message": "Zavřít"
   }
 }

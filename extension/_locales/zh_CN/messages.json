@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP — 透明点击穿透画中画 (PiP)"
   },
   "extDescription": {
-    "message": "透明、可点击穿透并会自动避开光标的画中画 (PiP)。支持各大直播与视频网站。"
+    "message": "不遮挡游戏与工作的置顶透明悬浮视频画中画播放器。支持透明度调节、点击穿透、光标自动避让、实时聊天、字幕与多窗口 PiP。"
   },
   "cmdClickThrough": {
     "message": "切换点击穿透（幽灵模式）"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "允许访问所有网站以使用此功能。"
+  },
+  "reviewPromptTitle": {
+    "message": "喜欢 GhostPiP 吗？"
+  },
+  "reviewPromptBody": {
+    "message": "简短的评价能帮助更多人发现它。"
+  },
+  "reviewPromptAction": {
+    "message": "去写评价"
+  },
+  "reviewPromptDismiss": {
+    "message": "关闭"
   }
 }

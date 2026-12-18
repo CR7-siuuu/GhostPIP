@@ -21,6 +21,13 @@ function patternMatches(pattern, href) {
   return m[2] ? u.hostname === m[3] || u.hostname.endsWith(`.${m[3]}`) : u.hostname === m[3];
 }
 
+test("the manifest localizes store metadata and keeps a compact short name", () => {
+  assert.equal(manifest.name, "__MSG_extName__");
+  assert.equal(manifest.description, "__MSG_extDescription__");
+  assert.equal(manifest.short_name, "GhostPiP");
+  assert.ok([...manifest.short_name].length <= 12);
+});
+
 test("required host permissions are exactly the supported sites", () => {
   assert.deepEqual([...manifest.host_permissions].sort(), supportedHosts);
   for (const p of [...manifest.host_permissions, ...manifest.permissions]) assert.doesNotMatch(p, BROAD, p);

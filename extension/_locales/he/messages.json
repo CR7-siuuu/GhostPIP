@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: תמונה בתוך תמונה שקופה"
   },
   "extDescription": {
-    "message": "PiP שקוף שמעביר לחיצות ומתחמק מהסמן. פועל באתרי סטרימינג ווידאו."
+    "message": "צפו בווידאו עם צ'אט חי וכתוביות בזמן משחק ועבודה. נגן PiP צף ושקוף מעביר לחיצות ומתחמק אוטומטית מסמן העכבר."
   },
   "cmdClickThrough": {
     "message": "הפעלה/כיבוי של העברת לחיצות (מצב רפאים)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "יש לאפשר גישה לכל האתרים כדי להשתמש בזה."
+  },
+  "reviewPromptTitle": {
+    "message": "אהבת את GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "ביקורת קצרה תעזור גם לאחרים לגלות את התוסף."
+  },
+  "reviewPromptAction": {
+    "message": "כתיבת ביקורת"
+  },
+  "reviewPromptDismiss": {
+    "message": "סגירה"
   }
 }

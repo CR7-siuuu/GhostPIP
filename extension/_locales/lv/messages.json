@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Caurspīdīgs attēls attēlā"
   },
   "extDescription": {
-    "message": "Caurspīdīgs PiP ar klikšķu caurlaidību, kas izvairās no kursora. Darbojas straumēšanas un video vietnēs."
+    "message": "Caurspīdīgs peldošs PiP video ar tiešraides tērzēšanu un subtitriem spēlēm un darbam. Laiž cauri klikšķus un izvairās no kursora."
   },
   "cmdClickThrough": {
     "message": "Ieslēgt/izslēgt klikšķu caurlaidību (spoka režīms)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Atļaujiet piekļuvi visām vietnēm, lai to izmantotu."
+  },
+  "reviewPromptTitle": {
+    "message": "Vai jums patīk GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Īsa atsauksme palīdzēs arī citiem atrast šo paplašinājumu."
+  },
+  "reviewPromptAction": {
+    "message": "Rakstīt atsauksmi"
+  },
+  "reviewPromptDismiss": {
+    "message": "Aizvērt"
   }
 }

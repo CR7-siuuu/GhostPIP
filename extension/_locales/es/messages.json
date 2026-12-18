@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Imagen en imagen transparente"
   },
   "extDescription": {
-    "message": "PiP transparente que deja pasar los clics y esquiva el cursor. Para sitios de streaming y vídeo."
+    "message": "Vídeo PiP flotante y transparente con chat en directo y subtítulos para jugar y trabajar. Deja pasar los clics y esquiva el cursor."
   },
   "cmdClickThrough": {
     "message": "Activar/desactivar clic a través (modo fantasma)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Permite el acceso a todos los sitios para usar esto."
+  },
+  "reviewPromptTitle": {
+    "message": "¿Te gusta GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Una breve reseña ayuda a otras personas a descubrirlo."
+  },
+  "reviewPromptAction": {
+    "message": "Escribir una reseña"
+  },
+  "reviewPromptDismiss": {
+    "message": "Cerrar"
   }
 }

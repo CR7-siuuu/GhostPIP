@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: पारदर्शी पिक्चर-इन-पिक्चर"
   },
   "extDescription": {
-    "message": "पारदर्शी, क्लिक-थ्रू PiP जो आपके कर्सर से हट जाता है। स्ट्रीमिंग और वीडियो साइटों पर काम करता है।"
+    "message": "गेम खेलते या काम करते समय लाइव चैट और सबटाइटल के साथ वीडियो देखें। पारदर्शी फ़्लोटिंग PiP प्लेयर में क्लिक-थ्रू और कर्सर ऑटो-डॉज।"
   },
   "cmdClickThrough": {
     "message": "क्लिक-थ्रू चालू/बंद करें (घोस्ट मोड)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "इसका इस्तेमाल करने के लिए सभी साइटों के एक्सेस की अनुमति दें।"
+  },
+  "reviewPromptTitle": {
+    "message": "क्या आपको GhostPiP पसंद है?"
+  },
+  "reviewPromptBody": {
+    "message": "आपकी छोटी सी समीक्षा से दूसरों को भी इसे खोजने में मदद मिलती है।"
+  },
+  "reviewPromptAction": {
+    "message": "समीक्षा लिखें"
+  },
+  "reviewPromptDismiss": {
+    "message": "बंद करें"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: স্বচ্ছ পিকচার-ইন-পিকচার"
   },
   "extDescription": {
-    "message": "স্বচ্ছ PiP যা ক্লিক পার হতে দেয় এবং কার্সর থেকে সরে যায়। স্ট্রিমিং ও ভিডিও সাইটে কাজ করে।"
+    "message": "গেম খেলা বা কাজের সময় স্বচ্ছ ভাসমান PiP ভিডিওতে লাইভ চ্যাট ও সাবটাইটেল দেখুন। এটি ক্লিক পার হতে দেয় আর কার্সর থেকে সরে যায়।"
   },
   "cmdClickThrough": {
     "message": "ক্লিক-থ্রু চালু/বন্ধ (ঘোস্ট মোড)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "এটি ব্যবহার করতে সব সাইটে অ্যাক্সেসের অনুমতি দিন।"
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiP ভালো লাগছে?"
+  },
+  "reviewPromptBody": {
+    "message": "আপনার ছোট্ট একটি রিভিউ অন্যদেরও এটি খুঁজে পেতে সাহায্য করবে।"
+  },
+  "reviewPromptAction": {
+    "message": "রিভিউ লিখুন"
+  },
+  "reviewPromptDismiss": {
+    "message": "বন্ধ করুন"
   }
 }

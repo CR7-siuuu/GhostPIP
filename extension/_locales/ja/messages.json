@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP — 透明・クリック透過 ピクチャーインピクチャー (PiP)"
   },
   "extDescription": {
-    "message": "カーソルを自動でよける、透明でクリックが透過する PiP。ライブ配信サイトや動画サイトに対応。"
+    "message": "ゲームや作業を邪魔しない最前面の透過フローティング動画プレーヤー。透明度調整、クリック透過、カーソル自動回避、ライブチャット・字幕・複数PiPに対応。"
   },
   "cmdClickThrough": {
     "message": "クリック透過の切り替え（ゴーストモード）"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "これを使用するには、すべてのサイトへのアクセスを許可してください。"
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiPはお役に立っていますか？"
+  },
+  "reviewPromptBody": {
+    "message": "短いレビューが開発の大きな励みになります。"
+  },
+  "reviewPromptAction": {
+    "message": "レビューを書く"
+  },
+  "reviewPromptDismiss": {
+    "message": "閉じる"
   }
 }

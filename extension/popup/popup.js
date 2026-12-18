@@ -47,6 +47,9 @@
     autoAdvanceShorts: document.getElementById("autoAdvanceShorts"),
     hold: document.getElementById("hold"),
     engineBanner: document.getElementById("engineBanner"),
+    reviewCard: document.getElementById("reviewCard"),
+    reviewAction: document.getElementById("reviewAction"),
+    reviewDismiss: document.getElementById("reviewDismiss"),
   };
 
   if (els.seekSec) {
@@ -58,6 +61,7 @@
   const ALL_SITES_ORIGINS = ["http://*/*", "https://*/*"];
   let recordingTarget = null;
   let opacityTimer = null;
+  let reviewPrompt = { visible: false, url: null };
 
   let state = {
     settings: Settings.merge(undefined),
@@ -106,6 +110,7 @@
     els.modeBadge.toggleAttribute("data-active", isEnabled && Boolean(engine.connected));
     els.modeBadge.toggleAttribute("data-disabled", !isEnabled);
     els.engineBanner.hidden = Boolean(engine.connected || engine.installed);
+    if (els.reviewCard) els.reviewCard.hidden = !reviewPrompt.visible;
 
     const warnings = [];
     if (engine.protocolMismatch) {
@@ -316,6 +321,24 @@
     applyPatch({ hotkeys: { ...Settings.DEFAULTS.hotkeys } });
   });
 
+  function hideReviewPrompt() {
+    reviewPrompt.visible = false;
+    render();
+  }
+
+  els.reviewDismiss.addEventListener("click", hideReviewPrompt);
+  els.reviewAction.addEventListener("click", async () => {
+    if (!reviewPrompt.visible) return;
+    hideReviewPrompt();
+    const { url } = reviewPrompt;
+    if (typeof url !== "string" || !url.startsWith("https://") || /\s/.test(url)) return;
+    try {
+      const target = new URL(url);
+      if (target.hostname.includes("%")) return;
+      await chrome.tabs.create({ url: target.href });
+    } catch {}
+  });
+
   els.engineBanner.addEventListener("click", async () => {
     const res = await send({ type: "RECONNECT_ENGINE" });
     if (res?.engine) {
@@ -357,6 +380,12 @@
       await refreshAllSitesPerm();
     }
     render();
+
+    const prompt = await send({ type: "CONSUME_REVIEW_PROMPT" }).catch(() => null);
+    if (prompt?.show && prompt.reviewUrl) {
+      reviewPrompt = { visible: true, url: prompt.reviewUrl };
+      render();
+    }
   });
 
   chrome.permissions?.onAdded?.addListener(async () => {

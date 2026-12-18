@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Διάφανη εικόνα σε εικόνα"
   },
   "extDescription": {
-    "message": "Διάφανο PiP που αφήνει τα κλικ να περνούν και αποφεύγει τον κέρσορα. Για ιστότοπους ροής και βίντεο."
+    "message": "Πλωτό βίντεο PiP για παιχνίδι και δουλειά με διαφάνεια, διέλευση κλικ, αυτόματη αποφυγή του κέρσορα, ζωντανό chat και υπότιτλους."
   },
   "cmdClickThrough": {
     "message": "Εναλλαγή διέλευσης κλικ (λειτουργία φάντασμα)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Επιτρέψτε την πρόσβαση σε όλους τους ιστότοπους για να το χρησιμοποιήσετε."
+  },
+  "reviewPromptTitle": {
+    "message": "Σας αρέσει το GhostPiP;"
+  },
+  "reviewPromptBody": {
+    "message": "Μια σύντομη κριτική βοηθά κι άλλους να το ανακαλύψουν."
+  },
+  "reviewPromptAction": {
+    "message": "Γράψτε μια κριτική"
+  },
+  "reviewPromptDismiss": {
+    "message": "Κλείσιμο"
   }
 }

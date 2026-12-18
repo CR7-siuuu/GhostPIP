@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Imagine în imagine transparentă"
   },
   "extDescription": {
-    "message": "PiP transparent, cu clic prin, care evită cursorul. Funcționează pe site-uri de streaming și video."
+    "message": "Clipuri PiP cu chat live și subtitrări peste jocuri și aplicații. Fereastra transparentă lasă clicurile să treacă și evită cursorul."
   },
   "cmdClickThrough": {
     "message": "Comută clic prin (modul Ghost)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Permite accesul la toate site-urile pentru a utiliza acest lucru."
+  },
+  "reviewPromptTitle": {
+    "message": "Îți place GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "O scurtă recenzie îi ajută și pe alții să descopere extensia."
+  },
+  "reviewPromptAction": {
+    "message": "Scrie o recenzie"
+  },
+  "reviewPromptDismiss": {
+    "message": "Închide"
   }
 }

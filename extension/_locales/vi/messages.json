@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Hình trong hình (PiP) trong suốt"
   },
   "extDescription": {
-    "message": "PiP trong suốt, cho phép nhấp xuyên qua và tự né con trỏ. Hoạt động trên các trang phát trực tiếp và video."
+    "message": "Xem video PiP nổi khi chơi game hoặc làm việc. Cửa sổ trong suốt hỗ trợ nhấp xuyên qua, tự né con trỏ, chat trực tiếp và phụ đề."
   },
   "cmdClickThrough": {
     "message": "Bật/tắt nhấp xuyên qua (Chế độ bóng ma)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Cho phép truy cập vào tất cả các trang web để sử dụng tính năng này."
+  },
+  "reviewPromptTitle": {
+    "message": "Bạn thích GhostPiP chứ?"
+  },
+  "reviewPromptBody": {
+    "message": "Một đánh giá ngắn sẽ giúp nhiều người biết đến tiện ích này."
+  },
+  "reviewPromptAction": {
+    "message": "Viết đánh giá"
+  },
+  "reviewPromptDismiss": {
+    "message": "Đóng"
   }
 }

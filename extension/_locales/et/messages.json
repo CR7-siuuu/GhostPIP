@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Läbipaistev pilt-pildis"
   },
   "extDescription": {
-    "message": "Läbipaistev läbiklõpsatav PiP, mis põikleb kursori eest. Töötab voogedastus- ja videosaitidel."
+    "message": "Läbipaistev hõljuv PiP-video otsevestluse ja subtiitritega mängimiseks ja tööks. Laseb klõpsud läbi ja põikab kursori eest."
   },
   "cmdClickThrough": {
     "message": "Lülita läbiklõps sisse/välja (kummitusrežiim)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Selle kasutamiseks luba juurdepääs kõigile saitidele."
+  },
+  "reviewPromptTitle": {
+    "message": "Kas sulle meeldib GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Lühike arvustus aitab ka teistel selle laienduse leida."
+  },
+  "reviewPromptAction": {
+    "message": "Kirjuta arvustus"
+  },
+  "reviewPromptDismiss": {
+    "message": "Sulge"
   }
 }

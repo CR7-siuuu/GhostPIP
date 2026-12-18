@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Prosojna slika v sliki"
   },
   "extDescription": {
-    "message": "Prosojni PiP s klikom skozi, ki se izogiba kazalcu. Deluje na straneh za pretakanje in video."
+    "message": "Lebdeči prosojni predvajalnik PiP s klepetom v živo in podnapisi za igre in delo. Prepušča klike in se sam umika kazalcu."
   },
   "cmdClickThrough": {
     "message": "Vklopi/izklopi klik skozi (način Ghost)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Dovolite dostop do vseh spletnih mest, če želite to uporabljati."
+  },
+  "reviewPromptTitle": {
+    "message": "Vam je GhostPiP všeč?"
+  },
+  "reviewPromptBody": {
+    "message": "Kratka ocena pomaga tudi drugim odkriti to razširitev."
+  },
+  "reviewPromptAction": {
+    "message": "Napišite oceno"
+  },
+  "reviewPromptDismiss": {
+    "message": "Zapri"
   }
 }

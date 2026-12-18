@@ -17,6 +17,7 @@ const MEDIA_ACTIONS = [
 
 let settingsQueue = Promise.resolve();
 let pipQueue = Promise.resolve();
+let reviewPromptQueue = Promise.resolve();
 let framingQueue = Promise.resolve();
 let sitesPromise = null;
 let nativePort = null;
@@ -418,6 +419,13 @@ async function reconcileAllSitesScripts() {
   }
 }
 
+// Count opens and claim the card in the same queue, even across concurrent popups.
+function queueReviewPrompt(task) {
+  const run = reviewPromptQueue.then(task);
+  reviewPromptQueue = run.catch(() => {});
+  return run;
+}
+
 function updatePipEntry(tabId, mutator) {
   const run = pipQueue.then(async () => {
     const { pip = {} } = await chrome.storage.session.get("pip");
@@ -431,7 +439,7 @@ function updatePipEntry(tabId, mutator) {
     if (prevDocId !== nextDocId) {
       broadcastPipSessionsChanged(pip);
     }
-    return { saved: next, pip };
+    return { saved: next, pip, wasPresent: prev !== undefined };
   });
   pipQueue = run.catch(() => {});
   return run;
@@ -443,7 +451,8 @@ function postPipOpened(saved, pip, pipBounds) {
 }
 
 function pipChanged(tabId, entry) {
-  const run = updatePipEntry(tabId, () => entry).then(async ({ saved, pip }) => {
+  return updatePipEntry(tabId, () => entry).then(async (change) => {
+    const { saved, pip } = change;
     if (!nativePort) connectEngine();
     if (saved) {
       const { pipBounds } = await chrome.storage.local.get("pipBounds").catch(() => ({}));
@@ -452,9 +461,8 @@ function pipChanged(tabId, entry) {
       postToEngine({ v: 1, type: "PIP_CLOSED", tabId });
     }
     await syncEngineSessionState(pip);
-    return { saved, pip };
+    return change;
   });
-  return run;
 }
 
 async function closePopupPipForSource(sourceTabId, { notifySource = false } = {}) {
@@ -1207,7 +1215,7 @@ const handlers = {
     } else if (kind === "document") {
       allowChatFramingInTab(pipTabId);
     }
-    const { pip } = await pipChanged(pipTabId, {
+    const { pip, wasPresent } = await pipChanged(pipTabId, {
       v: 1,
       type: "PIP_OPENED",
       tabId: pipTabId,
@@ -1216,6 +1224,13 @@ const handlers = {
       rect: safeRect,
       dpr,
     });
+    if (!wasPresent) {
+      await queueReviewPrompt(async () => {
+        const { reviewPrompt } = await chrome.storage.local.get("reviewPrompt");
+        const { state, changed } = Protocol.recordPipOpenForReview(reviewPrompt);
+        if (changed) await chrome.storage.local.set({ reviewPrompt: state });
+      }).catch(() => {});
+    }
     const { engine } = await chrome.storage.session.get("engine");
     return {
       ok: true,
@@ -1266,6 +1281,15 @@ const handlers = {
     if (Number.isInteger(tabId) && tabId >= 0) msg.tabId = tabId;
     const handledByEngine = postToEngine(msg);
     return { ok: true, handledByEngine };
+  },
+  async CONSUME_REVIEW_PROMPT() {
+    return queueReviewPrompt(async () => {
+      const { reviewPrompt, settings } = await chrome.storage.local.get(["reviewPrompt", "settings"]);
+      const { enabled } = GhostPiPSettings.merge(settings);
+      if (!Protocol.shouldShowReviewPrompt(reviewPrompt, { enabled })) return { show: false, reviewUrl: null };
+      await chrome.storage.local.set({ reviewPrompt: Protocol.markReviewPromptShown(reviewPrompt) });
+      return { show: true, reviewUrl: Protocol.reviewUrlFor(chrome.runtime.id) };
+    });
   },
   async GET_STATE() {
     const [{ settings, engineInstalled: storedInstalled }, { pip = {}, engine }, allSitesGranted] = await Promise.all([

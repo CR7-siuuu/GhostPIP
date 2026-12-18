@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Vidéo en incrustation transparente"
   },
   "extDescription": {
-    "message": "PiP transparent, traversable par les clics, qui esquive votre curseur. Pour sites de streaming et vidéo."
+    "message": "Lecteur PiP flottant pour jouer et travailler. Opacité réglable, clic traversant, esquive du curseur, chat en direct et sous-titres."
   },
   "cmdClickThrough": {
     "message": "Activer/désactiver le clic traversant (mode fantôme)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Autorisez l'accès à tous les sites pour utiliser cette fonctionnalité."
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiP vous plaît ?"
+  },
+  "reviewPromptBody": {
+    "message": "Un avis rapide aide d’autres personnes à découvrir l’extension."
+  },
+  "reviewPromptAction": {
+    "message": "Laisser un avis"
+  },
+  "reviewPromptDismiss": {
+    "message": "Fermer"
   }
 }

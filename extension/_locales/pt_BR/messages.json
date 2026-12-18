@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Picture-in-Picture transparente"
   },
   "extDescription": {
-    "message": "PiP transparente com clique através que desvia do cursor. Funciona em sites de streaming e vídeo."
+    "message": "Vídeo PiP flutuante e transparente com chat ao vivo e legendas para jogar e trabalhar. Deixa passar os cliques e desvia do cursor."
   },
   "cmdClickThrough": {
     "message": "Ativar/desativar clique através (modo Ghost)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Permita o acesso a todos os sites para usar isso."
+  },
+  "reviewPromptTitle": {
+    "message": "Está gostando do GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Uma avaliação breve ajuda mais pessoas a descobrir a extensão."
+  },
+  "reviewPromptAction": {
+    "message": "Deixar uma avaliação"
+  },
+  "reviewPromptDismiss": {
+    "message": "Fechar"
   }
 }

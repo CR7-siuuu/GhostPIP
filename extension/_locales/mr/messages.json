@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: पारदर्शक पिक्चर-इन-पिक्चर"
   },
   "extDescription": {
-    "message": "कर्सरपासून बाजूला होणारा पारदर्शक, क्लिक-थ्रू PiP. स्ट्रीमिंग आणि व्हिडिओ साइटवर चालतो."
+    "message": "गेम खेळताना किंवा काम करताना लाइव्ह चॅट व सबटायटल्ससह व्हिडिओ पाहा. पारदर्शक फ्लोटिंग PiP प्लेयरमध्ये क्लिक-थ्रू व कर्सर ऑटो-डॉज."
   },
   "cmdClickThrough": {
     "message": "क्लिक-थ्रू चालू/बंद करा (घोस्ट मोड)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "हे वापरण्यासाठी सर्व साइटवर प्रवेशास अनुमती द्या."
+  },
+  "reviewPromptTitle": {
+    "message": "तुम्हाला GhostPiP आवडले का?"
+  },
+  "reviewPromptBody": {
+    "message": "तुमचा छोटासा अभिप्राय इतरांनाही हे एक्स्टेंशन शोधण्यात मदत करेल."
+  },
+  "reviewPromptAction": {
+    "message": "अभिप्राय लिहा"
+  },
+  "reviewPromptDismiss": {
+    "message": "बंद करा"
   }
 }

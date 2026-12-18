@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Прозрачная картинка в картинке"
   },
   "extDescription": {
-    "message": "Прозрачный PiP со сквозным кликом, уклоняющийся от курсора. Работает на стриминговых и видеосайтах."
+    "message": "Прозрачный PiP-плеер с живым чатом и субтитрами всегда поверх игр и приложений. Пропускает клики и сам уходит из-под курсора."
   },
   "cmdClickThrough": {
     "message": "Вкл./выкл. сквозной клик (режим Ghost)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Разрешите доступ ко всем сайтам, чтобы использовать эту функцию."
+  },
+  "reviewPromptTitle": {
+    "message": "Вам нравится GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Короткий отзыв поможет другим узнать о расширении."
+  },
+  "reviewPromptAction": {
+    "message": "Оставить отзыв"
+  },
+  "reviewPromptDismiss": {
+    "message": "Закрыть"
   }
 }

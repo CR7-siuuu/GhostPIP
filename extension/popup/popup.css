@@ -193,10 +193,6 @@ body[data-disabled] .master {
   background: var(--surface);
 }
 
-.settings > :last-child {
-  margin-bottom: 0;
-}
-
 body[data-disabled] .settings {
   opacity: 0.4;
   pointer-events: none;
@@ -446,6 +442,7 @@ option:disabled {
 
 /* Collapsible sections */
 .card-list {
+  margin-bottom: 0;
   padding: 0 12px;
 }
 
@@ -565,6 +562,70 @@ details[open] > summary::after {
 
 .tips strong {
   color: #bae6fd;
+}
+
+/* One-time review prompt */
+.review-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.05), rgba(99, 102, 241, 0.08)), var(--surface);
+  overflow-wrap: anywhere;
+}
+
+.review-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.review-star {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: #fbbf24;
+}
+
+.review-copy {
+  flex: 1;
+  gap: 2px;
+  text-wrap: balance;
+}
+
+.review-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.review-close svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+
+.review-close:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text);
+}
+
+.review-btn {
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  color: #bae6fd;
+  font-size: 12px;
 }
 
 /* Engine banner */

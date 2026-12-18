@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Genomskinlig bild-i-bild"
   },
   "extDescription": {
-    "message": "Genomskinlig PiP med klickgenomsläpp som flyttar sig undan muspekaren. För streaming- och videosajter."
+    "message": "Flytande, genomskinlig PiP-video med livechatt och undertexter för spel och jobb. Du kan klicka igenom och videon väjer för pekaren."
   },
   "cmdClickThrough": {
     "message": "Slå på/av klickgenomsläpp (spökläge)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Tillåt åtkomst till alla webbplatser för att använda detta."
+  },
+  "reviewPromptTitle": {
+    "message": "Gillar du GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "En kort recension hjälper andra att hitta tillägget."
+  },
+  "reviewPromptAction": {
+    "message": "Skriv en recension"
+  },
+  "reviewPromptDismiss": {
+    "message": "Stäng"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Picture-in-Picture Transparan"
   },
   "extDescription": {
-    "message": "PiP transparan dengan klik tembus yang menghindari kursor. Berfungsi di situs streaming dan video."
+    "message": "Video PiP melayang saat main gim atau bekerja, dengan chat live dan subtitle. Transparan, tembus klik, dan otomatis menjauhi kursor."
   },
   "cmdClickThrough": {
     "message": "Aktifkan/nonaktifkan klik tembus (Mode Hantu)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Izinkan akses ke semua situs untuk menggunakan ini."
+  },
+  "reviewPromptTitle": {
+    "message": "Suka dengan GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Ulasan singkat Anda membantu orang lain menemukan ekstensi ini."
+  },
+  "reviewPromptAction": {
+    "message": "Tulis ulasan"
+  },
+  "reviewPromptDismiss": {
+    "message": "Tutup"
   }
 }

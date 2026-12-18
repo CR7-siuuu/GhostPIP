@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Prozirna slika u slici"
   },
   "extDescription": {
-    "message": "Prozirni PiP koji propušta klikove i izmiče pokazivaču. Radi na stranicama za streaming i video."
+    "message": "Prozirni plutajući PiP reproduktor s chatom uživo i titlovima za igru i rad. Propušta klikove i sam izmiče pokazivaču."
   },
   "cmdClickThrough": {
     "message": "Uključi/isključi propuštanje klikova (način duha)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Dopustite pristup svim web-mjestima kako biste ovo koristili."
+  },
+  "reviewPromptTitle": {
+    "message": "Sviđa vam se GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Kratka recenzija pomaže drugima da otkriju ovo proširenje."
+  },
+  "reviewPromptAction": {
+    "message": "Napišite recenziju"
+  },
+  "reviewPromptDismiss": {
+    "message": "Zatvori"
   }
 }

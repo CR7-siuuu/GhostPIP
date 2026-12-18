@@ -37,6 +37,13 @@
   const CONTENT_CSS = Object.freeze(["content/overlay.css"]);
   const TEST_HOOKS_KEY = "gpTestHooks";
 
+  const REVIEW_PROMPT_THRESHOLD = 5;
+  const DEFAULT_REVIEW_URL = "https://chromewebstore.google.com/detail/aobdinpjpmbnmbikjkmolfgeoooabfaa/reviews";
+  const STORE_REVIEW_URLS = Object.freeze({
+    aobdinpjpmbnmbikjkmolfgeoooabfaa: DEFAULT_REVIEW_URL,
+    bjoajcopnpdegaaglhdnagcpmeljlghm: "https://microsoftedge.microsoft.com/addons/detail/bjoajcopnpdegaaglhdnagcpmeljlghm",
+  });
+
   const LAYOUT = Object.freeze({
     DEFAULT_WIDTH: 480,
     MIN_WIDTH: 140,
@@ -53,6 +60,39 @@
   const isTabId = (v) => isInt(v, -1);
   const isPipKind = (k) => PIP_KINDS.includes(k);
   const isDpr = (v) => Number.isFinite(v) && v >= DPR_MIN && v <= DPR_MAX;
+
+  function reviewUrlFor(extensionId) {
+    return typeof extensionId === "string" && Object.hasOwn(STORE_REVIEW_URLS, extensionId)
+      ? STORE_REVIEW_URLS[extensionId]
+      : DEFAULT_REVIEW_URL;
+  }
+
+  function sanitizeReviewPrompt(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { count: 0, shown: false };
+    // Accept plain objects across realms, including null-prototype dictionaries.
+    const proto = Object.getPrototypeOf(raw);
+    if (proto !== null && (Object.getPrototypeOf(proto) !== null || proto.constructor?.name !== "Object")) {
+      return { count: 0, shown: false };
+    }
+    const count = Number.isFinite(raw.count) ? Math.trunc(raw.count) : 0;
+    return { count: Math.max(0, Math.min(REVIEW_PROMPT_THRESHOLD, count)), shown: raw.shown === true };
+  }
+
+  function recordPipOpenForReview(raw) {
+    const state = sanitizeReviewPrompt(raw);
+    if (state.shown || state.count >= REVIEW_PROMPT_THRESHOLD) return { state, changed: false };
+    return { state: { count: state.count + 1, shown: false }, changed: true };
+  }
+
+  function shouldShowReviewPrompt(raw, { enabled = true } = {}) {
+    const state = sanitizeReviewPrompt(raw);
+    return Boolean(enabled && !state.shown && state.count >= REVIEW_PROMPT_THRESHOLD);
+  }
+
+  function markReviewPromptShown(raw) {
+    const state = sanitizeReviewPrompt(raw);
+    return { count: state.count, shown: true };
+  }
 
   function sanitizeRect(r) {
     if (!r || typeof r !== "object") return null;
@@ -474,6 +514,14 @@
     CONTENT_JS,
     CONTENT_CSS,
     TEST_HOOKS_KEY,
+    REVIEW_PROMPT_THRESHOLD,
+    STORE_REVIEW_URLS,
+    DEFAULT_REVIEW_URL,
+    reviewUrlFor,
+    sanitizeReviewPrompt,
+    recordPipOpenForReview,
+    shouldShowReviewPrompt,
+    markReviewPromptShown,
     LAYOUT,
     isTabId,
     isPipKind,

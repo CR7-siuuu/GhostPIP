@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Transparant beeld-in-beeld"
   },
   "extDescription": {
-    "message": "Transparante, doorklikbare PiP die je cursor ontwijkt. Werkt op streaming- en videosites."
+    "message": "Zwevende PiP-video voor werk en games met livechat en ondertitels. De video is transparant, laat klikken door en ontwijkt je cursor."
   },
   "cmdClickThrough": {
     "message": "Doorklikken aan/uit (Ghost-modus)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Geef toegang tot alle sites om dit te gebruiken."
+  },
+  "reviewPromptTitle": {
+    "message": "Bevalt GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Een korte review helpt anderen deze extensie te ontdekken."
+  },
+  "reviewPromptAction": {
+    "message": "Een review schrijven"
+  },
+  "reviewPromptDismiss": {
+    "message": "Sluiten"
   }
 }

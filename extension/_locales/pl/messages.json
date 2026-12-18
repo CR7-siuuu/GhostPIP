@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Przezroczysty obraz w obrazie"
   },
   "extDescription": {
-    "message": "Przezroczysty PiP z przeklikiwaniem, który unika kursora. Działa w serwisach streamingowych i wideo."
+    "message": "Pływający, przezroczysty odtwarzacz PiP z czatem na żywo i napisami do gier i pracy. Przepuszcza kliknięcia i omija kursor."
   },
   "cmdClickThrough": {
     "message": "Przełącz przeklikiwanie (tryb Ghost)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Zezwól na dostęp do wszystkich stron, aby tego używać."
+  },
+  "reviewPromptTitle": {
+    "message": "Podoba Ci się GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Krótka opinia pomoże innym odkryć to rozszerzenie."
+  },
+  "reviewPromptAction": {
+    "message": "Napisz opinię"
+  },
+  "reviewPromptDismiss": {
+    "message": "Zamknij"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP — 투명 · 클릭 통과 PiP (화면 속 화면)"
   },
   "extDescription": {
-    "message": "화면을 가리지 않는 투명 · 클릭 통과 · 자동 회피 PiP. 스트리밍 및 웹 동영상 사이트 지원"
+    "message": "게임·작업 중 화면을 가리지 않는 항상 위 투명 팝업 동영상 플레이어. 투명도 조절, 클릭 통과, 마우스 자동 회피, 실시간 채팅·자막, 다중 PiP 지원"
   },
   "cmdClickThrough": {
     "message": "클릭 통과 (Ghost Mode) 토글"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "사용하려면 모든 사이트 접근 권한을 허용하세요."
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiP가 도움이 되셨나요?"
+  },
+  "reviewPromptBody": {
+    "message": "짧은 리뷰 하나가 큰 힘이 됩니다."
+  },
+  "reviewPromptAction": {
+    "message": "리뷰 남기기"
+  },
+  "reviewPromptDismiss": {
+    "message": "닫기"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: تصویر در تصویر شفاف"
   },
   "extDescription": {
-    "message": "PiP شفاف با عبور کلیک که از نشانگر شما جاخالی می‌دهد. مناسب سایت‌های پخش زنده و ویدیو."
+    "message": "هنگام بازی و کار، ویدیو را با چت زنده و زیرنویس ببینید. پنجرهٔ شناور و شفاف PiP کلیک‌ها را عبور می‌دهد و از نشانگر جاخالی می‌دهد."
   },
   "cmdClickThrough": {
     "message": "روشن/خاموش کردن عبور کلیک (حالت شبح)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "برای استفاده از این ویژگی، اجازه دسترسی به همه سایت‌ها را بدهید."
+  },
+  "reviewPromptTitle": {
+    "message": "از GhostPiP راضی هستید؟"
+  },
+  "reviewPromptBody": {
+    "message": "نظر کوتاه شما به دیگران کمک می‌کند این افزونه را پیدا کنند."
+  },
+  "reviewPromptAction": {
+    "message": "نوشتن نظر"
+  },
+  "reviewPromptDismiss": {
+    "message": "بستن"
   }
 }

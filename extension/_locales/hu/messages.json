@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Átlátszó kép a képben"
   },
   "extDescription": {
-    "message": "Átlátszó, átkattintható PiP, amely kitér a kurzor elől. Streaming- és videóoldalakon működik."
+    "message": "Átlátszó, lebegő PiP-lejátszó élő chattel és feliratokkal játékhoz és munkához. Átengedi a kattintásokat, és kitér a kurzor elől."
   },
   "cmdClickThrough": {
     "message": "Átkattintás be/ki (Szellem mód)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Ennek használatához engedélyezze a hozzáférést minden webhelyhez."
+  },
+  "reviewPromptTitle": {
+    "message": "Tetszik a GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Egy rövid értékeléssel másoknak is segíthet felfedezni a bővítményt."
+  },
+  "reviewPromptAction": {
+    "message": "Értékelés írása"
+  },
+  "reviewPromptDismiss": {
+    "message": "Bezárás"
   }
 }

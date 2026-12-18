@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Şeffaf Resim İçinde Resim"
   },
   "extDescription": {
-    "message": "İmlecinizden kaçan, tıklamaları geçiren şeffaf PiP. Yayın ve video sitelerinde çalışır."
+    "message": "Oyun ve iş için canlı sohbet ve altyazı desteği sunan şeffaf PiP oynatıcı. Hep üstte kalır, tıklamaları geçirir ve imleçten kaçar."
   },
   "cmdClickThrough": {
     "message": "Tıklama geçirmeyi aç/kapat (Hayalet Modu)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Bunu kullanmak için tüm sitelere erişime izin verin."
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiP’i beğendiniz mi?"
+  },
+  "reviewPromptBody": {
+    "message": "Kısa bir yorum, başkalarının da bu uzantıyı keşfetmesine yardımcı olur."
+  },
+  "reviewPromptAction": {
+    "message": "Yorum yaz"
+  },
+  "reviewPromptDismiss": {
+    "message": "Kapat"
   }
 }

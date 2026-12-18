@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Läpinäkyvä kuva kuvassa"
   },
   "extDescription": {
-    "message": "Läpinäkyvä, läpiklikattava PiP, joka väistää kohdistinta. Toimii suoratoisto- ja videosivustoilla."
+    "message": "Kelluva, läpinäkyvä PiP-video live-chatilla ja tekstityksillä pelaamiseen ja työhön. Se väistää osoitinta ja sen läpi voi klikata."
   },
   "cmdClickThrough": {
     "message": "Läpiklikkaus päälle/pois (haamutila)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Salli pääsy kaikille sivustoille käyttääksesi tätä."
+  },
+  "reviewPromptTitle": {
+    "message": "Pidätkö GhostPiPistä?"
+  },
+  "reviewPromptBody": {
+    "message": "Lyhyt arvostelu auttaa muitakin löytämään laajennuksen."
+  },
+  "reviewPromptAction": {
+    "message": "Kirjoita arvostelu"
+  },
+  "reviewPromptDismiss": {
+    "message": "Sulje"
   }
 }

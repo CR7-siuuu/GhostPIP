@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: પારદર્શક પિક્ચર-ઇન-પિક્ચર"
   },
   "extDescription": {
-    "message": "તમારા કર્સરથી દૂર ખસતું પારદર્શક, ક્લિક-થ્રૂ PiP. સ્ટ્રીમિંગ અને વિડિયો સાઇટ્સ પર કામ કરે છે."
+    "message": "ગેમ રમતાં કે કામ કરતાં લાઇવ ચૅટ અને સબટાઇટલ સાથે વિડિયો જુઓ. પારદર્શક ફ્લોટિંગ PiP પ્લેયર ક્લિક પસાર થવા દે છે અને કર્સરથી ખસે છે."
   },
   "cmdClickThrough": {
     "message": "ક્લિક-થ્રૂ ચાલુ/બંધ કરો (ઘોસ્ટ મોડ)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "આનો ઉપયોગ કરવા માટે બધી સાઇટની ઍક્સેસની મંજૂરી આપો."
+  },
+  "reviewPromptTitle": {
+    "message": "તમને GhostPiP ગમે છે?"
+  },
+  "reviewPromptBody": {
+    "message": "તમારો ટૂંકો રિવ્યૂ બીજાઓને પણ આ એક્સ્ટેન્શન શોધવામાં મદદ કરશે."
+  },
+  "reviewPromptAction": {
+    "message": "રિવ્યૂ લખો"
+  },
+  "reviewPromptDismiss": {
+    "message": "બંધ કરો"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: ግልጽ ምስል በምስል (PiP)"
   },
   "extDescription": {
-    "message": "ጠቅታዎችን የሚያሳልፍ እና ከጠቋሚዎ የሚያመልጥ ግልጽ PiP። በቀጥታ ስርጭት እና በቪዲዮ ጣቢያዎች ላይ ይሰራል።"
+    "message": "ጨዋታ ሲጫወቱ ወይም ሲሠሩ በተንሳፋፊው የPiP ማጫወቻ ቪዲዮ ከቀጥታ ውይይትና ከግርጌ ጽሑፎች ጋር ይመልከቱ። ግልጽነቱን ማስተካከል ይችላሉ፣ ጠቅታዎችን ያሳልፋል፣ ከጠቋሚውም በራሱ ይሸሻል።"
   },
   "cmdClickThrough": {
     "message": "ጠቅታ ማሳለፍን ቀያይር (የመንፈስ ሁነታ)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "ይህንን ለመጠቀም የሁሉም ጣቢያዎች መዳረሻን ይፍቀዱ።"
+  },
+  "reviewPromptTitle": {
+    "message": "GhostPiP ይወዱታል?"
+  },
+  "reviewPromptBody": {
+    "message": "አጭር አስተያየትዎ ሌሎችም እንዲያገኙት ይረዳል።"
+  },
+  "reviewPromptAction": {
+    "message": "አስተያየት ይጻፉ"
+  },
+  "reviewPromptDismiss": {
+    "message": "ዝጋ"
   }
 }

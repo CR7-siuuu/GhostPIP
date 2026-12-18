@@ -1,10 +1,10 @@
 {
   "extName": {
-    "message": "GhostPiP",
-    "description": "Product name. Do not translate."
+    "message": "GhostPiP: Transparent Picture-in-Picture",
+    "description": "Store title starting with GhostPiP. Must stay under 45 characters for Chrome, Edge, and Whale stores."
   },
   "extDescription": {
-    "message": "Transparent, click-through PiP that dodges your cursor. Works across streaming and video sites.",
+    "message": "Floating always-on-top PiP video player with opacity, click-through, auto-dodge, live chat & subtitles for gaming and multitasking.",
     "description": "Store summary. Must stay under 132 characters."
   },
   "cmdClickThrough": {
@@ -411,5 +411,21 @@
   },
   "allSitesNeedsPermission": {
     "message": "Allow access to all sites to use this."
+  },
+  "reviewPromptTitle": {
+    "message": "Enjoying GhostPiP?",
+    "description": "Heading of the one-time review prompt card in the popup."
+  },
+  "reviewPromptBody": {
+    "message": "A quick review helps others discover it.",
+    "description": "Short subtitle of the one-time review prompt card in the popup."
+  },
+  "reviewPromptAction": {
+    "message": "Leave a review",
+    "description": "Button that opens the extension store review page."
+  },
+  "reviewPromptDismiss": {
+    "message": "Dismiss",
+    "description": "Accessible label for closing the one-time review prompt."
   }
 }

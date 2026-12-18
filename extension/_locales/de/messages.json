@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Transparentes Bild-im-Bild"
   },
   "extDescription": {
-    "message": "Transparentes, durchklickbares PiP, das dem Mauszeiger ausweicht. Für Streaming- und Videoseiten."
+    "message": "Der transparente PiP-Player schwebt über Spielen und Apps, lässt Klicks durch und weicht der Maus aus. Mit Livechat und Untertiteln."
   },
   "cmdClickThrough": {
     "message": "Durchklicken umschalten (Geistmodus)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Gewähren Sie Zugriff auf alle Websites, um dies zu verwenden."
+  },
+  "reviewPromptTitle": {
+    "message": "Gefällt Ihnen GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Eine kurze Rezension hilft anderen, die Erweiterung zu entdecken."
+  },
+  "reviewPromptAction": {
+    "message": "Rezension schreiben"
+  },
+  "reviewPromptDismiss": {
+    "message": "Schließen"
   }
 }

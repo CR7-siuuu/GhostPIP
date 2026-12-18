@@ -10,7 +10,8 @@ $ErrorActionPreference = "Stop"
 
 $HostName = "app.ghostpip.engine"
 $StoreExtensionIds = @(
-    "aobdinpjpmbnmbikjkmolfgeoooabfaa"
+    "aobdinpjpmbnmbikjkmolfgeoooabfaa",
+    "bjoajcopnpdegaaglhdnagcpmeljlghm"
 )
 # Unpacked/dev builds use the ID pinned by the manifest "key"; include it only when -Dev is passed.
 $DevExtensionId = "iphdokhjjgakpbmhemjjgglcdgjfedea"

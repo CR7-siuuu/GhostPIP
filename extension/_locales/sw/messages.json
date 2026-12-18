@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Picha angavu ndani ya picha"
   },
   "extDescription": {
-    "message": "PiP angavu inayoruhusu mibofyo kupita na kukwepa kiteuzi chako. Hufanya kazi kwenye tovuti za video na utiririshaji."
+    "message": "Video angavu ya PiP huelea juu ya michezo na programu, hupitisha mibofyo na kukwepa kiteuzi. Ina gumzo la moja kwa moja na manukuu."
   },
   "cmdClickThrough": {
     "message": "Washa/zima kubofya kupitia (Hali ya Mzimu)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Ruhusu ufikiaji wa tovuti zote ili kutumia hii."
+  },
+  "reviewPromptTitle": {
+    "message": "Unaipenda GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Maoni yako mafupi yatawasaidia wengine pia kupata kiendelezi hiki."
+  },
+  "reviewPromptAction": {
+    "message": "Andika maoni"
+  },
+  "reviewPromptDismiss": {
+    "message": "Funga"
   }
 }

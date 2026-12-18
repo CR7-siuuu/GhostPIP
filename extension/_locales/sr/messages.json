@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Провидна слика у слици"
   },
   "extDescription": {
-    "message": "Провидни PiP са кликом кроз који избегава курсор. Ради на сајтовима за стриминг и видео."
+    "message": "Провидни PiP видео-плејер лебди изнад игара и програма. Приказује ћаскање уживо и титлове, пропушта кликове и сам измиче курсору."
   },
   "cmdClickThrough": {
     "message": "Укључи/искључи клик кроз (Ghost режим)"
@@ -382,5 +382,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Дозволите приступ свим сајтовима да бисте ово користили."
+  },
+  "reviewPromptTitle": {
+    "message": "Свиђа вам се GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Кратка рецензија помаже и другима да открију овај додатак."
+  },
+  "reviewPromptAction": {
+    "message": "Напишите рецензију"
+  },
+  "reviewPromptDismiss": {
+    "message": "Затвори"
   }
 }

@@ -1,9 +1,9 @@
 {
   "extName": {
-    "message": "GhostPiP"
+    "message": "GhostPiP: Transparent na Picture-in-Picture"
   },
   "extDescription": {
-    "message": "Transparent na PiP na may click-through at umiiwas sa cursor mo. Para sa mga streaming at video site."
+    "message": "Floating na PiP video para sa gaming at multitasking. May opacity, click-through, auto-iwas sa cursor, live chat at mga subtitle."
   },
   "cmdClickThrough": {
     "message": "I-toggle ang click-through (Ghost Mode)"
@@ -386,5 +386,17 @@
   },
   "allSitesNeedsPermission": {
     "message": "Payagan ang access sa lahat ng site para magamit ito."
+  },
+  "reviewPromptTitle": {
+    "message": "Gusto mo ba ang GhostPiP?"
+  },
+  "reviewPromptBody": {
+    "message": "Makakatulong ang maikling review mo para matuklasan din ito ng iba."
+  },
+  "reviewPromptAction": {
+    "message": "Magsulat ng review"
+  },
+  "reviewPromptDismiss": {
+    "message": "Isara"
   }
 }
