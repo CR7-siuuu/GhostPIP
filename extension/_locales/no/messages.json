@@ -45,7 +45,8 @@
     "message": "Opasitet $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Du kan også rulle over videoen · ved klikk gjennom bruker du $HOLD$ + rulling",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Selv ved klikk gjennom kan du holde inne $HOLD$ for å flytte, endre størrelse eller justere opasiteten med rullehjulet.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Hurtigtastkonflikt: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Sjekk tilkoblingen på nytt"
   },
   "guideEngineNote": {
-    "message": "Motoren installeres i <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, kjører bare mens Chrome har fullmodus åpen, og avsluttes når du slår av GhostPiP. Kjør <code>uninstall.bat</code> for å fjerne den."
+    "message": "Motoren installeres i <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Registrering av musehendelser og tidtakeren er bare aktive når PiP er i bruk. Motoren avsluttes når du slår av GhostPiP i utvidelsen. Kjør <code>uninstall.bat</code> for å avinstallere den."
   },
   "guideAvTitle": {
-    "message": "Hvis antivirusprogrammet blokkerer motoren"
+    "message": "Hvis du får et sikkerhetsvarsel"
   },
   "guideAvBody": {
-    "message": "Motoren viser et gjennomsiktig vindu over andre vinduer og videresender musinndata, så noen antivirusprogrammer (f.eks. Avast <code>Win64:Evo-gen</code>) kan feilaktig flagge usignerte versjoner. Den bruker aldri nettverket og samler ikke inn filer."
+    "message": "Motoren legger et gjennomsiktig lag over andre vinduer og videresender museinndata. Den fungerer frakoblet uten å bruke nettverket eller samle inn filer. SmartScreen eller antivirusprogrammet kan varsle om usignerte versjoner."
   },
   "guideAv1": {
-    "message": "Gjenopprett <code>GhostPiP.Engine.exe</code> fra karantenen i antivirusprogrammet."
+    "message": "Sjekk at filen kommer fra den offisielle utgivelsen på GitHub. Sammenlign SHA-256-hashverdien for <code>GhostPiP.Engine.exe</code> med verdien i <code>SHA256SUMS.txt</code> for samme versjon."
   },
   "guideAv2": {
-    "message": "Legg til mappen <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> i unntakene i antivirusprogrammet."
+    "message": "Hvis varselet vedvarer, kan du be leverandøren av sikkerhetsprogrammet om å analysere filen eller bruke nettleserens innebygde PiP uten å installere motoren."
   },
   "guideAv3": {
-    "message": "Kjør <code>install.bat</code> på nytt."
+    "message": "Kjør <code>install.bat</code> på nytt bare hvis hashverdiene stemmer overens og sikkerhetsprogrammet tillater filen."
   },
   "guideControlsTitle": {
     "message": "Kontroller"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volum $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Lukk"
+  },
+  "quickPresets": {
+    "message": "Hurtigvalg"
+  },
+  "presetGaming": {
+    "message": "Spill"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Jobb"
+  },
+  "presetStream": {
+    "message": "Direkte"
+  },
+  "presetLecture": {
+    "message": "Kurs"
+  },
+  "presetHide": {
+    "message": "Skjul midlertidig"
+  },
+  "profilesTitle": {
+    "message": "App-profiler"
+  },
+  "profilesEnabled": {
+    "message": "Bruk profiler automatisk"
+  },
+  "profilesHint": {
+    "message": "Når motoren er tilkoblet, tilpasses PiP til den aktive appen. Bare regler du selv legger til, blir lagret."
+  },
+  "profileProcessLabel": {
+    "message": "Navn på kjørbar fil"
+  },
+  "profilePlaceholder": {
+    "message": "F.eks. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Siste app"
+  },
+  "profileAdd": {
+    "message": "Legg til"
+  },
+  "profileFps": {
+    "message": "FPS (Omvendt gjennomsiktighet)"
+  },
+  "profileWork": {
+    "message": "Koding og arbeid"
+  },
+  "profileStream": {
+    "message": "Strømming og chat"
+  },
+  "profileInvalid": {
+    "message": "Skriv inn navnet på den kjørbare filen (maks 120 tegn)."
+  },
+  "profileDuplicate": {
+    "message": "Denne appen har allerede en regel."
+  },
+  "profileUnavailable": {
+    "message": "Fant ingen nylig brukt app. Du kan skrive inn filnavnet manuelt."
+  },
+  "itemRemove": {
+    "message": "Fjern $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Beskyttede HUD-områder"
+  },
+  "zonesHint": {
+    "message": "Dra for å tegne et område. Klikk på det for å fjerne det. I modusen «Flytt til et annet hjørne» unngår motoren disse områdene."
+  },
+  "zoneProtected": {
+    "message": "Beskyttet område"
+  },
+  "zoneLeft": {
+    "message": "Minikart nederst til venstre"
+  },
+  "zoneRight": {
+    "message": "Minikart nederst til høyre"
+  },
+  "zoneBar": {
+    "message": "Ferdighetslinje nederst"
+  },
+  "zoneClear": {
+    "message": "Fjern alle"
+  },
+  "zoneFull": {
+    "message": "Du kan beskytte opptil 8 områder."
+  },
+  "zoneDuplicate": {
+    "message": "Dette området er allerede beskyttet."
+  },
+  "zoneName": {
+    "message": "Område $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Tegn et område som er minst 2 % bredt og 2 % høyt."
+  },
+  "warnForbidden": {
+    "message": "Tilgang til motoren ble nektet. Utvidelsens ID samsvarer ikke med ID-en som er registrert i motoren. Installer motoren på nytt for denne utvidelsen."
+  },
+  "diagTitle": {
+    "message": "Diagnostikk for motor og PiP"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protokoll"
+  },
+  "diagBindings": {
+    "message": "Tilknyttede PiP-vinduer"
+  },
+  "diagHotkeys": {
+    "message": "Globale hurtigtaster"
+  },
+  "diagProfile": {
+    "message": "Aktiv profil"
+  },
+  "diagReconnect": {
+    "message": "Koble til igjen"
+  },
+  "diagRebind": {
+    "message": "Finn vinduer på nytt"
+  },
+  "diagCopy": {
+    "message": "Kopier diagnosedata"
+  },
+  "diagPrivacy": {
+    "message": "Kopien inneholder ikke appnavn, nettadresser, undertekster eller chatmeldinger."
+  },
+  "diagUnknown": {
+    "message": "Utilgjengelig"
+  },
+  "diagDenied": {
+    "message": "Ingen tilgang"
+  },
+  "diagOffline": {
+    "message": "Frakoblet"
+  },
+  "diagMismatch": {
+    "message": "Ulike versjoner"
+  },
+  "diagOk": {
+    "message": "I orden"
+  },
+  "diagNone": {
+    "message": "Ingen"
+  },
+  "diagConnecting": {
+    "message": "Kobler til igjen…"
+  },
+  "diagRetryCount": {
+    "message": "Søker etter PiP-vinduer (antall: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnosedata kopiert."
+  },
+  "diagCopyFailed": {
+    "message": "Kunne ikke kopiere. Sjekk tilgangen til utklippstavlen."
   }
 }

@@ -1,4 +1,4 @@
-// Shortened, updated v1.1.2 Chrome Web Store Detailed Descriptions (Part 2: lt .. zh_TW)
+// Chrome Web Store detailed descriptions (Part 2: lt .. zh_TW)
 export const DESCRIPTIONS_PART2 = {
   lt: {
     nameKo: "리투아니아어",
@@ -23,7 +23,7 @@ GhostPiP papildo darbalaukio PiP langus realaus laiko permatomumo valdymu, paspa
 ⚡ GhostPiP Engine, skirta Windows (Windows 10/11 x64)
 Reikalinga OS lygio permatomumui, paspaudimų praleidimui, automatiniam vengimui ir globaliems sparčiųjų klavišų deriniams virš žaidimų ir programų.
 • Atsisiuntimas: https://github.com/CR7-siuuu/GhostPIP/releases (išskleiskite ir paleiskite install.bat)
-• 🛡️ SmartScreen ir antivirusinės pastaba: Kadangi tai nemokamas projektas be mokamo EV kodo pasirašymo sertifikato ir naudoja standartinius Win32 API langų permatomumui bei pelei, Windows SmartScreen ar kai kurios antivirusinės gali rodyti įspėjimą. Programa veikia 100 % neprisijungus (jokio tinklo ryšio ir duomenų rinkimo) — spustelėkite „More info → Run anyway" arba įtraukite „%LOCALAPPDATA%\\Programs\\GhostPiP" į išimtis.`
+• 🛡️ Variklis virš kitų langų rodo permatomą sluoksnį ir perduoda pelės įvestį. Jis veikia vietoje, nesijungia prie tinklo ir nerenka failų. „SmartScreen“ arba antivirusinė programa gali įspėti apie nepasirašytas versijas. Įsitikinkite, kad atsisiuntėte oficialią versiją iš „GitHub“. Palyginkite failo GhostPiP.Engine.exe SHA-256 maišos reikšmę su nurodyta tos pačios versijos faile SHA256SUMS.txt. Jei įspėjimas kartojasi, paprašykite saugos programos tiekėjo ištirti failą arba naudokitės naršyklės PiP funkcija neįdiegę variklio. Dar kartą paleiskite install.bat tik tada, kai reikšmės sutampa ir saugos programa leidžia vykdyti failą.`
   },
   lv: {
     nameKo: "라트비아어",
@@ -48,7 +48,7 @@ GhostPiP papildina darbvirsmas PiP logus ar reāllaika caurspīdīguma vadību, 
 ⚡ GhostPiP Engine operētājsistēmai Windows (Windows 10/11 x64)
 Nepieciešams OS līmeņa caurspīdīgumam, klikšķu caurlaidībai, automātiskai izvairīšanai un globālajiem saīsinājumtaustiņiem virs spēlēm un programmām.
 • Lejupielāde: https://github.com/CR7-siuuu/GhostPIP/releases (atzipojiet un palaidiet install.bat)
-• 🛡️ SmartScreen un antivīrusu paziņojums: Tā kā GhostPiP ir bezmaksas projekts bez maksas EV koda parakstīšanas sertifikāta un izmanto standarta Win32 API logu caurspīdīgumam un pelei, Windows SmartScreen vai daži antivīrusi var parādīt brīdinājumu. Dzinējs darbojas 100 % bezsaistē (bez piekļuves tīklam un bez datu vākšanas) — noklikšķiniet uz "More info → Run anyway" vai pievienojiet "%LOCALAPPDATA%\\Programs\\GhostPiP" izņēmumiem.`
+• 🛡️ Dzinējs virs citiem logiem rāda caurspīdīgu slāni un pārsūta peles ievadi. Tas darbojas lokāli bezsaistē, nepiekļūst tīklam un nevāc failus. SmartScreen vai pretvīrusu programma var brīdināt par neparakstītām versijām. Pārliecinieties, ka lejupielādējāt oficiālo versiju no GitHub. Salīdziniet faila GhostPiP.Engine.exe SHA-256 jaucējvērtību ar tās pašas versijas failā SHA256SUMS.txt norādīto vērtību. Ja brīdinājums nepazūd, lūdziet drošības programmas piegādātājam analizēt failu vai izmantojiet pārlūka iebūvēto PiP bez dzinēja instalēšanas. Atkārtoti palaidiet install.bat tikai tad, ja vērtības sakrīt un drošības programma atļauj faila izpildi.`
   },
   ml: {
     nameKo: "말라얄람어",
@@ -73,7 +73,7 @@ Nepieciešams OS līmeņa caurspīdīgumam, klikšķu caurlaidībai, automātisk
 ⚡ Windows-നുള്ള GhostPiP Engine (Windows 10/11 x64)
 ഗെയിമുകൾക്കും ഡെസ്ക്ടോപ്പ് ആപ്പുകൾക്കും മുകളിൽ OS-ലെവൽ സുതാര്യത, ക്ലിക്ക്-ത്രൂ, ഓട്ടോ-ഡോഡ്ജ്, ഗ്ലോബൽ ഷോർട്ട്കട്ടുകൾ എന്നിവയ്ക്ക് ഇത് ആവശ്യമാണ്.
 • ഡൗൺലോഡ്: https://github.com/CR7-siuuu/GhostPIP/releases (അൺസിപ്പ് ചെയ്ത് install.bat പ്രവർത്തിപ്പിക്കുക)
-• 🛡️ SmartScreen & ആന്റിവൈറസ് അറിയിപ്പ്: പണമടച്ചുള്ള EV കോഡ്-സൈനിംഗ് സർട്ടിഫിക്കറ്റ് ഇല്ലാത്ത സൗജന്യ പ്രോജക്റ്റ് ആയതിനാലും സ്റ്റാൻഡേർഡ് Win32 API ഉപയോഗിക്കുന്നതിനാലും Windows SmartScreen അല്ലെങ്കിൽ ചില ആന്റിവൈറസുകൾ മുന്നറിയിപ്പ് കാണിച്ചേക്കാം. എഞ്ചിൻ 100% ഓഫ്‌ലൈനായി പ്രവർത്തിക്കുന്നു (ഇന്റർനെറ്റ് ബന്ധമോ ഡാറ്റ ശേഖരണമോ ഇല്ല) — "More info → Run anyway" ക്ലിക്ക് ചെയ്യുക അല്ലെങ്കിൽ "%LOCALAPPDATA%\\Programs\\GhostPiP" ആന്റിവൈറസ് ഒഴിവാക്കലുകളിൽ ചേർക്കുക.`
+• 🛡️ എഞ്ചിൻ മറ്റ് വിൻഡോകൾക്ക് മുകളിൽ സുതാര്യമായ പാളി കാണിക്കുകയും മൗസ് ഇൻപുട്ട് കൈമാറുകയും ചെയ്യുന്നു. ഇത് ഓഫ്‌ലൈനായി പ്രവർത്തിക്കുന്നു. നെറ്റ്‌വർക്കിൽ കണക്‌റ്റ് ചെയ്യുകയോ ഫയലുകൾ ശേഖരിക്കുകയോ ഇല്ല. ഡിജിറ്റൽ ഒപ്പില്ലാത്ത പതിപ്പുകൾക്ക് SmartScreen അല്ലെങ്കിൽ ആന്റിവൈറസ് മുന്നറിയിപ്പ് നൽകിയേക്കാം. GitHub-ലെ ഔദ്യോഗിക പതിപ്പാണ് ഡൗൺലോഡ് ചെയ്തതെന്ന് ഉറപ്പാക്കുക. GhostPiP.Engine.exe ഫയലിന്റെ SHA-256 ഹാഷ് അതേ പതിപ്പിലെ SHA256SUMS.txt ഫയലിൽ നൽകിയിരിക്കുന്ന മൂല്യവുമായി താരതമ്യം ചെയ്യുക. മുന്നറിയിപ്പ് തുടർന്നാൽ സുരക്ഷാ സോഫ്‌റ്റ്‌വെയർ ദാതാവിനോട് ഫയൽ പരിശോധിക്കാൻ ആവശ്യപ്പെടുക അല്ലെങ്കിൽ എഞ്ചിൻ ഇൻസ്റ്റാൾ ചെയ്യാതെ ബ്രൗസറിലെ PiP ഉപയോഗിക്കുക. ഹാഷ് പൊരുത്തപ്പെടുകയും സുരക്ഷാ സോഫ്‌റ്റ്‌വെയർ ഫയൽ പ്രവർത്തിപ്പിക്കാൻ അനുവദിക്കുകയും ചെയ്താൽ മാത്രം install.bat വീണ്ടും പ്രവർത്തിപ്പിക്കുക.`
   },
   mr: {
     nameKo: "마라티어",
@@ -98,7 +98,7 @@ GhostPiP डेस्कटॉप PiP विंडोला रिअल-टा�
 ⚡ Windows साठी GhostPiP Engine (Windows 10/11 x64)
 गेम्स आणि डेस्कटॉप अ‍ॅप्सच्या वर OS-लेव्हल पारदर्शकता, क्लिक-थ्रू, ऑटो-डॉज आणि ग्लोबल शॉर्टकट्ससाठी आवश्यक आहे.
 • डाउनलोड: https://github.com/CR7-siuuu/GhostPIP/releases (अनझिप करा आणि install.bat चालवा)
-• 🛡️ SmartScreen आणि अँटीव्हायरस सूचना: GhostPiP हा महागडे व्यावसायिक EV कोड-सायनिंग सर्टिफिकेट नसलेला मोफत प्रकल्प असल्याने आणि मानक Win32 API वापरत असल्याने, Windows SmartScreen किंवा काही अँटीव्हायरस चेतावणी दाखवू शकतात. हे इंजिन 100% ऑफलाइन आहे (कोणताही नेटवर्क संपर्क नाही, डेटा संकलन नाही) — "More info → Run anyway" वर क्लिक करा किंवा "%LOCALAPPDATA%\\Programs\\GhostPiP" अँटीव्हायरस अपवादांमध्ये जोडा.`
+• 🛡️ इंजिन इतर विंडोवर पारदर्शक थर दाखवते आणि माउसचे इनपुट पुढे पाठवते. ते ऑफलाइन चालते, नेटवर्कशी जोडले जात नाही आणि फाइल गोळा करत नाही. डिजिटल स्वाक्षरी नसलेल्या आवृत्त्यांसाठी SmartScreen किंवा अँटीव्हायरस इशारा दाखवू शकतो. तुम्ही GitHub वरून अधिकृत आवृत्ती डाउनलोड केली आहे याची खात्री करा. GhostPiP.Engine.exe च्या SHA-256 हॅशची तुलना त्याच आवृत्तीच्या SHA256SUMS.txt फाइलमधील मूल्याशी करा. इशारा कायम राहिल्यास सुरक्षा सॉफ्टवेअर पुरवणाऱ्या कंपनीला फाइलचे विश्लेषण करण्यास सांगा किंवा इंजिन इंस्टॉल न करता ब्राउझरमधील मूळ PiP सुविधा वापरा. हॅश जुळल्यावर आणि सुरक्षा सॉफ्टवेअरने फाइल चालवण्याची परवानगी दिल्यावरच install.bat पुन्हा चालवा.`
   },
   ms: {
     nameKo: "말레이어",
@@ -123,7 +123,7 @@ GhostPiP menaik taraf tetingkap PiP desktop dengan kawalan kelegapan masa nyata,
 ⚡ GhostPiP Engine untuk Windows (Windows 10/11 x64)
 Diperlukan untuk ketelusan tahap OS, klik-tembus, elak automatik dan pintasan global di atas permainan serta aplikasi desktop.
 • Muat turun: https://github.com/CR7-siuuu/GhostPIP/releases (ekstrak dan jalankan install.bat)
-• 🛡️ Notis SmartScreen & Antivirus: Oleh kerana GhostPiP ialah projek percuma tanpa sijil EV code-signing berbayar dan menggunakan API Win32 standard untuk ketelusan tetingkap serta tetikus, Windows SmartScreen atau sesetengah antivirus mungkin memaparkan amaran. Enjin ini 100% luar talian (tiada akses rangkaian, tiada pengumpulan data) — klik "More info → Run anyway" atau tambah "%LOCALAPPDATA%\\Programs\\GhostPiP" ke pengecualian.`
+• 🛡️ Enjin memaparkan lapisan lut sinar di atas tetingkap lain dan memajukan input tetikus. Enjin berfungsi di luar talian tanpa mengakses rangkaian atau mengumpulkan fail. SmartScreen atau antivirus mungkin memberi amaran bagi versi tanpa tandatangan digital. Pastikan anda memuat turun keluaran rasmi daripada GitHub. Bandingkan nilai cincang SHA-256 bagi GhostPiP.Engine.exe dengan nilai dalam SHA256SUMS.txt untuk keluaran yang sama. Jika amaran berterusan, minta pembekal perisian keselamatan menganalisis fail tersebut atau gunakan PiP terbina dalam pelayar tanpa memasang enjin. Jalankan install.bat semula hanya jika nilai cincang sepadan dan perisian keselamatan membenarkan fail itu dijalankan.`
   },
   nl: {
     nameKo: "네덜란드어",
@@ -148,7 +148,7 @@ GhostPiP voorziet desktop-PiP-vensters van realtime transparantieregeling, doork
 ⚡ GhostPiP Engine voor Windows (Windows 10/11 x64)
 Vereist voor transparantie op OS-niveau, doorklikken, automatisch ontwijken en globale sneltoetsen boven games en desktop-apps.
 • Downloaden: https://github.com/CR7-siuuu/GhostPIP/releases (uitpakken en install.bat uitvoeren)
-• 🛡️ SmartScreen- & antivirusmelding: Omdat GhostPiP een gratis project is zonder duur betaald EV-codeondertekeningscertificaat en standaard Win32-API's gebruikt voor venstertransparantie en muis-hooks, kunnen Windows SmartScreen of sommige antivirusprogramma's een waarschuwing tonen. De engine werkt 100% offline (geen netwerktoegang, geen gegevensverzameling) — klik op "Meer informatie → Toch uitvoeren" of voeg "%LOCALAPPDATA%\\Programs\\GhostPiP" toe aan de uitsluitingen.`
+• 🛡️ De engine legt een transparante laag over andere vensters en geeft muisinvoer door. Hij werkt offline, maakt geen netwerkverbinding en verzamelt geen bestanden. SmartScreen of je antivirusprogramma kan waarschuwen voor niet-ondertekende versies. Controleer of de download afkomstig is van de officiële GitHub-release. Vergelijk de SHA-256-hash van GhostPiP.Engine.exe met de waarde in SHA256SUMS.txt van die versie. Blijft de waarschuwing verschijnen? Vraag de leverancier van je beveiligingssoftware om het bestand te analyseren of gebruik de ingebouwde PiP-functie van je browser zonder de engine te installeren. Voer install.bat pas opnieuw uit als de hash overeenkomt en je beveiligingssoftware het bestand toestaat.`
   },
   no: {
     nameKo: "노르웨이어",
@@ -173,7 +173,7 @@ GhostPiP oppgraderer PiP-vinduer på skrivebordet med gjennomsiktighetskontroll 
 ⚡ GhostPiP Engine for Windows (Windows 10/11 x64)
 Kreves for gjennomsiktighet på OS-nivå, klikk-gjennom, automatisk unngåelse og globale hurtigtaster over spill og skrivebordsapper.
 • Nedlasting: https://github.com/CR7-siuuu/GhostPIP/releases (pakk ut og kjør install.bat)
-• 🛡️ SmartScreen- og antivirusmerknad: Fordi GhostPiP er et gratis prosjekt uten et betalt EV-kodesigneringssertifikat og bruker standard Win32 API-er for vinduslag og mus, kan Windows SmartScreen eller enkelte antivirusprogrammer vise en advarsel. Motoren er 100 % frakoblet (ingen nettverkstilgang, ingen datainnsamling) — klikk på «Mer info → Kjør likevel» eller legg til «%LOCALAPPDATA%\\Programs\\GhostPiP» i unntak.`
+• 🛡️ Motoren legger et gjennomsiktig lag over andre vinduer og videresender museinndata. Den fungerer frakoblet uten å bruke nettverket eller samle inn filer. SmartScreen eller antivirusprogrammet kan varsle om usignerte versjoner. Sjekk at filen kommer fra den offisielle utgivelsen på GitHub. Sammenlign SHA-256-hashverdien for GhostPiP.Engine.exe med verdien i SHA256SUMS.txt for samme versjon. Hvis varselet vedvarer, kan du be leverandøren av sikkerhetsprogrammet om å analysere filen eller bruke nettleserens innebygde PiP uten å installere motoren. Kjør install.bat på nytt bare hvis hashverdiene stemmer overens og sikkerhetsprogrammet tillater filen.`
   },
   pl: {
     nameKo: "폴란드어",
@@ -198,7 +198,7 @@ GhostPiP wzbogaca pulpitowe okna PiP o płynną regulację przezroczystości, pr
 ⚡ GhostPiP Engine dla systemu Windows (Windows 10/11 x64)
 Wymagany do przezroczystości na poziomie systemu, przenikania kliknięć, automatycznego unikania i globalnych skrótów nad grami i programami.
 • Pobieranie: https://github.com/CR7-siuuu/GhostPIP/releases (rozpakuj i uruchom install.bat)
-• 🛡️ Informacja o SmartScreen i antywirusach: Ponieważ GhostPiP to darmowy projekt bez płatnego certyfikatu EV do podpisywania kodu i korzysta ze standardowych funkcji Win32 API dla przezroczystości oraz myszy, Windows SmartScreen lub niektóre programy antywirusowe mogą wyświetlić ostrzeżenie. Silnik działa w 100% offline (zero połączeń sieciowych, zero zbierania danych) — kliknij „Więcej informacji → Uruchom mimo to" lub dodaj „%LOCALAPPDATA%\\Programs\\GhostPiP" do wyjątków.`
+• 🛡️ Silnik wyświetla przezroczystą nakładkę nad innymi oknami i przekazuje zdarzenia myszy. Działa lokalnie, bez dostępu do sieci i bez zbierania plików. SmartScreen lub program antywirusowy może ostrzegać o wersjach bez podpisu cyfrowego. Upewnij się, że plik pochodzi z oficjalnego wydania w serwisie GitHub. Porównaj sumę SHA-256 pliku GhostPiP.Engine.exe z wartością w pliku SHA256SUMS.txt dla tego samego wydania. Jeśli ostrzeżenie nadal się pojawia, poproś dostawcę oprogramowania zabezpieczającego o analizę pliku lub użyj wbudowanego trybu PiP przeglądarki bez instalowania silnika. Uruchom install.bat ponownie tylko wtedy, gdy sumy się zgadzają, a oprogramowanie zabezpieczające zezwala na uruchomienie pliku.`
   },
   pt_BR: {
     nameKo: "포르투갈어(브라질)",
@@ -223,7 +223,7 @@ O GhostPiP aprimora as janelas PiP da área de trabalho com controle de opacidad
 ⚡ GhostPiP Engine para Windows (Windows 10/11 x64)
 Necessário para transparência em nível de sistema, clique através, desvio automático e atalhos globais sobre jogos e programas de desktop.
 • Download: https://github.com/CR7-siuuu/GhostPIP/releases (extraia e execute install.bat)
-• 🛡️ Aviso sobre SmartScreen e Antivírus: Como o GhostPiP é um projeto gratuito distribuído sem um caro certificado comercial EV de assinatura de código e usa APIs padrão Win32 para transparência e mouse, o Windows SmartScreen ou alguns antivírus podem exibir um aviso. O motor é 100% offline (zero acesso à rede, zero coleta de dados) — clique em "Mais informações → Executar assim mesmo" ou adicione "%LOCALAPPDATA%\\Programs\\GhostPiP" às exclusões.`
+• 🛡️ O motor exibe uma camada transparente sobre outras janelas e repassa os comandos do mouse. Funciona offline, sem acessar a rede nem coletar arquivos. O SmartScreen ou o antivírus pode exibir um alerta para versões sem assinatura digital. Confirme que o download veio da versão oficial publicada no GitHub. Compare o hash SHA-256 de GhostPiP.Engine.exe com o valor em SHA256SUMS.txt da mesma versão. Se o alerta persistir, peça ao fornecedor do software de segurança que analise o arquivo ou use o PiP integrado ao navegador sem instalar o motor. Só execute install.bat novamente se o hash corresponder e o software de segurança permitir a execução do arquivo.`
   },
   pt_PT: {
     nameKo: "포르투갈어(포르투갈)",
@@ -248,7 +248,7 @@ O GhostPiP melhora as janelas PiP do ambiente de trabalho com controlo de opacid
 ⚡ GhostPiP Engine para Windows (Windows 10/11 x64)
 Necessário para transparência ao nível do sistema operativo, clique através, desvio automático e atalhos globais sobre jogos e aplicações.
 • Transferência: https://github.com/CR7-siuuu/GhostPIP/releases (extraia e execute install.bat)
-• 🛡️ Aviso sobre SmartScreen e Antivírus: Como o GhostPiP é um projeto gratuito sem um certificado comercial EV de assinatura de código e utiliza APIs padrão Win32 para transparência e rato, o Windows SmartScreen ou alguns antivírus podem apresentar um aviso. O motor é 100% offline (sem acesso à rede, sem recolha de dados) — clique em "Mais informações → Executar de qualquer forma" ou adicione "%LOCALAPPDATA%\\Programs\\GhostPiP" às exclusões.`
+• 🛡️ O motor sobrepõe uma camada transparente a outras janelas e reencaminha os comandos do rato. Funciona offline, sem aceder à rede nem recolher ficheiros. O SmartScreen ou o antivírus pode apresentar um aviso em versões sem assinatura digital. Confirme que transferiu a versão oficial do GitHub. Compare o valor SHA-256 de GhostPiP.Engine.exe com o indicado em SHA256SUMS.txt para essa versão. Se o aviso persistir, peça ao fornecedor do software de segurança que analise o ficheiro ou utilize o PiP do navegador sem instalar o motor. Volte a executar install.bat apenas se os valores coincidirem e o software de segurança permitir a execução do ficheiro.`
   },
   ro: {
     nameKo: "루마니아어",
@@ -273,7 +273,7 @@ GhostPiP îmbunătățește ferestrele PiP de pe desktop cu control al opacită�
 ⚡ GhostPiP Engine pentru Windows (Windows 10/11 x64)
 Necesar pentru transparență la nivel de sistem, clic prin fereastră, evitare automată și scurtături globale deasupra jocurilor și aplicațiilor desktop.
 • Descărcare: https://github.com/CR7-siuuu/GhostPIP/releases (dezarhivați și rulați install.bat)
-• 🛡️ Notă privind SmartScreen și Antivirus: Deoarece GhostPiP este un proiect gratuit fără certificat comercial EV de semnare a codului și folosește API-uri standard Win32 pentru transparență și mouse, Windows SmartScreen sau unele programe antivirus pot afișa un avertisment. Motorul funcționează 100% offline (fără acces la rețea, fără colectare de date) — faceți clic pe „Mai multe informații → Execută oricum" sau adăugați „%LOCALAPPDATA%\\Programs\\GhostPiP" la excepții.`
+• 🛡️ Motorul afișează un strat transparent peste alte ferestre și transmite comenzile mouse-ului. Funcționează local, fără acces la rețea și fără a colecta fișiere. SmartScreen sau antivirusul poate afișa un avertisment pentru versiunile nesemnate. Verifică dacă ai descărcat versiunea oficială de pe GitHub. Compară valoarea SHA-256 a fișierului GhostPiP.Engine.exe cu cea din SHA256SUMS.txt pentru aceeași versiune. Dacă avertismentul persistă, cere furnizorului soluției de securitate să analizeze fișierul sau folosește funcția PiP a browserului fără a instala motorul. Rulează din nou install.bat numai dacă valorile coincid și programul de securitate permite rularea fișierului.`
   },
   ru: {
     nameKo: "러시아어",
@@ -298,7 +298,7 @@ GhostPiP добавляет окнам PiP на рабочем столе нас
 ⚡ GhostPiP Engine для Windows (Windows 10/11 x64)
 Необходим для прозрачности поверх всех окон и игр, сквозных кликов, автоуклонения и глобальных горячих клавиш.
 • Скачать: https://github.com/CR7-siuuu/GhostPIP/releases (распакуйте архив и запустите install.bat)
-• 🛡️ Примечание о SmartScreen и антивирусах: Так как это бесплатный проект без дорогостоящего коммерческого EV-сертификата подписи кода, использующий стандартные Win32 API прозрачности окон и хука мыши, Windows SmartScreen или некоторые антивирусы могут показать предупреждение. Движок работает на 100% офлайн (без выхода в сеть и без сбора данных) — нажмите «Подробнее → Выполнить в любом случае» или добавьте папку «%LOCALAPPDATA%\\Programs\\GhostPiP» в исключения антивируса.`
+• 🛡️ Движок накладывает прозрачный слой поверх других окон и передаёт события мыши. Он работает локально, не подключается к сети и не собирает файлы. SmartScreen или антивирус могут предупредить о версии без цифровой подписи. Убедитесь, что скачали официальный релиз с GitHub. Сравните хеш SHA-256 файла GhostPiP.Engine.exe со значением в SHA256SUMS.txt из того же релиза. Если предупреждение не исчезает, попросите разработчика защитного ПО проверить файл или используйте встроенный режим PiP браузера без установки движка. Повторно запускайте install.bat только при совпадении хешей и если защитное ПО разрешает запуск файла.`
   },
   sk: {
     nameKo: "슬로바키아어",
@@ -323,7 +323,7 @@ GhostPiP vylepšuje desktopové PiP okná o plynulé nastavenie priehľadnosti, 
 ⚡ GhostPiP Engine pre Windows (Windows 10/11 x64)
 Vyžadovaný pre priehľadnosť, preklikávanie, automatické uhýbanie a globálne skratky nad hrami a desktopovými aplikáciami.
 • Stiahnutie: https://github.com/CR7-siuuu/GhostPIP/releases (rozbaľte a spustite install.bat)
-• 🛡️ Upozornenie na SmartScreen a antivírusy: Keďže ide o bezplatný projekt bez plateného EV certifikátu na podpis kódu a využíva štandardné Win32 API pre priehľadnosť okien a myš, môže Windows SmartScreen alebo niektorý antivírus zobraziť varovanie. Engine funguje 100 % offline (žiadna sieťová komunikácia ani zber dát) — kliknite na „Ďalšie informácie → Spustiť napriek tomu" alebo pridajte „%LOCALAPPDATA%\\Programs\\GhostPiP" do výnimiek.`
+• 🛡️ Jadro zobrazuje priehľadnú vrstvu nad ostatnými oknami a odovzdáva vstupy myši. Pracuje lokálne bez prístupu k sieti a nezhromažďuje súbory. SmartScreen alebo antivírus môže pri nepodpísaných verziách zobraziť upozornenie. Overte, či ste si stiahli oficiálne vydanie z GitHubu. Porovnajte kontrolný súčet SHA-256 súboru GhostPiP.Engine.exe s hodnotou v súbore SHA256SUMS.txt z rovnakého vydania. Ak upozornenie pretrváva, požiadajte dodávateľa bezpečnostného softvéru o analýzu súboru alebo používajte vstavaný režim PiP prehliadača bez inštalácie jadra. Súbor install.bat spustite znova iba vtedy, keď sa kontrolné súčty zhodujú a bezpečnostný softvér súbor povolí.`
   },
   sl: {
     nameKo: "슬로베니아어",
@@ -348,7 +348,7 @@ GhostPiP nadgradi namizna okna PiP z nadzorom prosojnosti v realnem času, klika
 ⚡ GhostPiP Engine za Windows (Windows 10/11 x64)
 Potreben za prosojnost na ravni OS, klikanje skozi, samodejno umikanje in globalne bližnjice nad igrami ter namiznimi programi.
 • Prenos: https://github.com/CR7-siuuu/GhostPIP/releases (razširite in zaženite install.bat)
-• 🛡️ Obvestilo o SmartScreenu in protivirusnih programih: Ker je GhostPiP brezplačen projekt brez plačljivega potrdila EV za podpisovanje kode in uporablja standardne Win32 API-je za prosojnost in miško, lahko Windows SmartScreen ali nekateri protivirusni programi prikažejo opozorilo. Pogon deluje 100 % brez povezave (brez dostopa do omrežja in brez zbiranja podatkov) — kliknite »Več informacij → Vseeno zaženi« ali dodajte »%LOCALAPPDATA%\\Programs\\GhostPiP« med izjeme.`
+• 🛡️ Pogon nad drugimi okni prikazuje prosojno plast in posreduje vnose miške. Deluje lokalno, brez dostopa do omrežja in brez zbiranja datotek. SmartScreen ali protivirusni program lahko pri nepodpisanih različicah prikaže opozorilo. Preverite, ali ste prenesli uradno izdajo s platforme GitHub. Primerjajte zgoščeno vrednost SHA-256 datoteke GhostPiP.Engine.exe z vrednostjo v datoteki SHA256SUMS.txt za isto izdajo. Če se opozorilo ponavlja, prosite ponudnika varnostnega programa za analizo datoteke ali uporabite vgrajeni PiP brskalnika brez namestitve pogona. Znova zaženite install.bat le, če se vrednosti ujemata in varnostni program dovoli zagon datoteke.`
   },
   sr: {
     nameKo: "세르비아어",
@@ -373,7 +373,7 @@ GhostPiP унапређује десктоп PiP прозоре контроло
 ⚡ GhostPiP Engine за Windows (Windows 10/11 x64)
 Потребан за провидност на нивоу ОС-а, пролазак кликова, аутоматско избегавање и глобалне пречице изнад игара и десктоп програма.
 • Преузимање: https://github.com/CR7-siuuu/GhostPIP/releases (распакујте и покрените install.bat)
-• 🛡️ Напомена о SmartScreen-у и антивирусима: Пошто је GhostPiP бесплатан пројекат без плаћеног EV сертификата за потписивање кода и користи стандардне Win32 API-је за провидност и миш, Windows SmartScreen или неки антивируси могу приказати упозорење. Погон ради 100% офлајн (без приступа мрежи и без прикупљања података) — кликните на „More info → Run anyway" или додајте „%LOCALAPPDATA%\\Programs\\GhostPiP" у изузетке.`
+• 🛡️ Мотор приказује провидан слој преко других прозора и прослеђује унос мишем. Ради локално, без приступа мрежи и прикупљања датотека. SmartScreen или антивирусни програм може да прикаже упозорење за непотписане верзије. Проверите да ли сте преузели званично издање са платформе GitHub. Упоредите SHA-256 хеш датотеке GhostPiP.Engine.exe са вредношћу у датотеци SHA256SUMS.txt за исто издање. Ако се упозорење и даље приказује, затражите анализу датотеке од добављача безбедносног софтвера или користите уграђени PiP прегледача без инсталирања мотора. Поново покрените install.bat само ако се хешеви подударају и безбедносни софтвер дозвољава покретање датотеке.`
   },
   sv: {
     nameKo: "스웨덴어",
@@ -398,7 +398,7 @@ GhostPiP uppgraderar skrivbordets PiP-fönster med genomskinlighetskontroll i re
 ⚡ GhostPiP Engine för Windows (Windows 10/11 x64)
 Krävs för genomskinlighet på OS-nivå, klicka-igenom, automatisk undvikning och globala kortkommandon över spel och skrivbordsappar.
 • Nedladdning: https://github.com/CR7-siuuu/GhostPIP/releases (packa upp och kör install.bat)
-• 🛡️ SmartScreen- & antivirusmeddelande: Eftersom GhostPiP är ett gratisprojekt utan ett betalt EV-kodsigneringscertifikat och använder standard Win32 API:er för fönsterlager och mus, kan Windows SmartScreen eller vissa antivirusprogram visa en varning. Motorn är 100 % offline (ingen nätverksåtkomst, ingen datainsamling) — klicka på "Mer info → Kör ändå" eller lägg till "%LOCALAPPDATA%\\Programs\\GhostPiP" i undantag.`
+• 🛡️ Motorn visar ett genomskinligt lager över andra fönster och vidarebefordrar musinmatning. Den fungerar offline utan nätverksåtkomst och samlar inte in filer. SmartScreen eller antivirusprogrammet kan varna för osignerade versioner. Kontrollera att filen kommer från den officiella utgåvan på GitHub. Jämför SHA-256-värdet för GhostPiP.Engine.exe med motsvarande värde i SHA256SUMS.txt för samma version. Om varningen kvarstår kan du be leverantören av säkerhetsprogrammet att analysera filen eller använda webbläsarens inbyggda PiP utan att installera motorn. Kör install.bat igen först när värdena stämmer överens och säkerhetsprogrammet tillåter filen.`
   },
   sw: {
     nameKo: "스와힐리어",
@@ -423,7 +423,7 @@ GhostPiP huboresha madirisha ya PiP kwenye kompyuta kwa udhibiti wa uangavu wa w
 ⚡ GhostPiP Engine kwa Windows (Windows 10/11 x64)
 Inahitajika kwa uangavu wa kiwango cha OS, kupitisha mibofyo, kukwepa kiotomatiki na njia za mkato za kimataifa juu ya michezo na programu za kompyuta.
 • Pakua: https://github.com/CR7-siuuu/GhostPIP/releases (fungua zipu na uendeshe install.bat)
-• 🛡️ Ilani ya SmartScreen na Antivirus: Kwa sababu GhostPiP ni mradi wa bure usio na cheti cha kulipia cha EV code-signing na unatumia Win32 API za kawaida kwa uangavu na kipanya, Windows SmartScreen au baadhi ya antivirus zinaweza kuonyesha onyo. Injini hii inafanya kazi 100% nje ya mtandao (hakuna muunganisho wa intaneti, hakuna ukusanyaji wa data) — bofya "More info → Run anyway" au ongeza "%LOCALAPPDATA%\\Programs\\GhostPiP" kwenye vipengele vilivyosamehewa.`
+• 🛡️ Injini huonyesha safu angavu juu ya madirisha mengine na kupitisha amri za kipanya. Hufanya kazi kwenye kompyuta yako bila kuunganisha kwenye mtandao wala kukusanya faili. SmartScreen au programu ya kingavirusi inaweza kuonya kuhusu matoleo yasiyo na sahihi ya dijitali. Hakikisha umepakua toleo rasmi kutoka GitHub. Linganisha thamani ya SHA-256 ya GhostPiP.Engine.exe na thamani iliyo kwenye SHA256SUMS.txt ya toleo hilo. Onyo likiendelea, omba mtoa huduma wa programu yako ya usalama achunguze faili au utumie PiP iliyojengewa ndani ya kivinjari bila kusakinisha injini. Endesha install.bat tena ikiwa tu thamani hizo zinalingana na programu ya usalama imeruhusu faili kuendeshwa.`
   },
   ta: {
     nameKo: "타밀어",
@@ -448,7 +448,7 @@ GhostPiP டெஸ்க்டாப் PiP சாளரங்களில் �
 ⚡ Windows-க்கான GhostPiP Engine (Windows 10/11 x64)
 கேம்கள் மற்றும் டெஸ்க்டாப் செயலிகளின் மேல் OS-நிலை ஒளிபுகுத்தன்மை, கிளிக்-த்ரூ, ஆட்டோ-டாட்ஜ் மற்றும் குளோபல் ஷார்ட்கட்களுக்கு இது தேவை.
 • பதிவிறக்கம்: https://github.com/CR7-siuuu/GhostPIP/releases (பிரித்தெடுத்து install.bat-ஐ இயக்கவும்)
-• 🛡️ SmartScreen & ஆன்டிவைரஸ் அறிவிப்பு: இது கட்டண EV கோட்-சைனிங் சான்றிதழ் இல்லாத இலவசத் திட்டம் என்பதாலும், நிலையான Win32 API-களைப் பயன்படுத்துவதாலும் Windows SmartScreen அல்லது சில ஆன்டிவைரஸ்கள் எச்சரிக்கை காட்டலாம். இந்த என்ஜின் 100% ஆஃப்லைனில் இயங்குகிறது (இணைய இணைப்பு இல்லை, தரவு சேகரிப்பு இல்லை) — "More info → Run anyway" என்பதை கிளிக் செய்யவும் அல்லது "%LOCALAPPDATA%\\Programs\\GhostPiP"-ஐ ஆன்டிவைரஸ் விதிவிலக்குகளில் சேர்க்கவும்.`
+• 🛡️ இன்ஜின் பிற சாளரங்களின் மேல் ஒளிபுகும் அடுக்கைக் காட்டி மவுஸ் உள்ளீட்டை அனுப்புகிறது. இது இணையமின்றி இயங்குகிறது. நெட்வொர்க்குடன் இணைவதோ கோப்புகளைச் சேகரிப்பதோ இல்லை. டிஜிட்டல் கையொப்பம் இல்லாத பதிப்புகளுக்கு SmartScreen அல்லது வைரஸ் தடுப்பு மென்பொருள் எச்சரிக்கை காட்டலாம். GitHub தளத்திலிருந்து அதிகாரப்பூர்வ வெளியீட்டைப் பதிவிறக்கியதை உறுதிசெய்யவும். GhostPiP.Engine.exe கோப்பின் SHA-256 ஹாஷை அதே வெளியீட்டின் SHA256SUMS.txt கோப்பில் உள்ள மதிப்புடன் ஒப்பிடவும். எச்சரிக்கை தொடர்ந்தால் பாதுகாப்பு மென்பொருள் வழங்குநரிடம் கோப்பைப் பகுப்பாய்வு செய்யக் கோரவும் அல்லது இன்ஜினை நிறுவாமல் உலாவியின் உள்ளமைந்த PiP வசதியைப் பயன்படுத்தவும். ஹாஷ் பொருந்தி, பாதுகாப்பு மென்பொருள் கோப்பை இயக்க அனுமதித்தால் மட்டுமே install.bat ஐ மீண்டும் இயக்கவும்.`
   },
   te: {
     nameKo: "텔루구어",
@@ -473,7 +473,7 @@ GhostPiP డెస్క్‌టాప్ PiP విండోలను రి�
 ⚡ Windows కోసం GhostPiP Engine (Windows 10/11 x64)
 గేమ్‌లు మరియు డెస్క్‌టాప్ యాప్‌ల పైన OS-స్థాయి పారదర్శకత, క్లిక్-త్రూ, ఆటో-డాజ్ మరియు గ్లోబల్ షార్ట్‌కట్‌ల కోసం ఇది అవసరం.
 • డౌన్‌లోడ్: https://github.com/CR7-siuuu/GhostPIP/releases (ఎక్స్‌ట్రాక్ట్ చేసి install.bat రన్ చేయండి)
-• 🛡️ SmartScreen & యాంటీవైరస్ గమనిక: GhostPiP అనేది ఖరీదైన EV కోడ్-సైనింగ్ సర్టిఫికేట్ లేని ఉచిత ప్రాజెక్ట్ కావడం మరియు ప్రామాణిక Win32 APIలను ఉపయోగించడం వల్ల, Windows SmartScreen లేదా కొన్ని యాంటీవైరస్‌లు హెచ్చరికను చూపవచ్చు. ఈ ఇంజిన్ 100% ఆఫ్‌లైన్‌లో పనిచేస్తుంది (నెట్‌వర్క్ యాక్సెస్ లేదు, డేటా సేకరణ లేదు) — "More info → Run anyway" క్లిక్ చేయండి లేదా "%LOCALAPPDATA%\\Programs\\GhostPiP"ని యాంటీవైరస్ మినహాయింపులలో చేర్చండి.`
+• 🛡️ ఇంజిన్ ఇతర విండోలపై పారదర్శక పొరను చూపించి మౌస్ ఇన్‌పుట్‌ను పంపుతుంది. ఇది ఆఫ్‌లైన్‌లో పనిచేస్తుంది. నెట్‌వర్క్‌కు కనెక్ట్ కాదు, ఫైళ్లను సేకరించదు. డిజిటల్ సంతకం లేని వెర్షన్‌లకు SmartScreen లేదా యాంటీవైరస్ హెచ్చరిక చూపవచ్చు. మీరు GitHub నుంచి అధికారిక విడుదలను డౌన్‌లోడ్ చేశారో లేదో తనిఖీ చేయండి. GhostPiP.Engine.exe ఫైల్ SHA-256 హ్యాష్‌ను అదే విడుదలలోని SHA256SUMS.txt ఫైల్‌లో ఇచ్చిన విలువతో పోల్చండి. హెచ్చరిక కొనసాగితే భద్రతా సాఫ్ట్‌వేర్ ప్రదాతను ఫైల్ విశ్లేషించమని అడగండి లేదా ఇంజిన్‌ను ఇన్‌స్టాల్ చేయకుండా బ్రౌజర్‌లోని PiP వాడండి. హ్యాష్ సరిపోలి, భద్రతా సాఫ్ట్‌వేర్ ఫైల్‌ను రన్ చేయడానికి అనుమతించినప్పుడు మాత్రమే install.bat మళ్లీ రన్ చేయండి.`
   },
   th: {
     nameKo: "태국어",
@@ -498,7 +498,7 @@ GhostPiP ยกระดับหน้าต่าง PiP บนเดสก์
 ⚡ GhostPiP Engine สำหรับ Windows (Windows 10/11 x64)
 จำเป็นสำหรับความโปร่งใสระดับ OS การคลิกทะลุ การหลบเมาส์ และคีย์ลัดส่วนกลางเหนือเกมและโปรแกรมเดสก์ท็อป
 • ดาวน์โหลด: https://github.com/CR7-siuuu/GhostPIP/releases (แตกไฟล์แล้วรัน install.bat)
-• 🛡️ คำชี้แจงเกี่ยวกับ SmartScreen และแอนตี้ไวรัส: เนื่องจากเป็นโปรเจกต์ฟรีที่ไม่ได้ซื้อใบรับรอง EV Code Signing ราคาแพง และใช้ Win32 API มาตรฐานสำหรับความโปร่งใสหน้าต่างและเมาส์ Windows SmartScreen หรือแอนตี้ไวรัสบางตัวอาจแสดงคำเตือน ตัวเอนจินทำงานแบบออฟไลน์ 100% (ไม่มีการเชื่อมต่อเครือข่ายและไม่เก็บข้อมูลใดๆ) — ให้คลิก "More info → Run anyway" หรือเพิ่มโฟลเดอร์ "%LOCALAPPDATA%\\Programs\\GhostPiP" ในรายการยกเว้น`
+• 🛡️ เอนจินแสดงชั้นโปร่งใสเหนือหน้าต่างอื่นและส่งต่อคำสั่งจากเมาส์ โดยทำงานแบบออฟไลน์ในเครื่อง ไม่เชื่อมต่อเครือข่ายและไม่รวบรวมไฟล์ SmartScreen หรือโปรแกรมป้องกันไวรัสอาจแสดงคำเตือนสำหรับรุ่นที่ไม่มีลายเซ็นดิจิทัล ตรวจสอบว่าดาวน์โหลดจากหน้ารุ่นเผยแพร่อย่างเป็นทางการบน GitHub แล้วเปรียบเทียบค่าแฮช SHA-256 ของ GhostPiP.Engine.exe กับค่าใน SHA256SUMS.txt ของรุ่นเดียวกัน หากยังมีคำเตือน ให้ขอให้ผู้ให้บริการซอฟต์แวร์ความปลอดภัยวิเคราะห์ไฟล์ หรือใช้ PiP ที่มีอยู่ในเบราว์เซอร์โดยไม่ต้องติดตั้งเอนจิน เรียกใช้ install.bat อีกครั้งเมื่อค่าแฮชตรงกันและซอฟต์แวร์ความปลอดภัยอนุญาตให้เรียกใช้ไฟล์แล้วเท่านั้น`
   },
   tr: {
     nameKo: "튀르키예어",
@@ -523,7 +523,7 @@ GhostPiP; masaüstü PiP pencerelerini gerçek zamanlı şeffaflık kontrolü, t
 ⚡ Windows için GhostPiP Engine (Windows 10/11 x64)
 Oyunlar ve masaüstü uygulamaları üzerinde işletim sistemi düzeyinde şeffaflık, tıklama geçirme, otomatik kaçma ve genel kısayollar için gereklidir.
 • İndirme: https://github.com/CR7-siuuu/GhostPIP/releases (klasöre çıkartıp install.bat dosyasını çalıştırın)
-• 🛡️ SmartScreen ve Antivirüs Bildirimi: GhostPiP ücretli bir ticari EV kod imzalama sertifikası olmayan ücretsiz bir proje olduğundan ve pencere şeffaflığı/fare için standart Win32 API'leri kullandığından, Windows SmartScreen veya bazı antivirüsler uyarı gösterebilir. Motor %100 çevrimdışı çalışır (ağ erişimi yoktur, veri toplamaz) — "Ek bilgi → Yine de çalıştır" seçeneğine tıklayın veya "%LOCALAPPDATA%\\Programs\\GhostPiP" klasörünü dışlamalara ekleyin.`
+• 🛡️ Motor diğer pencerelerin üzerinde saydam bir katman gösterir ve fare girdilerini iletir. Çevrimdışı çalışır, ağa bağlanmaz ve dosya toplamaz. SmartScreen veya antivirüs yazılımı imzasız sürümler için uyarı gösterebilir. Dosyayı GitHub’daki resmî sürümden indirdiğinizi doğrulayın. GhostPiP.Engine.exe dosyasının SHA-256 özetini aynı sürümün SHA256SUMS.txt dosyasındaki değerle karşılaştırın. Uyarı devam ederse güvenlik yazılımı sağlayıcınızdan dosyayı incelemesini isteyin veya motoru yüklemeden tarayıcının yerleşik PiP özelliğini kullanın. install.bat dosyasını yalnızca özetler eşleştiğinde ve güvenlik yazılımı dosyaya izin verdiğinde yeniden çalıştırın.`
   },
   uk: {
     nameKo: "우크라이나어",
@@ -548,7 +548,7 @@ GhostPiP додає вікнам PiP на робочому столі регул
 ⚡ GhostPiP Engine для Windows (Windows 10/11 x64)
 Необхідний для прозорості на рівні ОС, наскрізних кліків, автоухилення та глобальних гарячих клавіш поверх ігор і програм.
 • Завантаження: https://github.com/CR7-siuuu/GhostPIP/releases (розпакуйте та запустіть install.bat)
-• 🛡️ Примітка щодо SmartScreen та антивірусів: Оскільки GhostPiP — безкоштовний проєкт без дорогого комерційного EV-сертифіката підпису коду та використовує стандартні Win32 API для прозорості вікон і миші, Windows SmartScreen або деякі антивіруси можуть показати попередження. Рушій працює на 100% офлайн (жодних мережевих з'єднань чи збору даних) — натисніть «Докладніше → Все одно виконати» або додайте «%LOCALAPPDATA%\\Programs\\GhostPiP» до винятків.`
+• 🛡️ Рушій накладає прозорий шар поверх інших вікон і передає події миші. Він працює локально, не підключається до мережі й не збирає файлів. SmartScreen або антивірус можуть показати попередження для версій без цифрового підпису. Переконайтеся, що завантажили офіційний випуск із GitHub. Порівняйте хеш SHA-256 файлу GhostPiP.Engine.exe зі значенням у SHA256SUMS.txt для того самого випуску. Якщо попередження не зникає, попросіть постачальника захисної програми проаналізувати файл або скористайтеся вбудованим режимом PiP браузера без установлення рушія. Запустіть install.bat повторно, лише якщо хеші збігаються й захисна програма дозволяє запуск файлу.`
   },
   vi: {
     nameKo: "베트남어",
@@ -573,7 +573,7 @@ GhostPiP nâng cấp cửa sổ PiP trên màn hình máy tính với điều ch
 ⚡ GhostPiP Engine cho Windows (Windows 10/11 x64)
 Cần thiết để bật độ trong suốt cấp hệ điều hành, nhấp xuyên qua, tự né chuột và phím tắt toàn cục đè lên game và ứng dụng máy tính.
 • Tải xuống: https://github.com/CR7-siuuu/GhostPIP/releases (giải nén và chạy install.bat)
-• 🛡️ Lưu ý về SmartScreen & Phần mềm diệt virus: Vì GhostPiP là dự án miễn phí không dùng chứng chỉ ký mã EV thương mại đắt tiền và sử dụng Win32 API tiêu chuẩn cho cửa sổ trong suốt/chuột, Windows SmartScreen hoặc một số phần mềm diệt virus có thể hiện cảnh báo. Engine hoạt động ngoại tuyến 100% (không kết nối mạng, không thu thập dữ liệu) — hãy chọn "More info → Run anyway" hoặc thêm "%LOCALAPPDATA%\\Programs\\GhostPiP" vào danh sách loại trừ.`
+• 🛡️ Engine hiển thị một lớp phủ trong suốt trên các cửa sổ khác và chuyển tiếp thao tác chuột. Engine hoạt động ngoại tuyến, không truy cập mạng hay thu thập tệp. SmartScreen hoặc phần mềm diệt vi-rút có thể cảnh báo đối với bản phát hành chưa ký số. Xác nhận bạn đã tải bản phát hành chính thức từ GitHub. Đối chiếu mã băm SHA-256 của GhostPiP.Engine.exe với giá trị trong SHA256SUMS.txt của cùng bản phát hành. Nếu cảnh báo vẫn xuất hiện, hãy yêu cầu nhà cung cấp phần mềm bảo mật phân tích tệp hoặc dùng PiP có sẵn trong trình duyệt mà không cài engine. Chỉ chạy lại install.bat khi mã băm trùng khớp và phần mềm bảo mật cho phép chạy tệp.`
   },
   zh_CN: {
     nameKo: "중국어(간체)",
@@ -598,7 +598,7 @@ GhostPiP 为桌面置顶画中画窗口带来实时透明度调节、鼠标点�
 ⚡ Windows 版 GhostPiP Engine 说明 (Windows 10/11 x64)
 在桌面应用与游戏上方实现系统级透明、点击穿透、自动躲避与全局快捷键需安装轻量级本地引擎。
 • 下载地址：https://github.com/CR7-siuuu/GhostPIP/releases （解压后运行 install.bat）
-• 🛡️ SmartScreen 与杀毒软件提示说明：由于本项目为免费开源个人项目，未购买昂贵的商业 EV 代码签名证书，且使用了用于窗口透明和鼠标钩子的标准 Win32 API，Windows SmartScreen 或部分杀毒软件可能会提示“未知发布者”或产生启发式误报。引擎 100% 离线运行（绝不联网、绝不收集任何数据），请点击“更多信息 → 仍要运行”或将“%LOCALAPPDATA%\\Programs\\GhostPiP”加入白名单后放心使用。`
+• 🛡️ 引擎在其他窗口上方显示透明叠加层并转发鼠标输入。它在本地离线运行，不连接网络，也不收集文件。对于没有代码签名的版本，SmartScreen 或杀毒软件可能会发出警告。 请确认文件来自 GitHub 官方发布页，并将 GhostPiP.Engine.exe 的 SHA-256 哈希值与同一版本 SHA256SUMS.txt 中的对应值进行比对。 如果警告仍然出现，请联系安全软件厂商分析文件，或暂不安装引擎，继续使用浏览器自带的 PiP。 仅当哈希值一致且安全软件允许该文件运行后，才可重新运行 install.bat。`
   },
   zh_TW: {
     nameKo: "중국어(번체)",
@@ -623,6 +623,6 @@ GhostPiP 為桌面置頂子母畫面視窗提供即時透明度調節、滑鼠�
 ⚡ Windows 版 GhostPiP Engine 說明 (Windows 10/11 x64)
 在桌面應用程式與遊戲上方實現系統級透明、點擊穿透、自動閃避與全域快捷鍵需安裝輕量級本機引擎。
 • 下載網址：https://github.com/CR7-siuuu/GhostPIP/releases （解壓縮後執行 install.bat）
-• 🛡️ SmartScreen 與防毒軟體提示說明：由於本專案為免費發佈的個人專案，未購買昂貴的商業 EV 程式碼簽章憑證，且使用了視窗透明與滑鼠鉤子相關的標準 Win32 API，Windows SmartScreen 或部分防毒軟體可能會顯示「未知的發佈者」或啟發式誤報。引擎 100% 離線運作（絕不連網、絕不收集任何資料），請點擊「其他資訊 → 仍要執行」或將「%LOCALAPPDATA%\\Programs\\GhostPiP」加入防毒軟體排除清單後安心使用。`
+• 🛡️ 引擎會在其他視窗上方顯示透明覆蓋層並轉送滑鼠輸入。引擎在本機離線運作，不會連上網路或收集檔案。若版本未經程式碼簽署，SmartScreen 或防毒軟體可能會顯示警告。 請確認檔案是從 GitHub 官方版本發布頁面下載的，並將 GhostPiP.Engine.exe 的 SHA-256 雜湊值與同一版本 SHA256SUMS.txt 中的對應值比對。 如果警告持續出現，請聯絡資安軟體廠商分析檔案，或先不安裝引擎，繼續使用瀏覽器內建的 PiP。 只有在雜湊值相符且安全軟體允許執行該檔案後，才可再次執行 install.bat。`
   }
 };

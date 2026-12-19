@@ -46,6 +46,69 @@ test("vectors exercise every exported function", () => {
   for (const fn of ["step", "isValidDodge", "cornerRect", "nearestCorner"]) assert.ok(fns.has(fn), fn);
 });
 
+const HUD = {
+  now: 1000, cursor: { x: 900, y: 540 }, size: { w: 200, h: 100 }, area: { l: 0, t: 0, r: 1000, b: 600 },
+};
+const HUD_CFG = { ...CFG, edgeInsetPx: 10, marginPx: 0, hoverDelayMs: 0 };
+const [TL, TR, BL, BR] = [
+  { l: 0, t: 0, r: 220, b: 120 }, { l: 780, t: 0, r: 1000, b: 120 },
+  { l: 0, t: 480, r: 220, b: 600 }, { l: 780, t: 480, r: 1000, b: 600 },
+];
+const dodgeHud = (input, cfg = {}, state = D.initialState("BR")) =>
+  D.step(state, { ...HUD, ...input }, { ...HUD_CFG, ...cfg });
+
+test("a clear corner comes before a farther offset slot, including around another PiP", () => {
+  for (const input of [{ safeZones: [TL] }, { obstacles: [TL] }]) {
+    assert.deepEqual(plain(dodgeHud(input).action), { type: "move", corner: "BL" });
+  }
+  assert.deepEqual(plain(dodgeHud({ safeZones: [TL], obstacles: [BL] }).action), { type: "move", corner: "TR" });
+});
+
+test("blocked corners slide to the farthest clear offset along an allowed axis", () => {
+  const input = { safeZones: [TL, TR, BL, BR] };
+  assert.deepEqual(plain(dodgeHud(input).action), {
+    type: "move", corner: "TL", targetRect: { l: 10, t: 120, r: 210, b: 220 },
+  });
+  const result = dodgeHud(input, { axis: "horizontal", allowed: ["BL", "BR"] });
+  assert.deepEqual(plain(result.action), {
+    type: "move", corner: "BL", targetRect: { l: 220, t: 490, r: 420, b: 590 },
+  });
+  const back = dodgeHud({ now: 1500, rect: result.action.targetRect, cursor: { x: 500, y: 300 } },
+    { autoReturn: true, home: "BL", returnDelayMs: 0 }, result.state);
+  assert.deepEqual(plain(back.action), { type: "move", corner: "BL" });
+});
+
+test("no safe slot fades only on hover, never parks beyond the inset or on the cursor", () => {
+  assert.deepEqual(plain(dodgeHud({ safeZones: [HUD.area] }).action), { type: "fade", on: true });
+  assert.equal(dodgeHud({ cursor: null, safeZones: [HUD.area] }).action.type, "stay");
+  assert.equal(dodgeHud({ obstacles: [{ ...HUD.area, r: 785 }] }, { axis: "horizontal" }).action.type, "fade");
+  assert.equal(dodgeHud({ safeZones: [TL] }, { style: "fade" }).action.type, "fade");
+});
+
+test("proactively evacuate a protected area with a distant or invisible cursor, respecting manual placement", () => {
+  const input = { safeZones: [BR], cursor: { x: 650, y: 390 } };
+  assert.equal(dodgeHud(input, { hoverDelayMs: 4000 }).action.corner, "TL");
+  assert.equal(dodgeHud({ ...input, cursor: null }).action.corner, "TL");
+  assert.equal(dodgeHud({ ...input, customPos: true }).action.type, "stay");
+  assert.equal(dodgeHud(input, { enabled: false }).action.type, "stay");
+  assert.equal(dodgeHud(input, { style: "fade" }).action.type, "stay");
+  assert.equal(dodgeHud(input, {}, { ...D.initialState("BR"), lastMoveAt: 900 }).action.type, "stay");
+});
+
+test("auto-return waits for both protected regions and other windows to vacate home", () => {
+  const state = { ...D.initialState("TL"), outsideHomeSince: 0 };
+  const cfg = { autoReturn: true, returnDelayMs: 50 };
+  for (const blocked of [{ safeZones: [BR] }, { obstacles: [BR] }]) {
+    const input = { cursor: { x: 400, y: 300 } };
+    const r = dodgeHud({ ...input, ...blocked }, cfg, state);
+    assert.equal(r.action.type, "stay");
+    assert.equal(r.state.outsideHomeSince, null);
+    const clear = dodgeHud(input, cfg, r.state);
+    assert.equal(clear.action.type, "stay");
+    assert.equal(dodgeHud({ ...input, now: 1050 }, cfg, clear.state).action.corner, "BR");
+  }
+});
+
 test("api is frozen and CORNERS is in contract order", () => {
   assert.ok(Object.isFrozen(D));
   assert.deepEqual(plain(D.CORNERS), ["TL", "TR", "BL", "BR"]);

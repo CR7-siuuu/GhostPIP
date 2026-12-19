@@ -44,6 +44,13 @@ for (const { lang, loc, rtl, launcher } of LANGS) {
         badge: document.getElementById("modeBadge")?.textContent ?? null,
         h1: document.querySelector("h1")?.textContent ?? null,
         tip: document.getElementById("tipHold")?.textContent ?? null,
+        labels: Object.fromEntries(
+          [...document.querySelectorAll("[data-i18n], [data-i18n-html]")].map((el) => [
+            el.dataset.i18n || el.dataset.i18nHtml, el.textContent,
+          ]),
+        ),
+        example: document.getElementById("profileProcess")?.placeholder,
+        presetsLabel: document.getElementById("presetBar")?.getAttribute("aria-label"),
       }));
 
     await page.goto(`chrome-extension://${extId}/popup/popup.html`);
@@ -53,6 +60,9 @@ for (const { lang, loc, rtl, launcher } of LANGS) {
     record(
       `${loc} popup`,
       popup.hangul.length === 0 && popup.empty === 0 && popup.unresolved.length === 0 && badgeOk &&
+        popup.presetsLabel === m("quickPresets") &&
+        ["presetGaming", "profilesTitle", "zonesTitle", "diagTitle", "diagPrivacy"]
+          .every((key) => popup.labels[key] === m(key)) && popup.example === m("profilePlaceholder") &&
         popup.tip === m("tipHold").replace("$HOLD$", "Ctrl+Alt") && (!rtl || popup.dir === "rtl"),
       `ui=${popup.uiLang} badge="${popup.badge}" dir=${popup.dir} hangul=${popup.hangul} empty=${popup.empty} unresolved=${popup.unresolved}`,
     );
@@ -62,7 +72,9 @@ for (const { lang, loc, rtl, launcher } of LANGS) {
     const guide = await inspect();
     record(
       `${loc} guide`,
-      guide.hangul.length === 0 && guide.empty === 0 && guide.unresolved.length === 0 && guide.h1 === m("guideTitle"),
+      guide.hangul.length === 0 && guide.empty === 0 && guide.unresolved.length === 0 && guide.h1 === m("guideTitle") &&
+        ["guideEngineNote", "guideAvTitle", "guideAvBody", "guideAv1", "guideAv2", "guideAv3"]
+          .every((key) => guide.labels[key] === m(key).replace(/<\/?code>/g, "")),
       `h1="${guide.h1}" hangul=${guide.hangul} empty=${guide.empty} unresolved=${guide.unresolved}`,
     );
 

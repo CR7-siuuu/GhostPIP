@@ -25,7 +25,7 @@
       if (ctrl?.oChatPopupContainer && window.liveView && ctrl.oChatPopupContainer === window.liveView.Chat) {
         ctrl.setChatPopupMode();
       }
-      if (src.popChat === window.liveView) {
+      if (window.liveView && src.popChat === window.liveView) {
         src.popChat = null;
         src.onbeforeunload = null;
       }

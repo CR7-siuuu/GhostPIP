@@ -45,7 +45,8 @@
     "message": "Neprůhlednost $PCT$ %",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Kolečkem lze posouvat i nad videem · při proklikávání použijte $HOLD$ + kolečko",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "I při proklikávání můžete podržením $HOLD$ okno přesouvat, měnit jeho velikost nebo kolečkem měnit neprůhlednost.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Konflikt zkratek: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Znovu zkontrolovat připojení"
   },
   "guideEngineNote": {
-    "message": "Jádro se instaluje do <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, běží jen tehdy, když má Chrome otevřený plný režim, a ukončí se, když GhostPiP vypnete. Odinstalujete ho spuštěním <code>uninstall.bat</code>."
+    "message": "Jádro se instaluje do složky <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Zachytávání událostí myši a časovač jsou v provozu jen při aktivním PiP. Vypnutím GhostPiP v rozšíření jádro ukončíte. Pro odinstalaci spusťte <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Pokud antivirus blokuje jádro"
+    "message": "Pokud se zobrazí bezpečnostní upozornění"
   },
   "guideAvBody": {
-    "message": "Jádro zobrazuje průhledné okno nad ostatními okny a přeposílá vstup myši, proto ho některé antiviry (např. Avast <code>Win64:Evo-gen</code>) mohou v nepodepsaném sestavení omylem označit. Nikdy nepoužívá síť ani neshromažďuje soubory."
+    "message": "Jádro zobrazuje průhlednou vrstvu nad ostatními okny a předává vstupy myši. Pracuje místně bez přístupu k síti a neshromažďuje soubory. SmartScreen nebo antivir může u nepodepsaných verzí zobrazit varování."
   },
   "guideAv1": {
-    "message": "Obnovte <code>GhostPiP.Engine.exe</code> z karantény antiviru."
+    "message": "Ověřte, že soubor pochází z oficiálního vydání na GitHubu. Porovnejte kontrolní součet SHA-256 souboru <code>GhostPiP.Engine.exe</code> s údajem v souboru <code>SHA256SUMS.txt</code> ze stejného vydání."
   },
   "guideAv2": {
-    "message": "Přidejte složku <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> do výjimek antiviru."
+    "message": "Pokud varování přetrvává, požádejte dodavatele bezpečnostního softwaru o analýzu souboru nebo používejte vestavěný režim PiP prohlížeče bez instalace jádra."
   },
   "guideAv3": {
-    "message": "Znovu spusťte <code>install.bat</code>."
+    "message": "Soubor <code>install.bat</code> spusťte znovu jen tehdy, když se kontrolní součty shodují a bezpečnostní software soubor povolí."
   },
   "guideControlsTitle": {
     "message": "Ovládání"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Hlasitost $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Zavřít"
+  },
+  "quickPresets": {
+    "message": "Rychlé předvolby"
+  },
+  "presetGaming": {
+    "message": "Hraní"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Práce"
+  },
+  "presetStream": {
+    "message": "Přenos"
+  },
+  "presetLecture": {
+    "message": "Výuka"
+  },
+  "presetHide": {
+    "message": "Dočasně skrýt"
+  },
+  "profilesTitle": {
+    "message": "Profily aplikací"
+  },
+  "profilesEnabled": {
+    "message": "Automaticky používat profily"
+  },
+  "profilesHint": {
+    "message": "Po připojení jádra se PiP přizpůsobí aktivní aplikaci. Ukládají se jen pravidla, která přidáte."
+  },
+  "profileProcessLabel": {
+    "message": "Název spustitelného souboru"
+  },
+  "profilePlaceholder": {
+    "message": "Např. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Poslední aplikace"
+  },
+  "profileAdd": {
+    "message": "Přidat"
+  },
+  "profileFps": {
+    "message": "FPS (Obrácená průhlednost)"
+  },
+  "profileWork": {
+    "message": "Programování a práce"
+  },
+  "profileStream": {
+    "message": "Vysílání a chat"
+  },
+  "profileInvalid": {
+    "message": "Zadejte název spustitelného souboru (nejvýše 120 znaků)."
+  },
+  "profileDuplicate": {
+    "message": "Tato aplikace už má pravidlo."
+  },
+  "profileUnavailable": {
+    "message": "Nedávno použitá aplikace nebyla nalezena. Název souboru můžete zadat ručně."
+  },
+  "itemRemove": {
+    "message": "Odebrat $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Chráněné oblasti HUD"
+  },
+  "zonesHint": {
+    "message": "Tažením vyznačte oblast. Kliknutím ji odeberete. V režimu „Přesunout do jiného rohu“ se jádro těmto oblastem vyhýbá."
+  },
+  "zoneProtected": {
+    "message": "Chráněná oblast"
+  },
+  "zoneLeft": {
+    "message": "Minimapa vlevo dole"
+  },
+  "zoneRight": {
+    "message": "Minimapa vpravo dole"
+  },
+  "zoneBar": {
+    "message": "Lišta schopností dole"
+  },
+  "zoneClear": {
+    "message": "Vymazat vše"
+  },
+  "zoneFull": {
+    "message": "Můžete chránit až 8 oblastí."
+  },
+  "zoneDuplicate": {
+    "message": "Tato oblast už je chráněná."
+  },
+  "zoneName": {
+    "message": "Oblast $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Vyznačte oblast o šířce i výšce alespoň 2 %."
+  },
+  "warnForbidden": {
+    "message": "Přístup k jádru byl odepřen. ID rozšíření neodpovídá ID registrovanému v jádru. Znovu nainstalujte jádro pro toto rozšíření."
+  },
+  "diagTitle": {
+    "message": "Diagnostika jádra a PiP"
+  },
+  "diagEngine": {
+    "message": "Jádro"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Propojená okna PiP"
+  },
+  "diagHotkeys": {
+    "message": "Globální zkratky"
+  },
+  "diagProfile": {
+    "message": "Aktivní profil"
+  },
+  "diagReconnect": {
+    "message": "Znovu připojit"
+  },
+  "diagRebind": {
+    "message": "Znovu vyhledat okna"
+  },
+  "diagCopy": {
+    "message": "Kopírovat diagnostické údaje"
+  },
+  "diagPrivacy": {
+    "message": "Kopie neobsahuje názvy aplikací, adresy URL, titulky ani obsah chatu."
+  },
+  "diagUnknown": {
+    "message": "Nedostupné"
+  },
+  "diagDenied": {
+    "message": "Přístup odepřen"
+  },
+  "diagOffline": {
+    "message": "Odpojeno"
+  },
+  "diagMismatch": {
+    "message": "Neshoda verzí"
+  },
+  "diagOk": {
+    "message": "V pořádku"
+  },
+  "diagNone": {
+    "message": "Žádný"
+  },
+  "diagConnecting": {
+    "message": "Obnovování připojení…"
+  },
+  "diagRetryCount": {
+    "message": "Vyhledávání oken PiP (počet: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostické údaje zkopírovány."
+  },
+  "diagCopyFailed": {
+    "message": "Kopírování se nezdařilo. Zkontrolujte přístup ke schránce."
   }
 }

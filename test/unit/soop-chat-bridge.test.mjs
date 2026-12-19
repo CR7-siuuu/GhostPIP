@@ -88,6 +88,16 @@ test("document_start passes through the window without reading liveView until SO
   assert.equal(reads, 1);
 });
 
+test("pagehide before liveView initialization preserves the broadcast tab's unload handler", () => {
+  const onbeforeunload = () => {};
+  const src = { onbeforeunload };
+  const f = frame({ parent: { opener: src } });
+  f.run(bridge);
+  f.listeners.get("pagehide").fn();
+  assert.equal(src.onbeforeunload, onbeforeunload);
+  assert.equal(Object.hasOwn(src, "popChat"), false);
+});
+
 test("pagehide preserves the controller and close handler owned by a newer popup", () => {
   let calls = 0;
   const other = { Chat: {} };

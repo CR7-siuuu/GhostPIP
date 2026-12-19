@@ -45,7 +45,8 @@
     "message": "অস্বচ্ছতা $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "ভিডিওর ওপরেও স্ক্রল করতে পারেন · ক্লিক-থ্রু চালু থাকলে $HOLD$ + স্ক্রল ব্যবহার করুন",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "ক্লিক-থ্রু চালু থাকলেও $HOLD$ ধরে রেখে সরাতে, আকার বদলাতে বা স্ক্রল হুইল দিয়ে অস্বচ্ছতা বদলাতে পারেন।",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "হটকি দ্বন্দ্ব: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "আবার সংযোগ পরীক্ষা করুন"
   },
   "guideEngineNote": {
-    "message": "ইঞ্জিনটি <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>-এ ইনস্টল হয়, শুধু Chrome-এ ফুল মোড খোলা থাকলে চলে এবং GhostPiP বন্ধ করলে বন্ধ হয়ে যায়। সরাতে <code>uninstall.bat</code> চালান।"
+    "message": "ইঞ্জিনটি <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ফোল্ডারে ইনস্টল হয়। PiP সক্রিয় থাকলেই মাউস হুক ও টাইমার কাজ করে। এক্সটেনশনে GhostPiP বন্ধ করলে ইঞ্জিনও বন্ধ হয়। আনইনস্টল করতে <code>uninstall.bat</code> চালান।"
   },
   "guideAvTitle": {
-    "message": "অ্যান্টিভাইরাস ইঞ্জিন ব্লক করলে"
+    "message": "নিরাপত্তা সতর্কতা দেখা দিলে করণীয়"
   },
   "guideAvBody": {
-    "message": "ইঞ্জিনটি অন্য উইন্ডোর ওপর একটি স্বচ্ছ উইন্ডো দেখায় এবং মাউস ইনপুট ফরোয়ার্ড করে, তাই কিছু অ্যান্টিভাইরাস (যেমন Avast <code>Win64:Evo-gen</code>) ভুল করে স্বাক্ষরবিহীন বিল্ডকে চিহ্নিত করতে পারে। এটি কখনো নেটওয়ার্ক ব্যবহার করে না বা ফাইল সংগ্রহ করে না।"
+    "message": "ইঞ্জিন অন্য উইন্ডোর ওপর স্বচ্ছ স্তর দেখায় এবং মাউসের ইনপুট পাঠায়। এটি অফলাইনে চলে, নেটওয়ার্কে সংযোগ করে না বা ফাইল সংগ্রহ করে না। ডিজিটাল স্বাক্ষরবিহীন সংস্করণের জন্য SmartScreen বা অ্যান্টিভাইরাস সতর্কতা দেখাতে পারে।"
   },
   "guideAv1": {
-    "message": "অ্যান্টিভাইরাসের কোয়ারেন্টাইন থেকে <code>GhostPiP.Engine.exe</code> পুনরুদ্ধার করুন।"
+    "message": "ফাইলটি GitHub-এর অফিসিয়াল রিলিজ থেকে ডাউনলোড করেছেন কি না যাচাই করুন। <code>GhostPiP.Engine.exe</code> ফাইলের SHA-256 হ্যাশ একই রিলিজের <code>SHA256SUMS.txt</code> ফাইলে দেওয়া মানের সঙ্গে মিলিয়ে দেখুন।"
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ফোল্ডারটি অ্যান্টিভাইরাসের ব্যতিক্রম তালিকায় যোগ করুন।"
+    "message": "সতর্কতা বারবার দেখা দিলে নিরাপত্তা সফটওয়্যার সরবরাহকারীকে ফাইলটি বিশ্লেষণ করতে বলুন অথবা ইঞ্জিন ইনস্টল না করে ব্রাউজারের নিজস্ব PiP ব্যবহার করুন।"
   },
   "guideAv3": {
-    "message": "আবার <code>install.bat</code> চালান।"
+    "message": "হ্যাশ মিলে গেলে এবং নিরাপত্তা সফটওয়্যার ফাইলটি চালানোর অনুমতি দিলেই কেবল <code>install.bat</code> আবার চালান।"
   },
   "guideControlsTitle": {
     "message": "নিয়ন্ত্রণ"
@@ -338,7 +342,8 @@
     "message": "$SEC$ সেকেন্ড",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "ভলিউম $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "বন্ধ করুন"
+  },
+  "quickPresets": {
+    "message": "দ্রুত প্রিসেট"
+  },
+  "presetGaming": {
+    "message": "গেম"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "কাজ"
+  },
+  "presetStream": {
+    "message": "লাইভ"
+  },
+  "presetLecture": {
+    "message": "ক্লাস"
+  },
+  "presetHide": {
+    "message": "সাময়িকভাবে লুকান"
+  },
+  "profilesTitle": {
+    "message": "অ্যাপভিত্তিক প্রোফাইল"
+  },
+  "profilesEnabled": {
+    "message": "স্বয়ংক্রিয়ভাবে প্রোফাইল প্রয়োগ করুন"
+  },
+  "profilesHint": {
+    "message": "ইঞ্জিন সংযুক্ত থাকলে সক্রিয় অ্যাপ অনুযায়ী PiP-এর সেটিংস বদলায়। শুধু আপনার যোগ করা নিয়মগুলো সংরক্ষণ করা হয়।"
+  },
+  "profileProcessLabel": {
+    "message": "এক্সিকিউটেবল ফাইলের নাম"
+  },
+  "profilePlaceholder": {
+    "message": "যেমন, League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "সাম্প্রতিক অ্যাপ"
+  },
+  "profileAdd": {
+    "message": "যোগ করুন"
+  },
+  "profileFps": {
+    "message": "FPS (বিপরীত স্বচ্ছতা)"
+  },
+  "profileWork": {
+    "message": "কোডিং ও কাজ"
+  },
+  "profileStream": {
+    "message": "স্ট্রিমিং ও চ্যাট"
+  },
+  "profileInvalid": {
+    "message": "এক্সিকিউটেবল ফাইলের নাম লিখুন (সর্বোচ্চ ১২০ অক্ষর)।"
+  },
+  "profileDuplicate": {
+    "message": "এই অ্যাপের জন্য ইতিমধ্যেই একটি নিয়ম আছে।"
+  },
+  "profileUnavailable": {
+    "message": "সম্প্রতি ব্যবহার করা কোনো অ্যাপ পাওয়া যায়নি। আপনি নিজেই ফাইলের নাম লিখতে পারেন।"
+  },
+  "itemRemove": {
+    "message": "$NAME$ সরান",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD-এর সুরক্ষিত এলাকা"
+  },
+  "zonesHint": {
+    "message": "এলাকা আঁকতে মাউস টেনে নিন। মুছতে এলাকাটিতে ক্লিক করুন। “অন্য কোণে সরান” মোডে ইঞ্জিন এই এলাকাগুলো এড়িয়ে চলে।"
+  },
+  "zoneProtected": {
+    "message": "সুরক্ষিত এলাকা"
+  },
+  "zoneLeft": {
+    "message": "নিচে বাঁ দিকের ছোট মানচিত্র"
+  },
+  "zoneRight": {
+    "message": "নিচে ডান দিকের ছোট মানচিত্র"
+  },
+  "zoneBar": {
+    "message": "নিচের স্কিল বার"
+  },
+  "zoneClear": {
+    "message": "সব মুছুন"
+  },
+  "zoneFull": {
+    "message": "সর্বোচ্চ ৮টি এলাকা সুরক্ষিত রাখতে পারেন।"
+  },
+  "zoneDuplicate": {
+    "message": "এই এলাকাটি ইতিমধ্যেই সুরক্ষিত।"
+  },
+  "zoneName": {
+    "message": "এলাকা $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "এমন এলাকা আঁকুন যার প্রস্থ ও উচ্চতা দুটোই অন্তত ২%।"
+  },
+  "warnForbidden": {
+    "message": "ইঞ্জিনে অ্যাক্সেসের অনুমতি মেলেনি। এক্সটেনশনের আইডি ইঞ্জিনে নিবন্ধিত আইডির সঙ্গে মেলে না। এই এক্সটেনশনের জন্য ইঞ্জিনটি আবার ইনস্টল করুন।"
+  },
+  "diagTitle": {
+    "message": "ইঞ্জিন ও PiP-এর সমস্যা নির্ণয়"
+  },
+  "diagEngine": {
+    "message": "ইঞ্জিন"
+  },
+  "diagProtocol": {
+    "message": "প্রোটোকল"
+  },
+  "diagBindings": {
+    "message": "সংযুক্ত PiP উইন্ডো"
+  },
+  "diagHotkeys": {
+    "message": "সিস্টেমজুড়ে শর্টকাট"
+  },
+  "diagProfile": {
+    "message": "সক্রিয় প্রোফাইল"
+  },
+  "diagReconnect": {
+    "message": "আবার সংযোগ করুন"
+  },
+  "diagRebind": {
+    "message": "আবার উইন্ডো খুঁজুন"
+  },
+  "diagCopy": {
+    "message": "পরীক্ষার তথ্য কপি করুন"
+  },
+  "diagPrivacy": {
+    "message": "কপিতে অ্যাপের নাম, URL, সাবটাইটেল বা চ্যাটের বার্তা থাকে না।"
+  },
+  "diagUnknown": {
+    "message": "পাওয়া যাচ্ছে না"
+  },
+  "diagDenied": {
+    "message": "অ্যাক্সেস প্রত্যাখ্যাত"
+  },
+  "diagOffline": {
+    "message": "সংযোগ বিচ্ছিন্ন"
+  },
+  "diagMismatch": {
+    "message": "সংস্করণ মেলেনি"
+  },
+  "diagOk": {
+    "message": "ঠিক আছে"
+  },
+  "diagNone": {
+    "message": "কোনোটিই নয়"
+  },
+  "diagConnecting": {
+    "message": "আবার সংযোগ করা হচ্ছে…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$টি PiP উইন্ডো খোঁজা হচ্ছে।",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "পরীক্ষার তথ্য কপি করা হয়েছে।"
+  },
+  "diagCopyFailed": {
+    "message": "কপি করা যায়নি। ক্লিপবোর্ড ব্যবহারের অনুমতি পরীক্ষা করুন।"
   }
 }

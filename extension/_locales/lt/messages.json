@@ -45,7 +45,8 @@
     "message": "Nepermatomumas $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Taip pat galite slinkti virš vaizdo įrašo · kai praleidžiami spustelėjimai, naudokite $HOLD$ + slinkimą",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Net kai praleidžiami spustelėjimai, laikykite $HOLD$, kad perkeltumėte, pakeistumėte dydį arba slinkties ratuku keistumėte nepermatomumą.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Sparčiųjų klavišų konfliktas: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Dar kartą tikrinti ryšį"
   },
   "guideEngineNote": {
-    "message": "Variklis įdiegiamas į <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, veikia tik tada, kai „Chrome“ atidarytas visas režimas, ir išsijungia, kai išjungiate GhostPiP. Norėdami pašalinti, paleiskite <code>uninstall.bat</code>."
+    "message": "Variklis įdiegiamas į <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Pelės įvykių perėmimas ir laikmatis veikia tik tada, kai aktyvus PiP. Plėtinyje išjungus „GhostPiP“, variklis išsijungia. Norėdami jį pašalinti, paleiskite <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Jei antivirusinė programa blokuoja variklį"
+    "message": "Jei rodomas saugos įspėjimas"
   },
   "guideAvBody": {
-    "message": "Variklis rodo permatomą langą virš kitų langų ir perduoda pelės įvestį, todėl kai kurios antivirusinės programos (pvz., Avast <code>Win64:Evo-gen</code>) gali per klaidą pažymėti nepasirašytas versijas. Jis niekada nenaudoja tinklo ir nerenka failų."
+    "message": "Variklis virš kitų langų rodo permatomą sluoksnį ir perduoda pelės įvestį. Jis veikia vietoje, nesijungia prie tinklo ir nerenka failų. „SmartScreen“ arba antivirusinė programa gali įspėti apie nepasirašytas versijas."
   },
   "guideAv1": {
-    "message": "Atkurkite <code>GhostPiP.Engine.exe</code> iš antivirusinės programos karantino."
+    "message": "Įsitikinkite, kad atsisiuntėte oficialią versiją iš „GitHub“. Palyginkite failo <code>GhostPiP.Engine.exe</code> SHA-256 maišos reikšmę su nurodyta tos pačios versijos faile <code>SHA256SUMS.txt</code>."
   },
   "guideAv2": {
-    "message": "Įtraukite aplanką <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> į antivirusinės programos išimtis."
+    "message": "Jei įspėjimas kartojasi, paprašykite saugos programos tiekėjo ištirti failą arba naudokitės naršyklės PiP funkcija neįdiegę variklio."
   },
   "guideAv3": {
-    "message": "Dar kartą paleiskite <code>install.bat</code>."
+    "message": "Dar kartą paleiskite <code>install.bat</code> tik tada, kai reikšmės sutampa ir saugos programa leidžia vykdyti failą."
   },
   "guideControlsTitle": {
     "message": "Valdymas"
@@ -338,7 +342,8 @@
     "message": "$SEC$ sek.",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Garsas $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Uždaryti"
+  },
+  "quickPresets": {
+    "message": "Greitosios parinktys"
+  },
+  "presetGaming": {
+    "message": "Žaidimai"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Darbas"
+  },
+  "presetStream": {
+    "message": "Eteris"
+  },
+  "presetLecture": {
+    "message": "Paskaita"
+  },
+  "presetHide": {
+    "message": "Laikinai slėpti"
+  },
+  "profilesTitle": {
+    "message": "Programų profiliai"
+  },
+  "profilesEnabled": {
+    "message": "Automatiškai taikyti profilius"
+  },
+  "profilesHint": {
+    "message": "Prijungus variklį, PiP prisitaiko prie aktyvios programos. Įrašomos tik jūsų pridėtos taisyklės."
+  },
+  "profileProcessLabel": {
+    "message": "Vykdomojo failo pavadinimas"
+  },
+  "profilePlaceholder": {
+    "message": "Pvz., League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Paskutinė programa"
+  },
+  "profileAdd": {
+    "message": "Pridėti"
+  },
+  "profileFps": {
+    "message": "FPS (Atvirkštinis permatomumas)"
+  },
+  "profileWork": {
+    "message": "Programavimas ir darbas"
+  },
+  "profileStream": {
+    "message": "Transliacijos ir pokalbiai"
+  },
+  "profileInvalid": {
+    "message": "Įveskite vykdomojo failo pavadinimą (iki 120 ženklų)."
+  },
+  "profileDuplicate": {
+    "message": "Šiai programai jau yra taisyklė."
+  },
+  "profileUnavailable": {
+    "message": "Nepavyko rasti neseniai naudotos programos. Failo pavadinimą galite įvesti patys."
+  },
+  "itemRemove": {
+    "message": "Pašalinti $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Saugomos HUD sritys"
+  },
+  "zonesHint": {
+    "message": "Vilkite, kad pažymėtumėte sritį. Spustelėkite ją, kad pašalintumėte. Veikdamas režimu „Perkelti į kitą kampą“ variklis vengia šių sričių."
+  },
+  "zoneProtected": {
+    "message": "Saugoma sritis"
+  },
+  "zoneLeft": {
+    "message": "Mažasis žemėlapis kairėje apačioje"
+  },
+  "zoneRight": {
+    "message": "Mažasis žemėlapis dešinėje apačioje"
+  },
+  "zoneBar": {
+    "message": "Gebėjimų juosta apačioje"
+  },
+  "zoneClear": {
+    "message": "Išvalyti viską"
+  },
+  "zoneFull": {
+    "message": "Galite apsaugoti iki 8 sričių."
+  },
+  "zoneDuplicate": {
+    "message": "Ši sritis jau saugoma."
+  },
+  "zoneName": {
+    "message": "Sritis Nr. $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Pažymėkite sritį, kurios plotis ir aukštis būtų bent po 2 %."
+  },
+  "warnForbidden": {
+    "message": "Prieiga prie variklio uždrausta. Plėtinio ID nesutampa su variklyje užregistruotu ID. Iš naujo įdiekite šiam plėtiniui skirtą variklį."
+  },
+  "diagTitle": {
+    "message": "Variklio ir PiP diagnostika"
+  },
+  "diagEngine": {
+    "message": "Variklis"
+  },
+  "diagProtocol": {
+    "message": "Protokolas"
+  },
+  "diagBindings": {
+    "message": "Susieti PiP langai"
+  },
+  "diagHotkeys": {
+    "message": "Visuotiniai spartieji klavišai"
+  },
+  "diagProfile": {
+    "message": "Aktyvus profilis"
+  },
+  "diagReconnect": {
+    "message": "Prisijungti iš naujo"
+  },
+  "diagRebind": {
+    "message": "Vėl ieškoti langų"
+  },
+  "diagCopy": {
+    "message": "Kopijuoti diagnostikos duomenis"
+  },
+  "diagPrivacy": {
+    "message": "Į kopiją neįtraukiami programų pavadinimai, URL adresai, subtitrai ir pokalbiai."
+  },
+  "diagUnknown": {
+    "message": "Nepasiekiama"
+  },
+  "diagDenied": {
+    "message": "Prieiga uždrausta"
+  },
+  "diagOffline": {
+    "message": "Atsijungta"
+  },
+  "diagMismatch": {
+    "message": "Versijos nesutampa"
+  },
+  "diagOk": {
+    "message": "Veikia"
+  },
+  "diagNone": {
+    "message": "Nėra"
+  },
+  "diagConnecting": {
+    "message": "Jungiamasi iš naujo…"
+  },
+  "diagRetryCount": {
+    "message": "Ieškoma PiP langų (skaičius: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostikos duomenys nukopijuoti."
+  },
+  "diagCopyFailed": {
+    "message": "Nepavyko nukopijuoti. Patikrinkite prieigą prie iškarpinės."
   }
 }

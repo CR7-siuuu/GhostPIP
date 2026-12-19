@@ -246,22 +246,22 @@
     "message": "בדיקת החיבור שוב"
   },
   "guideEngineNote": {
-    "message": "המנוע מותקן ב-<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, פועל רק כשמצב מלא פתוח ב-Chrome, ונסגר כשמכבים את GhostPiP. כדי להסיר אותו, הריצו את <code>uninstall.bat</code>."
+    "message": "המנוע מותקן בתיקייה <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. לכידת אירועי העכבר וקוצב הזמן פועלים רק כשמצב PiP פעיל. כיבוי GhostPiP בתוסף סוגר את המנוע. להסרת ההתקנה הפעילו את <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "אם האנטי-וירוס חוסם את המנוע"
+    "message": "אם מופיעה אזהרת אבטחה"
   },
   "guideAvBody": {
-    "message": "המנוע מציג חלון שקוף מעל חלונות אחרים ומעביר קלט עכבר, ולכן חלק מתוכנות האנטי-וירוס (למשל Avast <code>Win64:Evo-gen</code>) עלולות לסמן בטעות גרסאות לא חתומות. הוא אף פעם לא משתמש ברשת ולא אוסף קבצים."
+    "message": "המנוע מציג שכבה שקופה מעל חלונות אחרים ומעביר קלט מהעכבר. הוא פועל מקומית ללא גישה לרשת וללא איסוף קבצים. SmartScreen או תוכנת האנטי־וירוס עשויים להציג אזהרה לגבי גרסאות ללא חתימה דיגיטלית."
   },
   "guideAv1": {
-    "message": "שחזרו את <code>GhostPiP.Engine.exe</code> מההסגר של האנטי-וירוס."
+    "message": "ודאו שהורדתם את הגרסה הרשמית מ־GitHub. השוו את ערך ה־SHA-256 של <code>GhostPiP.Engine.exe</code> לערך המתאים בקובץ <code>SHA256SUMS.txt</code> של אותה גרסה."
   },
   "guideAv2": {
-    "message": "הוסיפו את התיקייה <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> לחריגות של האנטי-וירוס."
+    "message": "אם האזהרה נמשכת, בקשו מספק תוכנת האבטחה לבדוק את הקובץ או השתמשו במצב PiP המובנה בדפדפן בלי להתקין את המנוע."
   },
   "guideAv3": {
-    "message": "הריצו שוב את <code>install.bat</code>."
+    "message": "הפעילו שוב את <code>install.bat</code> רק אם הערכים זהים ותוכנת האבטחה מתירה את הפעלת הקובץ."
   },
   "guideControlsTitle": {
     "message": "פקדים"
@@ -342,7 +342,8 @@
     "message": "$SEC$ שנ׳",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "עוצמת שמע $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "סגירה"
+  },
+  "quickPresets": {
+    "message": "הגדרות מהירות"
+  },
+  "presetGaming": {
+    "message": "משחקים"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "עבודה"
+  },
+  "presetStream": {
+    "message": "שידור"
+  },
+  "presetLecture": {
+    "message": "שיעור"
+  },
+  "presetHide": {
+    "message": "הסתרה זמנית"
+  },
+  "profilesTitle": {
+    "message": "פרופילים לפי יישום"
+  },
+  "profilesEnabled": {
+    "message": "החלה אוטומטית של פרופילים"
+  },
+  "profilesHint": {
+    "message": "כשהמנוע מחובר, הגדרות PiP משתנות לפי היישום הפעיל. רק כללים שהוספתם נשמרים."
+  },
+  "profileProcessLabel": {
+    "message": "שם קובץ ההפעלה"
+  },
+  "profilePlaceholder": {
+    "message": "לדוגמה: League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "יישום אחרון"
+  },
+  "profileAdd": {
+    "message": "הוספה"
+  },
+  "profileFps": {
+    "message": "FPS (שקיפות הפוכה)"
+  },
+  "profileWork": {
+    "message": "תכנות ועבודה"
+  },
+  "profileStream": {
+    "message": "שידור וצ׳אט"
+  },
+  "profileInvalid": {
+    "message": "יש להזין שם קובץ הפעלה באורך של עד 120 תווים."
+  },
+  "profileDuplicate": {
+    "message": "כבר קיים כלל ליישום הזה."
+  },
+  "profileUnavailable": {
+    "message": "לא נמצא יישום שהיה בשימוש לאחרונה. אפשר להזין ידנית את שם קובץ ההפעלה."
+  },
+  "itemRemove": {
+    "message": "הסרת $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "אזורים מוגנים ב־HUD"
+  },
+  "zonesHint": {
+    "message": "גררו כדי לסמן אזור ולחצו עליו כדי להסיר אותו. במצב ״מעבר לפינה אחרת״ המנוע נמנע מהצבת החלון באזורים האלה."
+  },
+  "zoneProtected": {
+    "message": "אזור מוגן"
+  },
+  "zoneLeft": {
+    "message": "מפה קטנה משמאל למטה"
+  },
+  "zoneRight": {
+    "message": "מפה קטנה מימין למטה"
+  },
+  "zoneBar": {
+    "message": "סרגל יכולות בתחתית"
+  },
+  "zoneClear": {
+    "message": "ניקוי הכול"
+  },
+  "zoneFull": {
+    "message": "אפשר להגן על עד 8 אזורים."
+  },
+  "zoneDuplicate": {
+    "message": "האזור הזה כבר מוגן."
+  },
+  "zoneName": {
+    "message": "אזור $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "סמנו אזור שרוחבו וגובהו הם לפחות 2% כל אחד."
+  },
+  "warnForbidden": {
+    "message": "הגישה למנוע נדחתה. מזהה התוסף אינו תואם למזהה הרשום במנוע. התקינו מחדש את המנוע עבור התוסף הזה."
+  },
+  "diagTitle": {
+    "message": "אבחון המנוע ו־PiP"
+  },
+  "diagEngine": {
+    "message": "מנוע"
+  },
+  "diagProtocol": {
+    "message": "פרוטוקול"
+  },
+  "diagBindings": {
+    "message": "חלונות PiP מקושרים"
+  },
+  "diagHotkeys": {
+    "message": "מקשי קיצור כלליים"
+  },
+  "diagProfile": {
+    "message": "פרופיל פעיל"
+  },
+  "diagReconnect": {
+    "message": "חיבור מחדש"
+  },
+  "diagRebind": {
+    "message": "איתור חוזר של חלונות"
+  },
+  "diagCopy": {
+    "message": "העתקת נתוני האבחון"
+  },
+  "diagPrivacy": {
+    "message": "העותק אינו כולל שמות יישומים, כתובות URL, כתוביות או תוכן צ׳אט."
+  },
+  "diagUnknown": {
+    "message": "לא זמין"
+  },
+  "diagDenied": {
+    "message": "הגישה נדחתה"
+  },
+  "diagOffline": {
+    "message": "מנותק"
+  },
+  "diagMismatch": {
+    "message": "אי־התאמה בין הגרסאות"
+  },
+  "diagOk": {
+    "message": "תקין"
+  },
+  "diagNone": {
+    "message": "אין"
+  },
+  "diagConnecting": {
+    "message": "מתבצע חיבור מחדש…"
+  },
+  "diagRetryCount": {
+    "message": "מתבצע חיפוש חלונות PiP (מספר החלונות: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "נתוני האבחון הועתקו."
+  },
+  "diagCopyFailed": {
+    "message": "ההעתקה נכשלה. בדקו את הרשאת הגישה ללוח."
   }
 }

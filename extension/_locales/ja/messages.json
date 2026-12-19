@@ -45,7 +45,8 @@
     "message": "不透明度 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "動画の上でスクロールしても調整できます · クリック透過中は $HOLD$ + スクロール",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "クリック透過中でも、$HOLD$ を押しながら移動、サイズ変更、スクロール ホイールでの不透明度変更ができます。",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "ショートカットの競合: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "接続を再確認"
   },
   "guideEngineNote": {
-    "message": "エンジンは <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> にインストールされ、Chrome でフルモードを開いている間だけ動作し、GhostPiP をオフにすると終了します。削除するには <code>uninstall.bat</code> を実行してください。"
+    "message": "エンジンは <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> にインストールされます。マウスフックとタイマーは PiP が有効な間だけ動作し、拡張機能で GhostPiP をオフにするとエンジンが終了します。削除するには <code>uninstall.bat</code> を実行してください。"
   },
   "guideAvTitle": {
-    "message": "ウイルス対策ソフトがエンジンをブロックする場合"
+    "message": "セキュリティ警告が表示されたら"
   },
   "guideAvBody": {
-    "message": "エンジンは他のウィンドウの上に透明なウィンドウを表示し、マウス入力を転送するため、一部のウイルス対策ソフト（例: Avast <code>Win64:Evo-gen</code>）が署名のないビルドを誤検知することがあります。ネットワークの使用やファイルの収集は一切行いません。"
+    "message": "エンジンは他のウィンドウに透明なレイヤーを重ね、マウス入力を転送します。オフラインで動作し、ネットワークへの接続やファイルの収集は行いません。コード署名のないバージョンでは SmartScreen やウイルス対策ソフトが警告を表示することがあります。"
   },
   "guideAv1": {
-    "message": "ウイルス対策ソフトの隔離から <code>GhostPiP.Engine.exe</code> を復元します。"
+    "message": "GitHub の公式リリースからダウンロードしたことを確認し、<code>GhostPiP.Engine.exe</code> の SHA-256 ハッシュを同じリリースの <code>SHA256SUMS.txt</code> に記載された値と照合してください。"
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> フォルダーをウイルス対策ソフトの除外に追加します。"
+    "message": "警告が続く場合は、セキュリティソフトの提供元に解析を依頼するか、エンジンをインストールせずにブラウザ標準の PiP をお使いください。"
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> をもう一度実行します。"
+    "message": "ハッシュが一致し、セキュリティソフトがファイルを許可した場合にのみ <code>install.bat</code> を再実行してください。"
   },
   "guideControlsTitle": {
     "message": "操作方法"
@@ -338,7 +342,8 @@
     "message": "$SEC$秒",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "音量 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "閉じる"
+  },
+  "quickPresets": {
+    "message": "クイック設定"
+  },
+  "presetGaming": {
+    "message": "ゲーム"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "作業"
+  },
+  "presetStream": {
+    "message": "配信"
+  },
+  "presetLecture": {
+    "message": "講義"
+  },
+  "presetHide": {
+    "message": "一時的に隠す"
+  },
+  "profilesTitle": {
+    "message": "アプリ別プロファイル"
+  },
+  "profilesEnabled": {
+    "message": "プロファイルを自動で適用"
+  },
+  "profilesHint": {
+    "message": "エンジンに接続すると、使用中のアプリに合わせて PiP の設定が切り替わります。自分で追加したルールだけが保存されます。"
+  },
+  "profileProcessLabel": {
+    "message": "実行ファイル名"
+  },
+  "profilePlaceholder": {
+    "message": "例：League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "直近のアプリ"
+  },
+  "profileAdd": {
+    "message": "追加"
+  },
+  "profileFps": {
+    "message": "FPS (逆透明化)"
+  },
+  "profileWork": {
+    "message": "コーディング・作業"
+  },
+  "profileStream": {
+    "message": "配信・チャット"
+  },
+  "profileInvalid": {
+    "message": "実行ファイル名を 120 文字以内で入力してください。"
+  },
+  "profileDuplicate": {
+    "message": "このアプリにはすでにルールがあります。"
+  },
+  "profileUnavailable": {
+    "message": "最近使用したアプリが見つかりません。実行ファイル名を直接入力できます。"
+  },
+  "itemRemove": {
+    "message": "$NAME$ を削除",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD 保護エリア"
+  },
+  "zonesHint": {
+    "message": "ドラッグしてエリアを作成し、クリックして削除します。自動回避が「別の角へ移動」のとき、エンジンはこのエリアを避けます。"
+  },
+  "zoneProtected": {
+    "message": "保護エリア"
+  },
+  "zoneLeft": {
+    "message": "左下のミニマップ"
+  },
+  "zoneRight": {
+    "message": "右下のミニマップ"
+  },
+  "zoneBar": {
+    "message": "下部のスキルバー"
+  },
+  "zoneClear": {
+    "message": "すべて削除"
+  },
+  "zoneFull": {
+    "message": "保護エリアは 8 か所まで指定できます。"
+  },
+  "zoneDuplicate": {
+    "message": "このエリアはすでに保護されています。"
+  },
+  "zoneName": {
+    "message": "エリア $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "幅と高さがそれぞれ 2% 以上になるように描いてください。"
+  },
+  "warnForbidden": {
+    "message": "エンジンへのアクセスが拒否されました。拡張機能の ID がエンジンに登録された ID と異なります。この拡張機能用のエンジンを再インストールしてください。"
+  },
+  "diagTitle": {
+    "message": "エンジンと PiP の診断"
+  },
+  "diagEngine": {
+    "message": "エンジン"
+  },
+  "diagProtocol": {
+    "message": "プロトコル"
+  },
+  "diagBindings": {
+    "message": "接続済みの PiP ウィンドウ"
+  },
+  "diagHotkeys": {
+    "message": "グローバルショートカット"
+  },
+  "diagProfile": {
+    "message": "適用中のプロファイル"
+  },
+  "diagReconnect": {
+    "message": "再接続"
+  },
+  "diagRebind": {
+    "message": "ウィンドウを再検索"
+  },
+  "diagCopy": {
+    "message": "診断情報をコピー"
+  },
+  "diagPrivacy": {
+    "message": "コピーにはアプリ名、URL、字幕、チャットの内容は含まれません。"
+  },
+  "diagUnknown": {
+    "message": "取得不可"
+  },
+  "diagDenied": {
+    "message": "アクセス拒否"
+  },
+  "diagOffline": {
+    "message": "未接続"
+  },
+  "diagMismatch": {
+    "message": "バージョン不一致"
+  },
+  "diagOk": {
+    "message": "正常"
+  },
+  "diagNone": {
+    "message": "なし"
+  },
+  "diagConnecting": {
+    "message": "再接続中…"
+  },
+  "diagRetryCount": {
+    "message": "PiP ウィンドウを $COUNT$ 件検索しています。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "診断情報をコピーしました。"
+  },
+  "diagCopyFailed": {
+    "message": "コピーできませんでした。クリップボードへのアクセス権限を確認してください。"
   }
 }

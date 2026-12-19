@@ -127,7 +127,13 @@ async function fixture(t) {
     ...time, document, location, window: {}, devicePixelRatio: 1, AbortController, MouseEvent: ControlEvent,
     GhostPiPProtocol: { LAYOUT: { DEFAULT_WIDTH: 320 } },
     GhostPiPSettings: {}, GhostPiPOverlayUI: { t: (key) => key },
-    GhostPiPSubtitles: { observe: () => ({ refresh() { ++state.refreshes; } }) },
+    GhostPiPSubtitles: {
+      observe(_getVideo, emit, options) {
+        state.emitSubtitle = emit;
+        state.shouldSuppress = options.shouldSuppressNativeTracks;
+        return { refresh() { ++state.refreshes; } };
+      },
+    },
   });
   navigation.runInContext(sandbox);
   docPip.runInContext(sandbox);
@@ -153,6 +159,30 @@ function assertReleased(hold) {
   assert.equal(hold.srcObject, null);
   assert.equal(hold.track.stops, 1);
 }
+
+test("native subtitles require both engine connection and tab binding, and replay on recovery", async (t) => {
+  const f = await fixture(t);
+  const subtitles = () => f.messages.filter((m) => m.type === "PIP_SUBTITLE").map((m) => m.text);
+  f.pip.engineStateChanged(false);
+  f.state.emitSubtitle("first");
+  assert.equal(f.state.shouldSuppress(), false);
+  f.pip.engineStateChanged(true);
+  assert.equal(f.state.shouldSuppress(), false);
+  assert.deepEqual(subtitles(), []);
+  f.pip.bindingChanged(true);
+  assert.equal(f.state.shouldSuppress(), true);
+  assert.deepEqual(subtitles(), ["first"]);
+  f.pip.bindingChanged(false);
+  assert.equal(f.state.shouldSuppress(), false);
+  f.state.emitSubtitle("second");
+  f.pip.bindingChanged(true);
+  f.pip.engineStateChanged(false);
+  assert.equal(f.state.shouldSuppress(), false);
+  f.pip.engineStateChanged(true);
+  assert.equal(f.state.shouldSuppress(), false);
+  f.pip.bindingChanged(true);
+  assert.deepEqual(subtitles(), ["first", "second", "second"]);
+});
 
 test("hold precedes click, survives teardown and waits for a slow DRM replacement before rebinding", async (t) => {
   const f = await fixture(t);

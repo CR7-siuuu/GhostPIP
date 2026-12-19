@@ -10,6 +10,13 @@ public readonly record struct DodgeRect(int L, int T, int R, int B)
     public int H => B - T;
 }
 
+public readonly record struct SafeZone(string Id, double X, double Y, double W, double H)
+{
+    public DodgeRect ToPixels(DodgeRect area) => new(
+        area.L + (int)Math.Floor(X * area.W), area.T + (int)Math.Floor(Y * area.H),
+        area.L + (int)Math.Ceiling((X + W) * area.W), area.T + (int)Math.Ceiling((Y + H) * area.H));
+}
+
 public sealed record DodgeConfig(
     bool Enabled,
     string Axis,
@@ -22,7 +29,8 @@ public sealed record DodgeConfig(
     int HoverDelayMs,
     int CooldownMs,
     string Style,
-    int IgnoreScreenEdgePx
+    int IgnoreScreenEdgePx,
+    IReadOnlyList<SafeZone>? SafeZones = null
 );
 
 public sealed record DodgeState(
@@ -30,7 +38,8 @@ public sealed record DodgeState(
     double? HoverSince,
     double LastMoveAt,
     double? OutsideHomeSince,
-    bool Faded
+    bool Faded,
+    bool Offset = false
 );
 
 public readonly record struct DodgeInput(
@@ -38,13 +47,18 @@ public readonly record struct DodgeInput(
     DodgePoint? Cursor,
     DodgeSize Size,
     DodgeRect Area,
-    DodgeRect? Rect = null
+    DodgeRect? Rect = null,
+    IReadOnlyList<DodgeRect>? SafeZones = null,
+    IReadOnlyList<DodgeRect>? Obstacles = null,
+    bool CustomPos = false,
+    bool AvoidOnly = false
 );
 
 public readonly record struct DodgeAction(
     string Type,
     string? Corner = null,
-    bool? On = null
+    bool? On = null,
+    DodgeRect? TargetRect = null
 );
 
 public readonly record struct DodgeStepResult(
@@ -158,6 +172,78 @@ public static class DodgeSolver
         return dx * dx + dy * dy;
     }
 
+    private static bool Blocked(DodgeRect rect, IReadOnlyList<DodgeRect>? list)
+    {
+        if (list is null) return false;
+        for (int i = 0; i < list.Count; i++)
+        {
+            var b = list[i];
+            if (rect.L < b.R && b.L < rect.R && rect.T < b.B && b.T < rect.B)
+                return true;
+        }
+        return false;
+    }
+
+    // Same corner order, half-open boundaries and tie breaks as content/dodge.js.
+    private static DodgeAction? SafeTarget(string from, DodgeRect active, DodgeInput input, DodgeConfig cfg)
+    {
+        var size = input.Size;
+        var area = input.Area;
+        int inset = cfg.EdgeInsetPx;
+        double originX = input.Cursor?.X ?? (active.L + active.R) / 2.0;
+        double originY = input.Cursor?.Y ?? (active.T + active.B) / 2.0;
+        DodgeAction? best = null;
+        double bestDist = -1;
+        bool Allowed(string c) => ContainsCorner(cfg.Allowed, c) && IsReachable(cfg.Axis, from, c);
+        void Consider(string corner, DodgeRect rect, bool offset)
+        {
+            if (rect.L < area.L + inset || rect.T < area.T + inset ||
+                rect.R > area.R - inset || rect.B > area.B - inset ||
+                (input.Cursor is DodgePoint p && ContainsWithMargin(rect, cfg.MarginPx, p)) ||
+                Blocked(rect, input.SafeZones) || Blocked(rect, input.Obstacles))
+                return;
+            double dx = (rect.L + rect.R) / 2.0 - originX;
+            double dy = (rect.T + rect.B) / 2.0 - originY;
+            double dist = dx * dx + dy * dy;
+            if (dist > bestDist)
+            {
+                best = new DodgeAction("move", corner, TargetRect: offset ? rect : null);
+                bestDist = dist;
+            }
+        }
+        foreach (var c in CORNERS)
+            if (Allowed(c)) Consider(c, CornerRect(c, size, area, inset), false);
+        if (best.HasValue) return best;
+
+        foreach (var c in CORNERS)
+        {
+            if (!Allowed(c)) continue;
+            var anchor = CornerRect(c, size, area, inset);
+            void Slot(int l, int t) => Consider(c, new DodgeRect(l, t, l + size.W, t + size.H), true);
+            void CheckSlots(IReadOnlyList<DodgeRect>? list)
+            {
+                if (list is null) return;
+                for (int i = 0; i < list.Count; i++)
+                {
+                    var b = list[i];
+                    if (cfg.Axis != "horizontal" && anchor.L < b.R && b.L < anchor.R)
+                    {
+                        Slot(anchor.L, b.T - size.H);
+                        Slot(anchor.L, b.B);
+                    }
+                    if (cfg.Axis != "vertical" && anchor.T < b.B && b.T < anchor.B)
+                    {
+                        Slot(b.L - size.W, anchor.T);
+                        Slot(b.R, anchor.T);
+                    }
+                }
+            }
+            CheckSlots(input.SafeZones);
+            CheckSlots(input.Obstacles);
+        }
+        return best;
+    }
+
     public static DodgeStepResult Step(DodgeState state, DodgeInput input, DodgeConfig cfg)
     {
         double now = input.Now;
@@ -177,17 +263,18 @@ public static class DodgeSolver
             s = s with { Faded = on };
             return new(s, new DodgeAction("fade", On: on));
         }
-        DodgeStepResult MoveTo(string corner)
+        DodgeStepResult MoveTo(string corner, DodgeRect? targetRect = null)
         {
             s = s with
             {
                 Corner = corner,
+                Offset = targetRect.HasValue,
                 LastMoveAt = now,
                 HoverSince = null,
                 OutsideHomeSince = null,
                 Faded = false
             };
-            return new(s, new DodgeAction("move", Corner: corner));
+            return new(s, new DodgeAction("move", Corner: corner, TargetRect: targetRect));
         }
 
         if (!cfg.Enabled)
@@ -196,7 +283,13 @@ public static class DodgeSolver
             return s.Faded ? Fade(false) : Stay();
         }
 
-        if (!cursor.HasValue)
+        bool cooledDown = now - s.LastMoveAt >= cfg.CooldownMs;
+        bool protectedOverlap = cfg.Style == "move" && cooledDown && !input.CustomPos &&
+            (Blocked(activeRect, input.SafeZones) || Blocked(activeRect, input.Obstacles));
+        if (protectedOverlap && SafeTarget(s.Corner, activeRect, input, cfg) is DodgeAction escape)
+            return MoveTo(escape.Corner!, escape.TargetRect);
+
+        if (!cursor.HasValue || input.AvoidOnly)
         {
             s = s with { HoverSince = null };
             return s.Faded ? Fade(false) : Stay();
@@ -208,15 +301,18 @@ public static class DodgeSolver
             return s.Faded && !CoversActive() ? Fade(false) : Stay();
         }
 
-        bool cooledDown = now - s.LastMoveAt >= cfg.CooldownMs;
-
         if (CoversActive())
         {
             s = s with { HoverSince = s.HoverSince ?? now };
             if (now - s.HoverSince.Value < cfg.HoverDelayMs || !cooledDown)
                 return Stay();
 
-            if (cfg.Style == "move")
+            if (cfg.Style == "move" && (input.SafeZones is { Count: > 0 } || input.Obstacles is { Count: > 0 }))
+            {
+                if (!protectedOverlap && SafeTarget(s.Corner, activeRect, input, cfg) is DodgeAction target)
+                    return MoveTo(target.Corner!, target.TargetRect);
+            }
+            else if (cfg.Style == "move")
             {
                 string? best = null;
                 double bestDist = -1;
@@ -242,10 +338,10 @@ public static class DodgeSolver
         if (s.Faded)
             return Fade(false);
 
-        if (!cfg.AutoReturn || s.Corner == cfg.Home || !ContainsCorner(cfg.Allowed, cfg.Home) || !cooledDown)
+        if (!cfg.AutoReturn || (s.Corner == cfg.Home && !s.Offset) || !ContainsCorner(cfg.Allowed, cfg.Home) || !cooledDown)
             return Stay();
 
-        if (Covers(cfg.Home))
+        if (Covers(cfg.Home) || Blocked(RectOf(cfg.Home), input.SafeZones) || Blocked(RectOf(cfg.Home), input.Obstacles))
         {
             s = s with { OutsideHomeSince = null };
             return Stay();

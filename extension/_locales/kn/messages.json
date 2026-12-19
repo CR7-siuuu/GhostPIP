@@ -45,7 +45,8 @@
     "message": "ಅಪಾರದರ್ಶಕತೆ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "ವೀಡಿಯೊ ಮೇಲೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿಯೂ ಹೊಂದಿಸಬಹುದು · ಕ್ಲಿಕ್-ಥ್ರೂ ಸಮಯದಲ್ಲಿ $HOLD$ + ಸ್ಕ್ರಾಲ್ ಬಳಸಿ",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "ಕ್ಲಿಕ್-ಥ್ರೂ ಸಮಯದಲ್ಲೂ, ಸರಿಸಲು, ಗಾತ್ರ ಬದಲಿಸಲು ಅಥವಾ ಸ್ಕ್ರಾಲ್ ವೀಲ್‌ನಿಂದ ಅಪಾರದರ್ಶಕತೆ ಬದಲಿಸಲು $HOLD$ ಒತ್ತಿ ಹಿಡಿಯಿರಿ.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "ಶಾರ್ಟ್‌ಕಟ್ ಸಂಘರ್ಷ: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "ಸಂಪರ್ಕವನ್ನು ಮತ್ತೆ ಪರಿಶೀಲಿಸಿ"
   },
   "guideEngineNote": {
-    "message": "ಎಂಜಿನ್ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ಗೆ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತದೆ, Chrome ನಲ್ಲಿ ಪೂರ್ಣ ಮೋಡ್ ತೆರೆದಿರುವಾಗ ಮಾತ್ರ ಚಾಲನೆಯಾಗುತ್ತದೆ ಮತ್ತು ನೀವು GhostPiP ಆಫ್ ಮಾಡಿದಾಗ ನಿರ್ಗಮಿಸುತ್ತದೆ. ತೆಗೆದುಹಾಕಲು <code>uninstall.bat</code> ರನ್ ಮಾಡಿ."
+    "message": "ಎಂಜಿನ್ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇನ್‌ಸ್ಟಾಲ್ ಆಗುತ್ತದೆ. PiP ಸಕ್ರಿಯವಾಗಿದ್ದಾಗ ಮಾತ್ರ ಮೌಸ್ ಹುಕ್ ಮತ್ತು ಟೈಮರ್ ಕೆಲಸ ಮಾಡುತ್ತವೆ. ವಿಸ್ತರಣೆಯಲ್ಲಿ GhostPiP ಆಫ್ ಮಾಡಿದಾಗ ಎಂಜಿನ್ ಮುಚ್ಚುತ್ತದೆ. ಅದನ್ನು ತೆಗೆದುಹಾಕಲು <code>uninstall.bat</code> ರನ್ ಮಾಡಿ."
   },
   "guideAvTitle": {
-    "message": "ನಿಮ್ಮ ಆಂಟಿವೈರಸ್ ಎಂಜಿನ್ ಅನ್ನು ನಿರ್ಬಂಧಿಸಿದರೆ"
+    "message": "ಭದ್ರತಾ ಎಚ್ಚರಿಕೆ ಕಾಣಿಸಿದರೆ ಏನು ಮಾಡಬೇಕು"
   },
   "guideAvBody": {
-    "message": "ಎಂಜಿನ್ ಇತರ ವಿಂಡೋಗಳ ಮೇಲೆ ಪಾರದರ್ಶಕ ವಿಂಡೋ ತೋರಿಸುತ್ತದೆ ಮತ್ತು ಮೌಸ್ ಇನ್‌ಪುಟ್ ಅನ್ನು ಫಾರ್ವರ್ಡ್ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಕೆಲವು ಆಂಟಿವೈರಸ್‌ಗಳು (ಉದಾ. Avast <code>Win64:Evo-gen</code>) ಸಹಿ ಮಾಡದ ಬಿಲ್ಡ್‌ಗಳನ್ನು ತಪ್ಪಾಗಿ ಗುರುತಿಸಬಹುದು. ಇದು ಎಂದಿಗೂ ನೆಟ್‌ವರ್ಕ್ ಬಳಸುವುದಿಲ್ಲ ಅಥವಾ ಫೈಲ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ."
+    "message": "ಎಂಜಿನ್ ಇತರ ವಿಂಡೋಗಳ ಮೇಲೆ ಪಾರದರ್ಶಕ ಪದರವನ್ನು ತೋರಿಸಿ ಮೌಸ್ ಇನ್‌ಪುಟ್ ಅನ್ನು ರವಾನಿಸುತ್ತದೆ. ಇದು ಆಫ್‌ಲೈನ್‌ನಲ್ಲಿ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ನೆಟ್‌ವರ್ಕ್‌ಗೆ ಸಂಪರ್ಕಿಸುವುದಿಲ್ಲ ಮತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಸಂಗ್ರಹಿಸುವುದಿಲ್ಲ. ಡಿಜಿಟಲ್ ಸಹಿ ಇಲ್ಲದ ಆವೃತ್ತಿಗಳಿಗೆ SmartScreen ಅಥವಾ ಆ್ಯಂಟಿವೈರಸ್ ಎಚ್ಚರಿಕೆ ನೀಡಬಹುದು."
   },
   "guideAv1": {
-    "message": "ಆಂಟಿವೈರಸ್ ಕ್ವಾರಂಟೈನ್‌ನಿಂದ <code>GhostPiP.Engine.exe</code> ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ."
+    "message": "GitHub ನಿಂದ ಅಧಿಕೃತ ಆವೃತ್ತಿಯನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿರುವುದನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ. <code>GhostPiP.Engine.exe</code> ಫೈಲ್‌ನ SHA-256 ಹ್ಯಾಶ್ ಅನ್ನು ಅದೇ ಆವೃತ್ತಿಯ <code>SHA256SUMS.txt</code> ಫೈಲ್‌ನಲ್ಲಿರುವ ಮೌಲ್ಯದೊಂದಿಗೆ ಹೋಲಿಸಿ."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ಫೋಲ್ಡರ್ ಅನ್ನು ಆಂಟಿವೈರಸ್ ಹೊರಗಿಡುವಿಕೆಗಳಿಗೆ ಸೇರಿಸಿ."
+    "message": "ಎಚ್ಚರಿಕೆ ಮುಂದುವರಿದರೆ ಭದ್ರತಾ ಸಾಫ್ಟ್‌ವೇರ್ ಪೂರೈಕೆದಾರರಿಗೆ ಫೈಲ್ ವಿಶ್ಲೇಷಿಸಲು ಕೇಳಿ ಅಥವಾ ಎಂಜಿನ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡದೆಯೇ ಬ್ರೌಸರ್‌ನಲ್ಲಿರುವ PiP ಬಳಸಿ."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> ಅನ್ನು ಮತ್ತೆ ರನ್ ಮಾಡಿ."
+    "message": "ಹ್ಯಾಶ್ ಹೊಂದಿಕೆಯಾಗಿ ಭದ್ರತಾ ಸಾಫ್ಟ್‌ವೇರ್ ಫೈಲ್ ಚಲಾಯಿಸಲು ಅನುಮತಿಸಿದಾಗ ಮಾತ್ರ <code>install.bat</code> ಮತ್ತೆ ರನ್ ಮಾಡಿ."
   },
   "guideControlsTitle": {
     "message": "ನಿಯಂತ್ರಣಗಳು"
@@ -338,7 +342,8 @@
     "message": "$SEC$ ಸೆ",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "ವಾಲ್ಯೂಮ್ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "ಮುಚ್ಚಿ"
+  },
+  "quickPresets": {
+    "message": "ತ್ವರಿತ ಪೂರ್ವನಿಗದಿಗಳು"
+  },
+  "presetGaming": {
+    "message": "ಆಟ"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "ಕೆಲಸ"
+  },
+  "presetStream": {
+    "message": "ನೇರ ಪ್ರಸಾರ"
+  },
+  "presetLecture": {
+    "message": "ತರಗತಿ"
+  },
+  "presetHide": {
+    "message": "ತಾತ್ಕಾಲಿಕವಾಗಿ ಮರೆಮಾಡಿ"
+  },
+  "profilesTitle": {
+    "message": "ಆ್ಯಪ್‌ವಾರು ಪ್ರೊಫೈಲ್‌ಗಳು"
+  },
+  "profilesEnabled": {
+    "message": "ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಅನ್ವಯಿಸಿ"
+  },
+  "profilesHint": {
+    "message": "ಎಂಜಿನ್ ಸಂಪರ್ಕಗೊಂಡಾಗ ಸಕ್ರಿಯ ಆ್ಯಪ್‌ಗೆ ತಕ್ಕಂತೆ PiP ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಬದಲಾಗುತ್ತವೆ. ನೀವು ಸೇರಿಸಿದ ನಿಯಮಗಳನ್ನು ಮಾತ್ರ ಉಳಿಸಲಾಗುತ್ತದೆ."
+  },
+  "profileProcessLabel": {
+    "message": "ಕಾರ್ಯಗತಗೊಳಿಸಬಹುದಾದ ಫೈಲ್‌ನ ಹೆಸರು"
+  },
+  "profilePlaceholder": {
+    "message": "ಉದಾ. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "ಇತ್ತೀಚಿನ ಆ್ಯಪ್"
+  },
+  "profileAdd": {
+    "message": "ಸೇರಿಸಿ"
+  },
+  "profileFps": {
+    "message": "FPS (ರಿವರ್ಸ್ ಪಾರದರ್ಶಕತೆ)"
+  },
+  "profileWork": {
+    "message": "ಕೋಡಿಂಗ್ ಮತ್ತು ಕೆಲಸ"
+  },
+  "profileStream": {
+    "message": "ಸ್ಟ್ರೀಮಿಂಗ್ ಮತ್ತು ಚಾಟ್"
+  },
+  "profileInvalid": {
+    "message": "ಕಾರ್ಯಗತಗೊಳಿಸಬಹುದಾದ ಫೈಲ್‌ನ ಹೆಸರನ್ನು 120 ಅಕ್ಷರಗಳ ಒಳಗೆ ನಮೂದಿಸಿ."
+  },
+  "profileDuplicate": {
+    "message": "ಈ ಆ್ಯಪ್‌ಗೆ ಈಗಾಗಲೇ ನಿಯಮವಿದೆ."
+  },
+  "profileUnavailable": {
+    "message": "ಇತ್ತೀಚೆಗೆ ಬಳಸಿದ ಆ್ಯಪ್ ಕಂಡುಬಂದಿಲ್ಲ. ಫೈಲ್ ಹೆಸರನ್ನು ನೀವೇ ನಮೂದಿಸಬಹುದು."
+  },
+  "itemRemove": {
+    "message": "$NAME$ ತೆಗೆದುಹಾಕಿ",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD ರಕ್ಷಿತ ಪ್ರದೇಶಗಳು"
+  },
+  "zonesHint": {
+    "message": "ಪ್ರದೇಶವನ್ನು ಗುರುತಿಸಲು ಮೌಸ್ ಎಳೆಯಿರಿ. ಅದನ್ನು ತೆಗೆದುಹಾಕಲು ಅದರ ಮೇಲೆ ಕ್ಲಿಕ್ ಮಾಡಿ. “ಬೇರೆ ಮೂಲೆಗೆ ಸರಿಸಿ” ಮೋಡ್‌ನಲ್ಲಿ ಎಂಜಿನ್ ಈ ಪ್ರದೇಶಗಳನ್ನು ತಪ್ಪಿಸುತ್ತದೆ."
+  },
+  "zoneProtected": {
+    "message": "ರಕ್ಷಿತ ಪ್ರದೇಶ"
+  },
+  "zoneLeft": {
+    "message": "ಕೆಳ ಎಡಭಾಗದ ಕಿರು ನಕ್ಷೆ"
+  },
+  "zoneRight": {
+    "message": "ಕೆಳ ಬಲಭಾಗದ ಕಿರು ನಕ್ಷೆ"
+  },
+  "zoneBar": {
+    "message": "ಕೆಳಗಿನ ಕೌಶಲ್ಯ ಪಟ್ಟಿ"
+  },
+  "zoneClear": {
+    "message": "ಎಲ್ಲವನ್ನೂ ತೆರವುಗೊಳಿಸಿ"
+  },
+  "zoneFull": {
+    "message": "ಗರಿಷ್ಠ 8 ಪ್ರದೇಶಗಳನ್ನು ರಕ್ಷಿಸಬಹುದು."
+  },
+  "zoneDuplicate": {
+    "message": "ಈ ಪ್ರದೇಶವನ್ನು ಈಗಾಗಲೇ ರಕ್ಷಿಸಲಾಗಿದೆ."
+  },
+  "zoneName": {
+    "message": "ಪ್ರದೇಶ $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "ಅಗಲ ಮತ್ತು ಎತ್ತರ ಎರಡೂ ಕನಿಷ್ಠ 2% ಇರುವ ಪ್ರದೇಶವನ್ನು ಗುರುತಿಸಿ."
+  },
+  "warnForbidden": {
+    "message": "ಎಂಜಿನ್‌ಗೆ ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ. ವಿಸ್ತರಣೆಯ ಐಡಿ ಎಂಜಿನ್‌ನಲ್ಲಿ ನೋಂದಾಯಿಸಿದ ಐಡಿಗೆ ಹೊಂದಿಕೆಯಾಗುವುದಿಲ್ಲ. ಈ ವಿಸ್ತರಣೆಗಾಗಿ ಎಂಜಿನ್ ಅನ್ನು ಮರುಸ್ಥಾಪಿಸಿ."
+  },
+  "diagTitle": {
+    "message": "ಎಂಜಿನ್ ಮತ್ತು PiP ದೋಷ ತಪಾಸಣೆ"
+  },
+  "diagEngine": {
+    "message": "ಎಂಜಿನ್"
+  },
+  "diagProtocol": {
+    "message": "ಪ್ರೋಟೋಕಾಲ್"
+  },
+  "diagBindings": {
+    "message": "ಸಂಪರ್ಕಿತ PiP ವಿಂಡೋಗಳು"
+  },
+  "diagHotkeys": {
+    "message": "ಸಿಸ್ಟಂನಾದ್ಯಂತ ಬಳಸುವ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು"
+  },
+  "diagProfile": {
+    "message": "ಸಕ್ರಿಯ ಪ್ರೊಫೈಲ್"
+  },
+  "diagReconnect": {
+    "message": "ಮತ್ತೆ ಸಂಪರ್ಕಿಸಿ"
+  },
+  "diagRebind": {
+    "message": "ವಿಂಡೋಗಳನ್ನು ಮತ್ತೆ ಹುಡುಕಿ"
+  },
+  "diagCopy": {
+    "message": "ತಪಾಸಣೆಯ ಮಾಹಿತಿ ನಕಲಿಸಿ"
+  },
+  "diagPrivacy": {
+    "message": "ನಕಲಿನಲ್ಲಿ ಆ್ಯಪ್ ಹೆಸರುಗಳು, URLಗಳು, ಉಪಶೀರ್ಷಿಕೆಗಳು ಅಥವಾ ಚಾಟ್ ಸಂದೇಶಗಳು ಇರುವುದಿಲ್ಲ."
+  },
+  "diagUnknown": {
+    "message": "ಲಭ್ಯವಿಲ್ಲ"
+  },
+  "diagDenied": {
+    "message": "ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ"
+  },
+  "diagOffline": {
+    "message": "ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ"
+  },
+  "diagMismatch": {
+    "message": "ಆವೃತ್ತಿಗಳು ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ"
+  },
+  "diagOk": {
+    "message": "ಸರಿಯಾಗಿದೆ"
+  },
+  "diagNone": {
+    "message": "ಯಾವುದೂ ಇಲ್ಲ"
+  },
+  "diagConnecting": {
+    "message": "ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲಾಗುತ್ತಿದೆ…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP ವಿಂಡೋಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "ತಪಾಸಣೆಯ ಮಾಹಿತಿಯನ್ನು ನಕಲಿಸಲಾಗಿದೆ."
+  },
+  "diagCopyFailed": {
+    "message": "ನಕಲಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಕ್ಲಿಪ್‌ಬೋರ್ಡ್ ಪ್ರವೇಶದ ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ."
   }
 }

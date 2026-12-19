@@ -13,6 +13,7 @@
     let alive = true;
     let senderPort = null;
     let receiversActive = false;
+    let needsFrames = false;
     let keepAlivePc1 = null;
     let keepAlivePc2 = null;
     let keepAliveSink = null;
@@ -31,7 +32,7 @@
         allowSeek: allowSeek ? Boolean(allowSeek()) : true,
         tabMuted: Boolean(getTabMuted?.()),
       });
-      return { ...state, nav: nav?.getState() };
+      return { ...state, nav: nav?.getState(), hasAd: Boolean(canSkipAd?.(video)) };
     }
 
     function pushMediaState(force = false, portId = null) {
@@ -40,7 +41,7 @@
       if (!force && now - lastMediaSentAt < 220) return;
       const state = getMediaState();
       const key = `${state.paused ? 1 : 0}|${Math.round(state.currentTime * 4)}|${Math.round((state.duration ?? -1) * 2)}|${Math.round(state.seekEnd)}|${Math.round(state.volume * 100)}|${state.muted ? 1 : 0}|${state.isLive ? 1 : 0}`;
-      const mediaKey = key + "|" + JSON.stringify(state.nav);
+      const mediaKey = key + "|" + state.hasAd + "|" + JSON.stringify(state.nav);
       if (!force && mediaKey === lastMediaKey) return;
       lastMediaSentAt = now;
       lastMediaKey = mediaKey;
@@ -181,7 +182,7 @@
     }
 
     function captureFrame(targetW, portId = null) {
-      if (!alive || !senderPort) return;
+      if (!alive || !senderPort || !needsFrames) return;
       const frame = snapshotFrame(targetW);
       if (frame) {
         if (portId) frame.portId = portId;
@@ -197,6 +198,7 @@
         const port = chrome.runtime.connect({ name: "ghostpip-sender" });
         senderPort = port;
         port.onMessage.addListener((msg) => {
+          if (!alive || senderPort !== port) return;
           const portId = msg?.portId || 0;
           if (msg?.type === "PULL_FRAME") {
             captureFrame(msg.targetW, portId);
@@ -214,7 +216,9 @@
             triggerSkipAd?.(video);
           } else if (msg?.type === "RECEIVERS") {
             receiversActive = Boolean(msg.active);
-            if (receiversActive) captureFrame(640);
+            needsFrames = receiversActive && Boolean(msg.needsFrames);
+            if (needsFrames) captureFrame(640);
+            if (receiversActive) pushMediaState(true);
           }
         });
         port.onDisconnect.addListener(() => {
@@ -222,6 +226,7 @@
           if (senderPort === port) {
             senderPort = null;
             receiversActive = false;
+            needsFrames = false;
             rtcPortIds.clear();
             stopAllRtcPeers();
           }
@@ -284,7 +289,7 @@
 
     const frameWarmTimer = setInterval(() => {
       if (alive && senderPort && receiversActive) {
-        captureFrame(640);
+        if (needsFrames) captureFrame(640);
         pushMediaState(false);
       }
     }, 220);

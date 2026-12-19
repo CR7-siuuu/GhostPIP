@@ -246,22 +246,22 @@
     "message": "કનેક્શન ફરી તપાસો"
   },
   "guideEngineNote": {
-    "message": "એન્જિન <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> માં ઇન્સ્ટૉલ થાય છે, Chrome માં ફુલ મોડ ખુલ્લો હોય ત્યારે જ ચાલે છે અને GhostPiP બંધ કરો ત્યારે બંધ થઈ જાય છે. તેને દૂર કરવા <code>uninstall.bat</code> ચલાવો."
+    "message": "એન્જિન <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ફોલ્ડરમાં ઇન્સ્ટૉલ થાય છે. PiP સક્રિય હોય ત્યારે જ માઉસ હૂક અને ટાઇમર કામ કરે છે. એક્સ્ટેન્શનમાં GhostPiP બંધ કરવાથી એન્જિન પણ બંધ થાય છે. તેને અનઇન્સ્ટૉલ કરવા <code>uninstall.bat</code> ચલાવો."
   },
   "guideAvTitle": {
-    "message": "જો તમારું ઍન્ટિવાયરસ એન્જિનને બ્લૉક કરે"
+    "message": "સુરક્ષા ચેતવણી દેખાય ત્યારે શું કરવું"
   },
   "guideAvBody": {
-    "message": "એન્જિન અન્ય વિન્ડો પર પારદર્શક વિન્ડો બતાવે છે અને માઉસ ઇનપુટ આગળ મોકલે છે, તેથી કેટલાક ઍન્ટિવાયરસ (દા.ત. Avast <code>Win64:Evo-gen</code>) સહી વગરના બિલ્ડને ભૂલથી ફ્લેગ કરી શકે છે. તે ક્યારેય નેટવર્ક વાપરતું નથી કે ફાઇલો એકત્ર કરતું નથી."
+    "message": "એન્જિન અન્ય વિન્ડો પર પારદર્શક સ્તર બતાવે છે અને માઉસનું ઇનપુટ આગળ મોકલે છે. તે ઑફલાઇન ચાલે છે, નેટવર્ક સાથે જોડાતું નથી કે ફાઇલો એકત્ર કરતું નથી. ડિજિટલ સહી વિનાના વર્ઝન માટે SmartScreen અથવા ઍન્ટિવાયરસ ચેતવણી બતાવી શકે છે."
   },
   "guideAv1": {
-    "message": "ઍન્ટિવાયરસ ક્વૉરન્ટાઇનમાંથી <code>GhostPiP.Engine.exe</code> પુનઃસ્થાપિત કરો."
+    "message": "ખાતરી કરો કે તમે GitHub પરથી અધિકૃત રિલીઝ ડાઉનલોડ કરી છે. <code>GhostPiP.Engine.exe</code> ફાઇલના SHA-256 હૅશને એ જ રિલીઝની <code>SHA256SUMS.txt</code> ફાઇલમાં આપેલા મૂલ્ય સાથે સરખાવો."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ફોલ્ડરને ઍન્ટિવાયરસ અપવાદોમાં ઉમેરો."
+    "message": "ચેતવણી ચાલુ રહે તો સુરક્ષા સૉફ્ટવેરના પ્રદાતાને ફાઇલનું વિશ્લેષણ કરવા કહો અથવા એન્જિન ઇન્સ્ટૉલ કર્યા વિના બ્રાઉઝરમાં આપેલી PiP સુવિધા વાપરો."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> ફરી ચલાવો."
+    "message": "હૅશ મેળ ખાય અને સુરક્ષા સૉફ્ટવેર ફાઇલ ચલાવવાની મંજૂરી આપે ત્યારે જ <code>install.bat</code> ફરીથી ચલાવો."
   },
   "guideControlsTitle": {
     "message": "નિયંત્રણો"
@@ -342,7 +342,8 @@
     "message": "$SEC$ સે",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "વોલ્યુમ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "બંધ કરો"
+  },
+  "quickPresets": {
+    "message": "ઝડપી પ્રીસેટ"
+  },
+  "presetGaming": {
+    "message": "ગેમ"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "કામ"
+  },
+  "presetStream": {
+    "message": "લાઇવ"
+  },
+  "presetLecture": {
+    "message": "વર્ગ"
+  },
+  "presetHide": {
+    "message": "થોડી વાર માટે છુપાવો"
+  },
+  "profilesTitle": {
+    "message": "ઍપ પ્રમાણે પ્રોફાઇલ"
+  },
+  "profilesEnabled": {
+    "message": "પ્રોફાઇલ આપમેળે લાગુ કરો"
+  },
+  "profilesHint": {
+    "message": "એન્જિન કનેક્ટ હોય ત્યારે સક્રિય ઍપ પ્રમાણે PiPનાં સેટિંગ બદલાય છે. ફક્ત તમે ઉમેરેલા નિયમો જ સાચવવામાં આવે છે."
+  },
+  "profileProcessLabel": {
+    "message": "એક્ઝિક્યુટેબલ ફાઇલનું નામ"
+  },
+  "profilePlaceholder": {
+    "message": "દા.ત. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "તાજેતરની ઍપ"
+  },
+  "profileAdd": {
+    "message": "ઉમેરો"
+  },
+  "profileFps": {
+    "message": "FPS (રિવર્સ પારદર્શિતા)"
+  },
+  "profileWork": {
+    "message": "કોડિંગ અને કામ"
+  },
+  "profileStream": {
+    "message": "સ્ટ્રીમિંગ અને ચૅટ"
+  },
+  "profileInvalid": {
+    "message": "એક્ઝિક્યુટેબલ ફાઇલનું નામ વધુમાં વધુ 120 અક્ષરોમાં દાખલ કરો."
+  },
+  "profileDuplicate": {
+    "message": "આ ઍપ માટે પહેલેથી નિયમ છે."
+  },
+  "profileUnavailable": {
+    "message": "તાજેતરમાં વાપરેલી કોઈ ઍપ મળી નથી. તમે જાતે ફાઇલનું નામ લખી શકો છો."
+  },
+  "itemRemove": {
+    "message": "$NAME$ દૂર કરો",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUDના સુરક્ષિત વિસ્તારો"
+  },
+  "zonesHint": {
+    "message": "વિસ્તાર દોરવા માટે માઉસ ખેંચો. તેને દૂર કરવા તેના પર ક્લિક કરો. “બીજા ખૂણામાં ખસો” મોડમાં એન્જિન આ વિસ્તારોને ટાળે છે."
+  },
+  "zoneProtected": {
+    "message": "સુરક્ષિત વિસ્તાર"
+  },
+  "zoneLeft": {
+    "message": "નીચે ડાબે નાનો નકશો"
+  },
+  "zoneRight": {
+    "message": "નીચે જમણે નાનો નકશો"
+  },
+  "zoneBar": {
+    "message": "નીચેનો સ્કિલ બાર"
+  },
+  "zoneClear": {
+    "message": "બધું સાફ કરો"
+  },
+  "zoneFull": {
+    "message": "તમે વધુમાં વધુ 8 વિસ્તારોને સુરક્ષિત રાખી શકો છો."
+  },
+  "zoneDuplicate": {
+    "message": "આ વિસ્તાર પહેલેથી સુરક્ષિત છે."
+  },
+  "zoneName": {
+    "message": "વિસ્તાર $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "એવો વિસ્તાર દોરો જેની પહોળાઈ અને ઊંચાઈ બંને ઓછામાં ઓછી 2% હોય."
+  },
+  "warnForbidden": {
+    "message": "એન્જિન ઍક્સેસ કરવાની મંજૂરી મળી નથી. એક્સ્ટેન્શનનું ID એન્જિનમાં નોંધાયેલા ID સાથે મેળ ખાતું નથી. આ એક્સ્ટેન્શન માટે એન્જિન ફરીથી ઇન્સ્ટૉલ કરો."
+  },
+  "diagTitle": {
+    "message": "એન્જિન અને PiPનું નિદાન"
+  },
+  "diagEngine": {
+    "message": "એન્જિન"
+  },
+  "diagProtocol": {
+    "message": "પ્રોટોકૉલ"
+  },
+  "diagBindings": {
+    "message": "જોડાયેલી PiP વિન્ડો"
+  },
+  "diagHotkeys": {
+    "message": "સમગ્ર સિસ્ટમના શૉર્ટકટ"
+  },
+  "diagProfile": {
+    "message": "સક્રિય પ્રોફાઇલ"
+  },
+  "diagReconnect": {
+    "message": "ફરી કનેક્ટ કરો"
+  },
+  "diagRebind": {
+    "message": "વિન્ડો ફરી શોધો"
+  },
+  "diagCopy": {
+    "message": "નિદાનની માહિતી કૉપિ કરો"
+  },
+  "diagPrivacy": {
+    "message": "કૉપિમાં ઍપનાં નામ, URL, સબટાઇટલ કે ચૅટના સંદેશા સામેલ નથી."
+  },
+  "diagUnknown": {
+    "message": "ઉપલબ્ધ નથી"
+  },
+  "diagDenied": {
+    "message": "ઍક્સેસ નકારવામાં આવી"
+  },
+  "diagOffline": {
+    "message": "કનેક્શન તૂટી ગયું"
+  },
+  "diagMismatch": {
+    "message": "વર્ઝન મેળ ખાતાં નથી"
+  },
+  "diagOk": {
+    "message": "બરાબર છે"
+  },
+  "diagNone": {
+    "message": "કોઈ નહીં"
+  },
+  "diagConnecting": {
+    "message": "ફરી કનેક્ટ થઈ રહ્યું છે…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP વિન્ડો શોધાઈ રહી છે.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "નિદાનની માહિતી કૉપિ થઈ ગઈ."
+  },
+  "diagCopyFailed": {
+    "message": "કૉપિ કરી શકાઈ નથી. ક્લિપબોર્ડ ઍક્સેસ કરવાની મંજૂરી તપાસો."
   }
 }

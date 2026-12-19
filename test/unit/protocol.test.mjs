@@ -158,6 +158,13 @@ test("a missing or foreign native host stops retries; transient errors do not", 
   assert.equal(P.isHostMissingError(undefined), false);
 });
 
+test("host errors distinguish missing installations from forbidden extension IDs", () => {
+  assert.equal(P.classifyHostError("Specified native messaging host not found."), "missing");
+  assert.equal(P.classifyHostError("Access to the specified native messaging host is forbidden."), "forbidden");
+  assert.equal(P.classifyHostError("Native host has exited."), null);
+  assert.equal(P.classifyHostError(null), null);
+});
+
 test("chatUrlFor builds chat URLs from selectors.json, including /live/ and m.youtube", () => {
   assert.equal(chatFor("https://www.youtube.com/watch?v=abc123"), "https://www.youtube.com/live_chat?is_popout=1&v=abc123");
   assert.equal(chatFor("https://m.youtube.com/watch?v=abc123&t=5"), "https://www.youtube.com/live_chat?is_popout=1&v=abc123");
@@ -246,6 +253,29 @@ test("chat URLs outside the framing allowlist are rejected", () => {
   assert.equal(P.chatUrlFor({ chatPopoutUrl: "https://evil.example/{channel}", idFrom: { pathIndex: 1 } }, "https://www.twitch.tv/x"), null);
 });
 
+test("chat frames wait for session rules and respect visibility changes during the open handshake", async () => {
+  const pending = Promise.withResolvers();
+  const messages = [];
+  let attached = 0;
+  const chat = P.createChatSession(async (message) => {
+    messages.push(plain(message));
+    return message.type === "PIP_OPENED" ? pending.promise : { ok: true };
+  }, () => attached++);
+  await chat.setVisible(true);
+  const opened = chat.open({ type: "PIP_OPENED" });
+  assert.equal(attached, 0);
+  await chat.setVisible(false);
+  pending.resolve({ ok: true });
+  await opened;
+  assert.equal(attached, 0);
+  assert.deepEqual(messages, [
+    { type: "PIP_OPENED", chatVisible: true },
+    { type: "PIP_CHAT_STATE", visible: false },
+  ]);
+  await chat.setVisible(true);
+  assert.equal(attached, 1);
+});
+
 test("chat framing rules are scoped by initiator or tab and strip only framing headers", () => {
   const rules = P.chatFramingRules("abcdefghijklmnopabcdefghijklmnop", [11, 12]);
   assert.equal(new Set(rules.map((r) => r.id)).size, rules.length);
@@ -318,6 +348,18 @@ test("boostVideoSdp injects AS bitrate and fmtp google bitrate parameters", () =
   assert.ok(out.includes("m=video 9 UDP/TLS/RTP/SAVPF 96\r\nb=AS:12000\r\n"));
   assert.ok(out.includes("a=fmtp:96 level-asymmetry-allowed=1;x-google-min-bitrate=4000;x-google-start-bitrate=8000;x-google-max-bitrate=12000"));
   assert.equal(P.boostVideoSdp(null), null);
+  assert.equal(P.boostVideoSdp(out), out);
+});
+
+test("SDP boosting preserves existing per-video limits, line endings and audio fmtp", () => {
+  const audio = "m=audio 9 RTP/AVP 111\na=fmtp:111 minptime=10\n";
+  const limited = "m=video 9 RTP/AVP 96\nc=IN IP4 0.0.0.0\nb=AS:7000\na=fmtp:96 x-google-max-bitrate=7000\n";
+  const input = audio + limited + "m=video 9 RTP/AVP 97\na=fmtp:97 x-google-min-bitrate=2000\n";
+  const boosted = P.boostVideoSdp(input);
+  assert.ok(boosted.startsWith(audio + limited));
+  assert.equal(boosted.match(/^b=AS:/gm).length, 2);
+  assert.equal(boosted.match(/x-google-min-bitrate=/g).length, 1);
+  assert.equal(P.boostVideoSdp(boosted), boosted);
 });
 
 test("isBottomEdgeChatResize, computeResizeRect, resizePipWindow, and moveWindowWithinScreen", () => {

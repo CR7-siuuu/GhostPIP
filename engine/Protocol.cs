@@ -30,6 +30,9 @@ public sealed record PeekConfig(
     double ActiveOpacity
 );
 
+public sealed record AutoProfileRule(string Id, string Process, string Preset);
+public sealed record AutoProfilesConfig(bool Enabled, IReadOnlyList<AutoProfileRule> Rules);
+
 public sealed record Settings(
     bool ClickThrough,
     double Opacity,
@@ -38,7 +41,8 @@ public sealed record Settings(
     bool Enabled = true,
     bool ShowChat = true,
     MediaConfig? Media = null,
-    PeekConfig? Peek = null
+    PeekConfig? Peek = null,
+    AutoProfilesConfig? AutoProfiles = null
 )
 {
     public static readonly MediaConfig DefaultMedia = new(
@@ -53,6 +57,8 @@ public sealed record Settings(
         IdleOpacity: 0.0,
         ActiveOpacity: 0.8
     );
+
+    public static readonly AutoProfilesConfig DefaultAutoProfiles = new(true, []);
 
     public static readonly Settings Defaults = new(
         ClickThrough: false,
@@ -84,11 +90,14 @@ public sealed record Settings(
         Enabled: true,
         ShowChat: true,
         Media: DefaultMedia,
-        Peek: DefaultPeek
+        Peek: DefaultPeek,
+        AutoProfiles: DefaultAutoProfiles
     );
 
     public MediaConfig EffectiveMedia => Media ?? DefaultMedia;
     public PeekConfig EffectivePeek => Peek ?? DefaultPeek;
+    public AutoProfilesConfig EffectiveAutoProfiles => AutoProfiles ?? DefaultAutoProfiles;
+    public bool AllowZeroAlpha => EffectivePeek.Enabled || Opacity == 0;
 }
 
 public readonly record struct PipRect(double X, double Y, double W, double H);
@@ -96,11 +105,14 @@ public readonly record struct PipRect(double X, double Y, double W, double H);
 public abstract record IncomingMessage(string Type);
 public sealed record StateMessage(Settings Settings) : IncomingMessage("STATE");
 public sealed record PipOpenedMessage(int TabId, string Kind, PipRect Rect, double Dpr, PipRect? SavedBounds = null) : IncomingMessage("PIP_OPENED");
+public sealed record PipRectUpdatedMessage(int TabId, PipRect Rect, double Dpr) : IncomingMessage("PIP_RECT_UPDATED");
 public sealed record PipClosedMessage(int TabId) : IncomingMessage("PIP_CLOSED");
 public sealed record PipResizeMessage(int DeltaH, double Dpr, int TabId = -1) : IncomingMessage("PIP_RESIZE");
 public sealed record PipSubtitleMessage(int TabId, string Text) : IncomingMessage("PIP_SUBTITLE");
 public sealed record SessionStateMessage(bool Active) : IncomingMessage("SESSION_STATE");
 public sealed record PingMessage() : IncomingMessage("PING");
+public sealed record RequestLastAppMessage() : IncomingMessage("REQUEST_LAST_APP");
+public sealed record TestForegroundAppMessage(string? Process) : IncomingMessage("TEST_FOREGROUND_APP");
 public sealed record TrayStrings(string Tip, string Active, string Emergency, string Exit)
 {
     public static readonly TrayStrings English = new("GhostPiP Engine", "GhostPiP Engine (running)", "Emergency: turn off click-through", "Exit");
@@ -122,11 +134,13 @@ public sealed record PipLostMessage(int TabId, string Reason) : OutgoingMessage(
 public sealed record PipHoverMessage(int TabId, bool Hovered) : OutgoingMessage("PIP_HOVER");
 public sealed record PipBoundsMessage(int TabId, string Kind, int X, int Y, int W, int H) : OutgoingMessage("PIP_BOUNDS");
 public sealed record PongMessage() : OutgoingMessage("PONG");
+public sealed record ActiveProfileMessage(string? RuleId, string? Preset, string? Process = null) : OutgoingMessage("ACTIVE_PROFILE");
+public sealed record LastAppMessage(string? Process) : OutgoingMessage("LAST_APP");
 
 public static class Protocol
 {
     public const int ProtocolVersion = 1;
-    public const string EngineVersion = "1.1.5";
+    public const string EngineVersion = "1.2.0";
     public const double MaxAbsCoord = 100000;
     public const double MaxSize = 20000;
     public const double MinDpr = 0.25;
@@ -162,12 +176,15 @@ public static class Protocol
             return type switch
             {
                 "STATE" => TryParseState(root, out message),
-                "PIP_OPENED" => TryParsePipOpened(root, out message),
+                "PIP_OPENED" => TryParsePipGeometry(root, opened: true, out message),
+                "PIP_RECT_UPDATED" => TryParsePipGeometry(root, opened: false, out message),
                 "PIP_CLOSED" => TryParsePipClosed(root, out message),
                 "PIP_RESIZE" => TryParsePipResize(root, out message),
                 "PIP_SUBTITLE" => TryParsePipSubtitle(root, out message),
                 "SESSION_STATE" => TryParseSessionState(root, out message),
                 "PING" => SetResult(new PingMessage(), out message),
+                "REQUEST_LAST_APP" => SetResult(new RequestLastAppMessage(), out message),
+                "TEST_FOREGROUND_APP" when TestMode => TryParseTestForeground(root, out message),
                 "LOCALE" => TryParseLocale(root, out message),
                 "TEST_CURSOR" when TestMode => TryParseTestCursor(root, out message),
                 "TEST_WHEEL" when TestMode => TryParseTestWheel(root, out message),
@@ -305,21 +322,79 @@ public static class Protocol
             HoverDelayMs: hoverDelayMs,
             CooldownMs: cooldownMs,
             Style: style,
-            IgnoreScreenEdgePx: ignoreScreenEdgePx
+            IgnoreScreenEdgePx: ignoreScreenEdgePx,
+            SafeZones: ReadSafeZones(dodgeEl)
         );
 
-        message = new StateMessage(new Settings(clickThrough, opacity, dodge, hotkeys, enabled, showChat, media, peek));
+        message = new StateMessage(new Settings(clickThrough, opacity, dodge, hotkeys, enabled, showChat, media, peek,
+                                                ReadAutoProfiles(settingsEl)));
         return true;
     }
 
-    private static bool TryParsePipOpened(JsonElement root, out IncomingMessage? message)
+    private static bool ValidId(string id) =>
+        !string.IsNullOrWhiteSpace(id) && id.Length <= 120 && !id.Any(char.IsControl);
+
+    private static AutoProfilesConfig ReadAutoProfiles(JsonElement settings)
+    {
+        if (!settings.TryGetProperty("autoProfiles", out var config) || config.ValueKind != JsonValueKind.Object)
+            return Settings.DefaultAutoProfiles;
+        bool enabled = GetBoolOrDefault(config, "enabled", true);
+        var rules = new List<AutoProfileRule>();
+        if (config.TryGetProperty("rules", out var array) && array.ValueKind == JsonValueKind.Array)
+        {
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (var item in array.EnumerateArray())
+            {
+                if (item.ValueKind != JsonValueKind.Object) continue;
+                string id = GetStringOrDefault(item, "id", "");
+                string preset = GetStringOrDefault(item, "preset", "");
+                string? process = AutoProfiles.NormalizeProcess(GetStringOrDefault(item, "process", ""));
+                if (!ValidId(id) || rules.Exists(r => r.Id == id) || process is null ||
+                    !AutoProfiles.IsPreset(preset) || !seen.Add(AutoProfiles.ProcessKey(process))) continue;
+                rules.Add(new(id, process, preset));
+                if (rules.Count == 20) break;
+            }
+        }
+        return new(enabled, rules);
+    }
+
+    private static IReadOnlyList<SafeZone> ReadSafeZones(JsonElement dodge)
+    {
+        if (!dodge.TryGetProperty("safeZones", out var array) || array.ValueKind != JsonValueKind.Array)
+            return [];
+        var zones = new List<SafeZone>();
+        foreach (var item in array.EnumerateArray())
+        {
+            if (item.ValueKind != JsonValueKind.Object) continue;
+            string id = GetStringOrDefault(item, "id", "");
+            if (!ValidId(id) || zones.Exists(z => z.Id == id)) continue;
+            double x = GetDoubleOrDefault(item, "x", double.NaN);
+            double y = GetDoubleOrDefault(item, "y", double.NaN);
+            double w = GetDoubleOrDefault(item, "w", double.NaN);
+            double h = GetDoubleOrDefault(item, "h", double.NaN);
+            if (!(x >= 0 && x <= 1 && y >= 0 && y <= 1 && w >= 0.02 && w <= 1 && h >= 0.02 && h <= 1))
+                continue;
+            zones.Add(new(id, Math.Min(x, 0.98), Math.Min(y, 0.98),
+                x + w > 1 ? Math.Max(0.02, 1 - x) : w, y + h > 1 ? Math.Max(0.02, 1 - y) : h));
+            if (zones.Count == 8) break;
+        }
+        return zones;
+    }
+
+    private static bool TryParseTestForeground(JsonElement root, out IncomingMessage? message)
+    {
+        message = null;
+        if (!root.TryGetProperty("process", out var value)) return false;
+        if (value.ValueKind == JsonValueKind.Null)
+            return SetResult(new TestForegroundAppMessage(null), out message);
+        return value.ValueKind == JsonValueKind.String && AutoProfiles.NormalizeProcess(value.GetString()) is string name &&
+               SetResult(new TestForegroundAppMessage(name), out message);
+    }
+
+    private static bool TryParsePipGeometry(JsonElement root, bool opened, out IncomingMessage? message)
     {
         message = null;
         if (!TryGetTabId(root, minTabId: 0, out int tabId))
-            return false;
-
-        string kind = GetStringOrDefault(root, "kind", "");
-        if (kind is not ("native" or "document" or "popup"))
             return false;
 
         if (!root.TryGetProperty("rect", out var rectEl) || !TryReadRect(rectEl, allowZeroSize: false, out var rect))
@@ -327,6 +402,16 @@ public static class Protocol
 
         double dpr = 1.0;
         if (root.TryGetProperty("dpr", out var dprEl) && !TryReadDpr(dprEl, out dpr))
+            return false;
+
+        if (!opened)
+        {
+            message = new PipRectUpdatedMessage(tabId, rect, dpr);
+            return true;
+        }
+
+        string kind = GetStringOrDefault(root, "kind", "");
+        if (kind is not ("native" or "document" or "popup"))
             return false;
 
         PipRect? savedBounds = null;
@@ -595,6 +680,16 @@ public static class Protocol
 
                 case PeekStateMessage peekState:
                     writer.WriteBoolean("active", peekState.Active);
+                    break;
+
+                case ActiveProfileMessage profile:
+                    writer.WriteString("ruleId", profile.RuleId);
+                    writer.WriteString("preset", profile.Preset);
+                    writer.WriteString("process", profile.Process);
+                    break;
+
+                case LastAppMessage last:
+                    writer.WriteString("process", last.Process);
                     break;
 
                 case PipBoundMessage bound:

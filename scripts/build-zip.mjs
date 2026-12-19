@@ -1,4 +1,5 @@
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
@@ -13,18 +14,19 @@ const sleep = (ms) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 
 
 execFileSync(process.execPath, [path.join(ROOT, "scripts/check-locales.mjs")], { stdio: "inherit" });
 
-const QUARANTINE_HINT =
-  `${EXE_NAME}을(를) 읽을 수 없습니다. 백신(Avast 등)이 서명되지 않은 새 빌드를 오탐으로 격리했을 가능성이 큽니다.\n` +
-  "  - 백신 격리함에서 복원하고 engine 폴더를 예외로 추가한 뒤 다시 실행하거나\n" +
-  "  - GHOSTPIP_SIGN_THUMBPRINT / GHOSTPIP_SIGN_PFX 를 설정해 코드 서명된 빌드를 만드세요 (README 참고).";
-
 function readWithRetry(file, timeoutMs = 5000) {
   const deadline = Date.now() + timeoutMs;
   for (;;) {
     try {
       return fs.readFileSync(file);
     } catch (err) {
-      if (Date.now() >= deadline) throw new Error(`${QUARANTINE_HINT}\n  (${err.code ?? err.message}: ${file})`);
+      if (Date.now() >= deadline) {
+        throw new Error(
+          `파일을 읽을 수 없습니다 (${err.code ?? err.message}): ${file}\n` +
+          "파일 경로와 읽기 권한, 보안 프로그램의 경고를 확인하세요. 경고가 계속되면 보안 업체에 분석을 요청하세요.",
+          { cause: err },
+        );
+      }
       sleep(150);
     }
   }
@@ -126,10 +128,27 @@ function writeZip(zipPath, entries) {
 
 const prefixed = (prefix, entries) => entries.map((e) => ({ rel: `${prefix}/${e.rel}`, data: e.data }));
 
-fs.mkdirSync(DIST, { recursive: true });
-for (const ent of fs.readdirSync(DIST)) {
-  if (ent.endsWith(".zip")) fs.rmSync(path.join(DIST, ent), { force: true });
+// Validate the exact inputs to the unpacked package before replacing any previous builds.
+const extFiles = walk(path.join(ROOT, "extension"));
+const manifest = JSON.parse(extFiles.find((f) => f.rel === "manifest.json").data.toString("utf8"));
+const installers = INSTALLER_FILES.map((rel) => ({ rel, data: readWithRetry(path.join(ROOT, "engine/installer", rel)) }));
+const installPs1 = installers.find((f) => f.rel === "install.ps1").data.toString("utf8");
+const devId = installPs1.match(/^\s*\$DevExtensionId\s*=\s*["']([a-p]{32})["']/m)?.[1];
+if (!manifest.key) throw new Error("Missing extension/manifest.json key");
+const unpackedId = createHash("sha256").update(Buffer.from(manifest.key, "base64")).digest("hex")
+  .slice(0, 32).replace(/./g, (digit) => String.fromCharCode(97 + parseInt(digit, 16)));
+if (unpackedId !== devId) {
+  throw new Error(`manifest.json key ID ${unpackedId} does not match install.ps1 $DevExtensionId (${devId})`);
 }
+const fullInstallers = installers.map((file) => {
+  if (file.rel !== "install.bat") return file;
+  const bat = file.data.toString("utf8");
+  const full = bat.replace('"%~dp0install.ps1" %*', '"%~dp0install.ps1" -Dev %*');
+  if (full === bat) throw new Error("Failed to add -Dev to the full package installer");
+  return { ...file, data: Buffer.from(full) };
+});
+
+fs.mkdirSync(DIST, { recursive: true });
 
 console.log("[1/4] GhostPiP.Engine.exe 빌드 (Release win-x64 Native AOT)...");
 const isEngineRunning = () => {
@@ -194,16 +213,11 @@ if (NO_BUILD) {
 }
 
 console.log("[3/4] 패키지 구성...");
-const extFiles = walk(path.join(ROOT, "extension"));
-const manifest = JSON.parse(extFiles.find((f) => f.rel === "manifest.json").data.toString("utf8"));
 const { key: _key, ...storeManifest } = manifest;
 const storeExtFiles = extFiles.map((f) =>
   f.rel === "manifest.json" ? { rel: f.rel, data: Buffer.from(JSON.stringify(storeManifest, null, 2) + "\n") } : f,
 );
-const engineFiles = [
-  { rel: EXE_NAME, data: exe },
-  ...INSTALLER_FILES.map((f) => ({ rel: f, data: readWithRetry(path.join(ROOT, "engine/installer", f)) })),
-];
+const engineExe = { rel: EXE_NAME, data: exe };
 const readme = Buffer.from(
   [
     "GhostPiP " + manifest.version,
@@ -214,12 +228,19 @@ const readme = Buffer.from(
     "",
     "[2] GhostPiP Engine (게임·다른 프로그램 위 투명/클릭 통과/자동 회피)",
     "  1. engine 폴더의 install.bat 을 더블클릭합니다.",
-    "     엔진은 %LOCALAPPDATA%\\Programs\\GhostPiP 에 복사되므로 설치 후 이 폴더는 지워도 됩니다.",
-    "  2. 제거: engine\\uninstall.bat 실행",
+    "     엔진은 %LOCALAPPDATA%\\Programs\\GhostPiP 에 복사되므로 설치 후 압축을 푼 engine 폴더만 지워도 됩니다.",
+    "     확장 프로그램을 계속 사용하려면 extension 폴더를 원래 위치에 유지하세요.",
+    "  2. 제거: %LOCALAPPDATA%\\Programs\\GhostPiP\\uninstall.bat 실행",
     "",
     "[백신 경고가 뜰 때]",
-    "  코드 서명이 없는 새 실행 파일이라 일부 백신(Avast 'Win64:Evo-gen' 등)이 오탐할 수 있습니다.",
-    "  격리함에서 복원하고 %LOCALAPPDATA%\\Programs\\GhostPiP 를 예외로 추가한 뒤 install.bat 을 다시 실행하세요.",
+    "  엔진은 다른 창 위에 투명 오버레이를 표시하고 마우스 입력을 전달합니다.",
+    "  로컬에서 오프라인으로 동작하며 네트워크에 접속하거나 파일을 수집하지 않습니다.",
+    "  코드 서명이 없는 버전에서는 일부 보안 프로그램이 경고를 표시할 수 있습니다.",
+    "  1. 공식 GitHub 릴리스(https://github.com/CR7-siuuu/GhostPIP/releases)에서 받은 파일인지 확인하세요.",
+    "     engine 폴더에서 PowerShell로 Get-FileHash .\\GhostPiP.Engine.exe -Algorithm SHA256 을 실행하세요.",
+    "     같은 릴리스의 SHA256SUMS.txt에서 GhostPiP.Engine.exe 항목과 비교하세요. 확인할 수 없거나 값이 다르면 설치하지 마세요.",
+    "  2. 경고가 계속되면 보안 업체에 분석을 요청하거나 엔진 없이 브라우저 기본 PiP를 사용하세요.",
+    "  3. 해시가 일치하고 보안 프로그램이 파일을 허용한 경우에만 install.bat 을 다시 실행하세요.",
     "",
   ].join("\r\n"),
   "utf8",
@@ -228,15 +249,26 @@ const readme = Buffer.from(
 console.log("[4/4] zip 생성...");
 const outputs = {
   "GhostPiP-Extension-store.zip": storeExtFiles,
-  "GhostPiP-Engine-win-x64.zip": engineFiles,
+  "GhostPiP-Engine-win-x64.zip": [engineExe, ...installers],
   "GhostPiP-Full-Package.zip": [
     ...prefixed("extension", extFiles),
-    ...prefixed("engine", engineFiles),
+    ...prefixed("engine", [engineExe, ...fullInstallers]),
     { rel: "README.txt", data: readme },
   ],
 };
+const sumsPath = path.join(DIST, "SHA256SUMS.txt");
+const checksum = (name, data) => `${createHash("sha256").update(data).digest("hex")}  ${name}`;
+const sums = [];
+// Invalidate the old list only when we're ready to replace the archives.
+fs.rmSync(sumsPath, { force: true });
 for (const [name, entries] of Object.entries(outputs)) {
   const zip = path.join(DIST, name);
   writeZip(zip, entries);
-  console.log(`  - ${name} (${(fs.statSync(zip).size / 1024).toFixed(1)} KB)`);
+  const data = readWithRetry(zip);
+  sums.push(checksum(name, data));
+  console.log(`  - ${name} (${(data.length / 1024).toFixed(1)} KB)`);
 }
+// Both Windows packages contain the same post-signing executable.
+sums.push(checksum(EXE_NAME, exe));
+fs.writeFileSync(sumsPath, sums.join("\n") + "\n", "utf8");
+console.log(`SHA-256 (dist/SHA256SUMS.txt)\n${sums.join("\n")}`);

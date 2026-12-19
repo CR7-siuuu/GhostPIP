@@ -45,7 +45,8 @@
     "message": "Átlátszatlanság: $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "A videó fölött görgetve is állítható · átkattintás közben: $HOLD$ + görgetés",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Átkattintás közben is tartsa lenyomva a(z) $HOLD$ billentyűt az áthelyezéshez, átméretezéshez vagy az átlátszatlanság görgővel való módosításához.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Billentyűparancs-ütközés: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Kapcsolat ellenőrzése újra"
   },
   "guideEngineNote": {
-    "message": "A motor a <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> mappába települ, csak akkor fut, amikor a Chrome-ban meg van nyitva a Teljes mód, és kilép, amikor kikapcsolja a GhostPiP-et. Eltávolításához futtassa az <code>uninstall.bat</code> fájlt."
+    "message": "A motor telepítési mappája a <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Az egéresemények elfogása és az időzítő csak aktív PiP mellett működik. Ha a bővítményben kikapcsolod a GhostPiP-t, a motor leáll. Az eltávolításhoz futtasd az <code>uninstall.bat</code> fájlt."
   },
   "guideAvTitle": {
-    "message": "Ha a víruskereső blokkolja a motort"
+    "message": "Biztonsági figyelmeztetés esetén"
   },
   "guideAvBody": {
-    "message": "A motor átlátszó ablakot jelenít meg más ablakok fölött, és továbbítja az egér bemenetét, ezért egyes víruskeresők (pl. Avast <code>Win64:Evo-gen</code>) tévesen megjelölhetik az aláíratlan buildeket. Soha nem használja a hálózatot, és nem gyűjt fájlokat."
+    "message": "A motor átlátszó réteget jelenít meg más ablakok felett, és továbbítja az egérműveleteket. Helyben működik, nem csatlakozik a hálózathoz és nem gyűjt fájlokat. Aláíratlan verziónál a SmartScreen vagy a vírusirtó figyelmeztetést jeleníthet meg."
   },
   "guideAv1": {
-    "message": "Állítsa vissza a <code>GhostPiP.Engine.exe</code> fájlt a víruskereső karanténjából."
+    "message": "Ellenőrizd, hogy a hivatalos kiadást töltötted-e le a GitHubról. Hasonlítsd össze a <code>GhostPiP.Engine.exe</code> fájl SHA-256 kivonatát az adott kiadás <code>SHA256SUMS.txt</code> fájljában szereplő értékkel."
   },
   "guideAv2": {
-    "message": "Adja hozzá a <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> mappát a víruskereső kivételeihez."
+    "message": "Ha a figyelmeztetés továbbra is megjelenik, kérj fájlelemzést a biztonsági szoftver gyártójától, vagy használd a böngésző beépített PiP funkcióját a motor telepítése nélkül."
   },
   "guideAv3": {
-    "message": "Futtassa újra az <code>install.bat</code> fájlt."
+    "message": "Csak akkor futtasd újra az <code>install.bat</code> fájlt, ha az értékek egyeznek, és a biztonsági szoftver engedélyezi a fájl futtatását."
   },
   "guideControlsTitle": {
     "message": "Vezérlés"
@@ -338,7 +342,8 @@
     "message": "$SEC$ mp",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Hangerő $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Bezárás"
+  },
+  "quickPresets": {
+    "message": "Gyorsbeállítások"
+  },
+  "presetGaming": {
+    "message": "Játék"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Munka"
+  },
+  "presetStream": {
+    "message": "Élő adás"
+  },
+  "presetLecture": {
+    "message": "Előadás"
+  },
+  "presetHide": {
+    "message": "Átmeneti elrejtés"
+  },
+  "profilesTitle": {
+    "message": "Alkalmazásprofilok"
+  },
+  "profilesEnabled": {
+    "message": "Profilok automatikus alkalmazása"
+  },
+  "profilesHint": {
+    "message": "Ha a motor csatlakozik, a PiP az aktív alkalmazáshoz igazodik. Csak az általad hozzáadott szabályokat mentjük."
+  },
+  "profileProcessLabel": {
+    "message": "Futtatható fájl neve"
+  },
+  "profilePlaceholder": {
+    "message": "Pl. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Legutóbbi alkalmazás"
+  },
+  "profileAdd": {
+    "message": "Hozzáadás"
+  },
+  "profileFps": {
+    "message": "FPS (Fordított átlátszóság)"
+  },
+  "profileWork": {
+    "message": "Programozás és munka"
+  },
+  "profileStream": {
+    "message": "Közvetítés és csevegés"
+  },
+  "profileInvalid": {
+    "message": "Add meg a futtatható fájl nevét (legfeljebb 120 karakter)."
+  },
+  "profileDuplicate": {
+    "message": "Ehhez az alkalmazáshoz már van szabály."
+  },
+  "profileUnavailable": {
+    "message": "Nem található legutóbb használt alkalmazás. A fájlnevet kézzel is megadhatod."
+  },
+  "itemRemove": {
+    "message": "$NAME$ eltávolítása",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Védett HUD-területek"
+  },
+  "zonesHint": {
+    "message": "Húzással jelölj ki egy területet. Kattintással törölheted. A motor „Áthelyezés másik sarokba” módban elkerüli ezeket a területeket."
+  },
+  "zoneProtected": {
+    "message": "Védett terület"
+  },
+  "zoneLeft": {
+    "message": "Minitérkép balra lent"
+  },
+  "zoneRight": {
+    "message": "Minitérkép jobbra lent"
+  },
+  "zoneBar": {
+    "message": "Képességsáv alul"
+  },
+  "zoneClear": {
+    "message": "Összes törlése"
+  },
+  "zoneFull": {
+    "message": "Legfeljebb 8 területet védhetsz."
+  },
+  "zoneDuplicate": {
+    "message": "Ez a terület már védett."
+  },
+  "zoneName": {
+    "message": "$NUMBER$. terület",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Olyan területet jelölj ki, amelynek a szélessége és a magassága is legalább 2%."
+  },
+  "warnForbidden": {
+    "message": "A motorhoz való hozzáférés megtagadva. A bővítmény azonosítója eltér a motorban regisztrálttól. Telepítsd újra a motort ehhez a bővítményhez."
+  },
+  "diagTitle": {
+    "message": "A motor és a PiP diagnosztikája"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protokoll"
+  },
+  "diagBindings": {
+    "message": "Társított PiP-ablakok"
+  },
+  "diagHotkeys": {
+    "message": "Globális gyorsbillentyűk"
+  },
+  "diagProfile": {
+    "message": "Aktív profil"
+  },
+  "diagReconnect": {
+    "message": "Újracsatlakozás"
+  },
+  "diagRebind": {
+    "message": "Ablakok újbóli keresése"
+  },
+  "diagCopy": {
+    "message": "Diagnosztikai adatok másolása"
+  },
+  "diagPrivacy": {
+    "message": "A másolat nem tartalmaz alkalmazásneveket, URL-eket, feliratokat vagy csevegési üzeneteket."
+  },
+  "diagUnknown": {
+    "message": "Nem érhető el"
+  },
+  "diagDenied": {
+    "message": "Hozzáférés megtagadva"
+  },
+  "diagOffline": {
+    "message": "Nincs kapcsolat"
+  },
+  "diagMismatch": {
+    "message": "Eltérő verziók"
+  },
+  "diagOk": {
+    "message": "Rendben"
+  },
+  "diagNone": {
+    "message": "Nincs"
+  },
+  "diagConnecting": {
+    "message": "Újracsatlakozás…"
+  },
+  "diagRetryCount": {
+    "message": "PiP-ablakok keresése (darabszám: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "A diagnosztikai adatok a vágólapra kerültek."
+  },
+  "diagCopyFailed": {
+    "message": "Sikertelen másolás. Ellenőrizd a vágólap-hozzáférést."
   }
 }

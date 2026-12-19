@@ -45,7 +45,8 @@
     "message": "Deckkraft $PCT$ %",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Sie können auch über dem Video scrollen · beim Durchklicken $HOLD$ + Scrollen",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Auch beim Durchklicken können Sie $HOLD$ gedrückt halten, um das Fenster zu verschieben, die Größe zu ändern oder die Deckkraft per Mausrad anzupassen.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Tastenkürzel-Konflikt: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Verbindung erneut prüfen"
   },
   "guideEngineNote": {
-    "message": "Die Engine wird in <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> installiert, läuft nur, solange in Chrome der Vollmodus geöffnet ist, und wird beendet, wenn Sie GhostPiP ausschalten. Zum Entfernen führen Sie <code>uninstall.bat</code> aus."
+    "message": "Die Engine wird in <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> installiert. Maushook und Timer sind nur bei aktivem PiP in Betrieb. Wenn Sie GhostPiP in der Erweiterung ausschalten, wird die Engine beendet. Zur Deinstallation führen Sie <code>uninstall.bat</code> aus."
   },
   "guideAvTitle": {
-    "message": "Wenn Ihr Virenschutz die Engine blockiert"
+    "message": "Bei einer Sicherheitswarnung"
   },
   "guideAvBody": {
-    "message": "Die Engine zeigt ein transparentes Fenster über anderen Fenstern an und leitet Mauseingaben weiter. Daher stufen manche Virenschutzprogramme (z. B. Avast <code>Win64:Evo-gen</code>) unsignierte Builds fälschlich als Bedrohung ein. Sie nutzt nie das Netzwerk und sammelt keine Dateien."
+    "message": "Die Engine legt eine transparente Ebene über andere Fenster und leitet Mauseingaben weiter. Sie arbeitet offline, greift nicht auf das Netzwerk zu und sammelt keine Dateien. Bei unsignierten Versionen können SmartScreen oder Virenscanner eine Warnung anzeigen."
   },
   "guideAv1": {
-    "message": "Stellen Sie <code>GhostPiP.Engine.exe</code> aus der Quarantäne Ihres Virenschutzes wieder her."
+    "message": "Prüfen Sie, ob der Download aus dem offiziellen GitHub-Release stammt. Vergleichen Sie den SHA-256-Hash von <code>GhostPiP.Engine.exe</code> mit dem Eintrag in <code>SHA256SUMS.txt</code> derselben Version."
   },
   "guideAv2": {
-    "message": "Fügen Sie den Ordner <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> zu den Ausnahmen Ihres Virenschutzes hinzu."
+    "message": "Bleibt die Warnung bestehen, lassen Sie die Datei vom Anbieter Ihrer Sicherheitssoftware prüfen oder nutzen Sie die PiP-Funktion Ihres Browsers ohne die Engine."
   },
   "guideAv3": {
-    "message": "Führen Sie <code>install.bat</code> erneut aus."
+    "message": "Führen Sie <code>install.bat</code> erst erneut aus, wenn der Hash übereinstimmt und die Sicherheitssoftware die Datei zulässt."
   },
   "guideControlsTitle": {
     "message": "Steuerung"
@@ -338,7 +342,8 @@
     "message": "$SEC$ Sek.",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Lautstärke $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Schließen"
+  },
+  "quickPresets": {
+    "message": "Schnellauswahl"
+  },
+  "presetGaming": {
+    "message": "Spiele"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Arbeit"
+  },
+  "presetStream": {
+    "message": "Stream"
+  },
+  "presetLecture": {
+    "message": "Kurs"
+  },
+  "presetHide": {
+    "message": "Kurz ausblenden"
+  },
+  "profilesTitle": {
+    "message": "App-Profile"
+  },
+  "profilesEnabled": {
+    "message": "Profile automatisch anwenden"
+  },
+  "profilesHint": {
+    "message": "Bei verbundener Engine richtet sich PiP nach der aktiven App. Nur selbst hinzugefügte Regeln werden gespeichert."
+  },
+  "profileProcessLabel": {
+    "message": "Name der ausführbaren Datei"
+  },
+  "profilePlaceholder": {
+    "message": "z. B. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Letzte App"
+  },
+  "profileAdd": {
+    "message": "Hinzufügen"
+  },
+  "profileFps": {
+    "message": "FPS (Umgekehrte Transparenz)"
+  },
+  "profileWork": {
+    "message": "Programmieren und Arbeiten"
+  },
+  "profileStream": {
+    "message": "Streaming und Chat"
+  },
+  "profileInvalid": {
+    "message": "Geben Sie den Namen der ausführbaren Datei ein (maximal 120 Zeichen)."
+  },
+  "profileDuplicate": {
+    "message": "Für diese App gibt es bereits eine Regel."
+  },
+  "profileUnavailable": {
+    "message": "Keine zuletzt verwendete App gefunden. Sie können den Dateinamen von Hand eingeben."
+  },
+  "itemRemove": {
+    "message": "$NAME$ entfernen",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD-Schutzbereiche"
+  },
+  "zonesHint": {
+    "message": "Ziehen Sie mit der Maus, um einen Bereich zu zeichnen. Klicken Sie darauf, um ihn zu entfernen. Im Modus „In andere Ecke verschieben“ meidet die Engine diese Bereiche."
+  },
+  "zoneProtected": {
+    "message": "Geschützter Bereich"
+  },
+  "zoneLeft": {
+    "message": "Minikarte unten links"
+  },
+  "zoneRight": {
+    "message": "Minikarte unten rechts"
+  },
+  "zoneBar": {
+    "message": "Aktionsleiste unten"
+  },
+  "zoneClear": {
+    "message": "Alle löschen"
+  },
+  "zoneFull": {
+    "message": "Sie können bis zu 8 Bereiche schützen."
+  },
+  "zoneDuplicate": {
+    "message": "Dieser Bereich ist bereits geschützt."
+  },
+  "zoneName": {
+    "message": "Bereich $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Breite und Höhe müssen jeweils mindestens 2 % betragen."
+  },
+  "warnForbidden": {
+    "message": "Zugriff auf die Engine verweigert. Die ID der Erweiterung stimmt nicht mit der registrierten ID überein. Installieren Sie die Engine für diese Erweiterung neu."
+  },
+  "diagTitle": {
+    "message": "Diagnose für Engine und PiP"
+  },
+  "diagEngine": {
+    "message": "Engine"
+  },
+  "diagProtocol": {
+    "message": "Protokoll"
+  },
+  "diagBindings": {
+    "message": "Verknüpfte PiP-Fenster"
+  },
+  "diagHotkeys": {
+    "message": "Globale Tastenkürzel"
+  },
+  "diagProfile": {
+    "message": "Aktives Profil"
+  },
+  "diagReconnect": {
+    "message": "Neu verbinden"
+  },
+  "diagRebind": {
+    "message": "Fenster erneut suchen"
+  },
+  "diagCopy": {
+    "message": "Diagnosedaten kopieren"
+  },
+  "diagPrivacy": {
+    "message": "Die Kopie enthält keine App-Namen, URLs, Untertitel oder Chatinhalte."
+  },
+  "diagUnknown": {
+    "message": "Nicht verfügbar"
+  },
+  "diagDenied": {
+    "message": "Zugriff verweigert"
+  },
+  "diagOffline": {
+    "message": "Getrennt"
+  },
+  "diagMismatch": {
+    "message": "Versionskonflikt"
+  },
+  "diagOk": {
+    "message": "In Ordnung"
+  },
+  "diagNone": {
+    "message": "Keins"
+  },
+  "diagConnecting": {
+    "message": "Verbindung wird wiederhergestellt…"
+  },
+  "diagRetryCount": {
+    "message": "Suche nach PiP-Fenstern (Anzahl: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnosedaten kopiert."
+  },
+  "diagCopyFailed": {
+    "message": "Kopieren fehlgeschlagen. Prüfen Sie den Zugriff auf die Zwischenablage."
   }
 }

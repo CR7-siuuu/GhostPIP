@@ -45,7 +45,8 @@
     "message": "Uangavu $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Unaweza pia kusogeza gurudumu juu ya video · wakati wa kubofya kupitia tumia $HOLD$ + gurudumu",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Hata wakati wa kubofya kupitia, shikilia $HOLD$ ili kusogeza, kubadilisha ukubwa au kubadilisha uangavu kwa gurudumu la kipanya.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Mgongano wa mkato: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Kagua muunganisho tena"
   },
   "guideEngineNote": {
-    "message": "Injini husakinishwa kwenye <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, huendeshwa tu wakati Chrome ina Hali kamili wazi, na hufungwa unapozima GhostPiP. Ili kuiondoa, endesha <code>uninstall.bat</code>."
+    "message": "Injini husakinishwa kwenye <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Kinasa matukio ya kipanya na kipima muda hufanya kazi tu wakati PiP inatumika. Ukizima GhostPiP kwenye kiendelezi, injini hufungwa. Ili kuiondoa, endesha <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Kingavirusi chako kikizuia injini"
+    "message": "Ukiona onyo la usalama"
   },
   "guideAvBody": {
-    "message": "Injini huonyesha dirisha angavu juu ya madirisha mengine na kupitisha ingizo la kipanya, kwa hivyo baadhi ya programu za kingavirusi (k.m. Avast <code>Win64:Evo-gen</code>) zinaweza kutia alama matoleo yasiyotiwa saini kimakosa. Haitumii mtandao wala kukusanya faili kamwe."
+    "message": "Injini huonyesha safu angavu juu ya madirisha mengine na kupitisha amri za kipanya. Hufanya kazi kwenye kompyuta yako bila kuunganisha kwenye mtandao wala kukusanya faili. SmartScreen au programu ya kingavirusi inaweza kuonya kuhusu matoleo yasiyo na sahihi ya dijitali."
   },
   "guideAv1": {
-    "message": "Rejesha <code>GhostPiP.Engine.exe</code> kutoka karantini ya kingavirusi chako."
+    "message": "Hakikisha umepakua toleo rasmi kutoka GitHub. Linganisha thamani ya SHA-256 ya <code>GhostPiP.Engine.exe</code> na thamani iliyo kwenye <code>SHA256SUMS.txt</code> ya toleo hilo."
   },
   "guideAv2": {
-    "message": "Ongeza folda ya <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> kwenye vighairi vya kingavirusi chako."
+    "message": "Onyo likiendelea, omba mtoa huduma wa programu yako ya usalama achunguze faili au utumie PiP iliyojengewa ndani ya kivinjari bila kusakinisha injini."
   },
   "guideAv3": {
-    "message": "Endesha <code>install.bat</code> tena."
+    "message": "Endesha <code>install.bat</code> tena ikiwa tu thamani hizo zinalingana na programu ya usalama imeruhusu faili kuendeshwa."
   },
   "guideControlsTitle": {
     "message": "Vidhibiti"
@@ -338,7 +342,8 @@
     "message": "Sek $SEC$",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Sauti $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Funga"
+  },
+  "quickPresets": {
+    "message": "Mipangilio ya haraka"
+  },
+  "presetGaming": {
+    "message": "Michezo"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Kazi"
+  },
+  "presetStream": {
+    "message": "Moja kwa moja"
+  },
+  "presetLecture": {
+    "message": "Somo"
+  },
+  "presetHide": {
+    "message": "Ficha kwa muda"
+  },
+  "profilesTitle": {
+    "message": "Wasifu wa programu"
+  },
+  "profilesEnabled": {
+    "message": "Tumia wasifu kiotomatiki"
+  },
+  "profilesHint": {
+    "message": "Injini ikiunganishwa, PiP hubadilika kulingana na programu unayotumia. Kanuni unazoongeza tu ndizo huhifadhiwa."
+  },
+  "profileProcessLabel": {
+    "message": "Jina la faili linalotekelezeka"
+  },
+  "profilePlaceholder": {
+    "message": "Mfano: League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Programu ya mwisho"
+  },
+  "profileAdd": {
+    "message": "Ongeza"
+  },
+  "profileFps": {
+    "message": "FPS (Uwazi wa Kinyume)"
+  },
+  "profileWork": {
+    "message": "Uandishi wa msimbo na kazi"
+  },
+  "profileStream": {
+    "message": "Utiririshaji na gumzo"
+  },
+  "profileInvalid": {
+    "message": "Weka jina la faili linalotekelezeka lisilozidi herufi 120."
+  },
+  "profileDuplicate": {
+    "message": "Programu hii tayari ina kanuni."
+  },
+  "profileUnavailable": {
+    "message": "Hakuna programu iliyotumika hivi karibuni iliyopatikana. Unaweza kuandika jina la faili mwenyewe."
+  },
+  "itemRemove": {
+    "message": "Ondoa $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Maeneo salama ya HUD"
+  },
+  "zonesHint": {
+    "message": "Buruta ili kuchora eneo. Libofye ili kuliondoa. Katika hali ya “Hamia pembe nyingine”, injini huepuka maeneo haya."
+  },
+  "zoneProtected": {
+    "message": "Eneo lililolindwa"
+  },
+  "zoneLeft": {
+    "message": "Ramani ndogo chini kushoto"
+  },
+  "zoneRight": {
+    "message": "Ramani ndogo chini kulia"
+  },
+  "zoneBar": {
+    "message": "Upau wa ujuzi chini"
+  },
+  "zoneClear": {
+    "message": "Futa yote"
+  },
+  "zoneFull": {
+    "message": "Unaweza kulinda hadi maeneo 8."
+  },
+  "zoneDuplicate": {
+    "message": "Eneo hili tayari limelindwa."
+  },
+  "zoneName": {
+    "message": "Eneo la $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Chora eneo lenye upana wa angalau 2% na kimo cha angalau 2%."
+  },
+  "warnForbidden": {
+    "message": "Huruhusiwi kufikia injini. Kitambulisho cha kiendelezi hakilingani na kilichosajiliwa kwenye injini. Sakinisha tena injini ya kiendelezi hiki."
+  },
+  "diagTitle": {
+    "message": "Uchunguzi wa injini na PiP"
+  },
+  "diagEngine": {
+    "message": "Injini"
+  },
+  "diagProtocol": {
+    "message": "Itifaki"
+  },
+  "diagBindings": {
+    "message": "Madirisha ya PiP yaliyounganishwa"
+  },
+  "diagHotkeys": {
+    "message": "Njia za mkato za mfumo mzima"
+  },
+  "diagProfile": {
+    "message": "Wasifu unaotumika"
+  },
+  "diagReconnect": {
+    "message": "Unganisha tena"
+  },
+  "diagRebind": {
+    "message": "Tafuta madirisha tena"
+  },
+  "diagCopy": {
+    "message": "Nakili taarifa za uchunguzi"
+  },
+  "diagPrivacy": {
+    "message": "Nakala haina majina ya programu, anwani za URL, manukuu au ujumbe wa gumzo."
+  },
+  "diagUnknown": {
+    "message": "Haipatikani"
+  },
+  "diagDenied": {
+    "message": "Ufikiaji umekataliwa"
+  },
+  "diagOffline": {
+    "message": "Haijaunganishwa"
+  },
+  "diagMismatch": {
+    "message": "Matoleo hayalingani"
+  },
+  "diagOk": {
+    "message": "Sawa"
+  },
+  "diagNone": {
+    "message": "Hakuna"
+  },
+  "diagConnecting": {
+    "message": "Inaunganisha tena…"
+  },
+  "diagRetryCount": {
+    "message": "Inatafuta madirisha $COUNT$ ya PiP.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Taarifa za uchunguzi zimenakiliwa."
+  },
+  "diagCopyFailed": {
+    "message": "Imeshindikana kunakili. Angalia ruhusa ya kufikia ubao wa kunakili."
   }
 }

@@ -45,7 +45,8 @@
     "message": "Opacidade $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Também pode deslocar a roda sobre o vídeo · com clique através ativo, use $HOLD$ + roda",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Mesmo com o clique através ativo, mantenha premido $HOLD$ para mover, redimensionar ou ajustar a opacidade com a roda do rato.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Conflito de atalhos: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Verificar ligação novamente"
   },
   "guideEngineNote": {
-    "message": "O motor é instalado em <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, só é executado enquanto o Chrome tiver o modo completo aberto e termina quando desativa o GhostPiP. Para o remover, execute <code>uninstall.bat</code>."
+    "message": "O motor é instalado em <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. A interceção de eventos do rato e o temporizador só funcionam com o PiP ativo. Ao desativar o GhostPiP na extensão, o motor encerra. Para o desinstalar, execute <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Se o antivírus bloquear o motor"
+    "message": "Se surgir um aviso de segurança"
   },
   "guideAvBody": {
-    "message": "O motor mostra uma janela transparente sobre outras janelas e reencaminha a entrada do rato, por isso alguns antivírus (p. ex., Avast <code>Win64:Evo-gen</code>) podem assinalar por engano compilações não assinadas. Nunca utiliza a rede nem recolhe ficheiros."
+    "message": "O motor sobrepõe uma camada transparente a outras janelas e reencaminha os comandos do rato. Funciona offline, sem aceder à rede nem recolher ficheiros. O SmartScreen ou o antivírus pode apresentar um aviso em versões sem assinatura digital."
   },
   "guideAv1": {
-    "message": "Restaure <code>GhostPiP.Engine.exe</code> da quarentena do antivírus."
+    "message": "Confirme que transferiu a versão oficial do GitHub. Compare o valor SHA-256 de <code>GhostPiP.Engine.exe</code> com o indicado em <code>SHA256SUMS.txt</code> para essa versão."
   },
   "guideAv2": {
-    "message": "Adicione a pasta <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> às exclusões do antivírus."
+    "message": "Se o aviso persistir, peça ao fornecedor do software de segurança que analise o ficheiro ou utilize o PiP do navegador sem instalar o motor."
   },
   "guideAv3": {
-    "message": "Execute <code>install.bat</code> novamente."
+    "message": "Volte a executar <code>install.bat</code> apenas se os valores coincidirem e o software de segurança permitir a execução do ficheiro."
   },
   "guideControlsTitle": {
     "message": "Controlos"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volume $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Fechar"
+  },
+  "quickPresets": {
+    "message": "Predefinições rápidas"
+  },
+  "presetGaming": {
+    "message": "Jogos"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Trabalho"
+  },
+  "presetStream": {
+    "message": "Direto"
+  },
+  "presetLecture": {
+    "message": "Aula"
+  },
+  "presetHide": {
+    "message": "Ocultar temporariamente"
+  },
+  "profilesTitle": {
+    "message": "Perfis por aplicação"
+  },
+  "profilesEnabled": {
+    "message": "Aplicar perfis automaticamente"
+  },
+  "profilesHint": {
+    "message": "Com o motor ligado, o PiP adapta-se à aplicação ativa. Só são guardadas as regras que adicionar."
+  },
+  "profileProcessLabel": {
+    "message": "Nome do ficheiro executável"
+  },
+  "profilePlaceholder": {
+    "message": "Ex.: League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "App recente"
+  },
+  "profileAdd": {
+    "message": "Adicionar"
+  },
+  "profileFps": {
+    "message": "FPS (Transparência inversa)"
+  },
+  "profileWork": {
+    "message": "Programação e trabalho"
+  },
+  "profileStream": {
+    "message": "Transmissão e conversa"
+  },
+  "profileInvalid": {
+    "message": "Introduza o nome do executável (até 120 carateres)."
+  },
+  "profileDuplicate": {
+    "message": "Já existe uma regra para esta aplicação."
+  },
+  "profileUnavailable": {
+    "message": "Não foi encontrada nenhuma aplicação recente. Pode introduzir o nome do executável manualmente."
+  },
+  "itemRemove": {
+    "message": "Remover $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Áreas protegidas do HUD"
+  },
+  "zonesHint": {
+    "message": "Arraste para desenhar uma área. Clique nela para a remover. No modo «Mover para outro canto», o motor evita estas áreas."
+  },
+  "zoneProtected": {
+    "message": "Área protegida"
+  },
+  "zoneLeft": {
+    "message": "Minimapa inferior esquerdo"
+  },
+  "zoneRight": {
+    "message": "Minimapa inferior direito"
+  },
+  "zoneBar": {
+    "message": "Barra de competências em baixo"
+  },
+  "zoneClear": {
+    "message": "Limpar tudo"
+  },
+  "zoneFull": {
+    "message": "Pode proteger até 8 áreas."
+  },
+  "zoneDuplicate": {
+    "message": "Esta área já está protegida."
+  },
+  "zoneName": {
+    "message": "Área $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Desenhe uma área com, pelo menos, 2% de largura e 2% de altura."
+  },
+  "warnForbidden": {
+    "message": "Acesso ao motor negado. O ID da extensão não corresponde ao registado no motor. Reinstale o motor para esta extensão."
+  },
+  "diagTitle": {
+    "message": "Diagnóstico do motor e do PiP"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protocolo"
+  },
+  "diagBindings": {
+    "message": "Janelas PiP associadas"
+  },
+  "diagHotkeys": {
+    "message": "Atalhos globais"
+  },
+  "diagProfile": {
+    "message": "Perfil ativo"
+  },
+  "diagReconnect": {
+    "message": "Voltar a ligar"
+  },
+  "diagRebind": {
+    "message": "Procurar janelas novamente"
+  },
+  "diagCopy": {
+    "message": "Copiar diagnóstico"
+  },
+  "diagPrivacy": {
+    "message": "A cópia não inclui nomes de aplicações, URL, legendas nem mensagens da conversa."
+  },
+  "diagUnknown": {
+    "message": "Indisponível"
+  },
+  "diagDenied": {
+    "message": "Acesso negado"
+  },
+  "diagOffline": {
+    "message": "Desligado"
+  },
+  "diagMismatch": {
+    "message": "Versões diferentes"
+  },
+  "diagOk": {
+    "message": "Normal"
+  },
+  "diagNone": {
+    "message": "Nenhum"
+  },
+  "diagConnecting": {
+    "message": "A restabelecer a ligação…"
+  },
+  "diagRetryCount": {
+    "message": "A procurar janelas PiP (total: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnóstico copiado."
+  },
+  "diagCopyFailed": {
+    "message": "Não foi possível copiar. Verifique o acesso à área de transferência."
   }
 }

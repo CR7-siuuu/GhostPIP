@@ -45,7 +45,8 @@
     "message": "Necaurredzamība $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Varat arī ritināt virs video · klikšķu caurlaidības laikā izmantojiet $HOLD$ + ritināšanu",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Arī klikšķu caurlaidības laikā turiet $HOLD$, lai pārvietotu, mainītu izmēru vai ar ritenīti mainītu necaurredzamību.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Īsinājumtaustiņu konflikts: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Vēlreiz pārbaudīt savienojumu"
   },
   "guideEngineNote": {
-    "message": "Dzinējs tiek instalēts mapē <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, darbojas tikai tad, kad pārlūkā Chrome ir atvērts pilnais režīms, un beidz darbu, kad izslēdzat GhostPiP. Lai to noņemtu, palaidiet <code>uninstall.bat</code>."
+    "message": "Dzinējs tiek instalēts mapē <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Peles notikumu pārtveršana un taimeris darbojas tikai tad, kad PiP ir aktīvs. Izslēdzot GhostPiP paplašinājumā, dzinējs tiek aizvērts. Lai to atinstalētu, palaidiet <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Ja antivīruss bloķē dzinēju"
+    "message": "Ja parādās drošības brīdinājums"
   },
   "guideAvBody": {
-    "message": "Dzinējs rāda caurspīdīgu logu virs citiem logiem un pārsūta peles ievadi, tāpēc daži antivīrusi (piem., Avast <code>Win64:Evo-gen</code>) var kļūdaini atzīmēt neparakstītas versijas. Tas nekad neizmanto tīklu un nevāc failus."
+    "message": "Dzinējs virs citiem logiem rāda caurspīdīgu slāni un pārsūta peles ievadi. Tas darbojas lokāli bezsaistē, nepiekļūst tīklam un nevāc failus. SmartScreen vai pretvīrusu programma var brīdināt par neparakstītām versijām."
   },
   "guideAv1": {
-    "message": "Atjaunojiet <code>GhostPiP.Engine.exe</code> no antivīrusa karantīnas."
+    "message": "Pārliecinieties, ka lejupielādējāt oficiālo versiju no GitHub. Salīdziniet faila <code>GhostPiP.Engine.exe</code> SHA-256 jaucējvērtību ar tās pašas versijas failā <code>SHA256SUMS.txt</code> norādīto vērtību."
   },
   "guideAv2": {
-    "message": "Pievienojiet mapi <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> antivīrusa izņēmumiem."
+    "message": "Ja brīdinājums nepazūd, lūdziet drošības programmas piegādātājam analizēt failu vai izmantojiet pārlūka iebūvēto PiP bez dzinēja instalēšanas."
   },
   "guideAv3": {
-    "message": "Vēlreiz palaidiet <code>install.bat</code>."
+    "message": "Atkārtoti palaidiet <code>install.bat</code> tikai tad, ja vērtības sakrīt un drošības programma atļauj faila izpildi."
   },
   "guideControlsTitle": {
     "message": "Vadība"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Skaļums $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Aizvērt"
+  },
+  "quickPresets": {
+    "message": "Ātrie iestatījumi"
+  },
+  "presetGaming": {
+    "message": "Spēles"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Darbs"
+  },
+  "presetStream": {
+    "message": "Tiešraide"
+  },
+  "presetLecture": {
+    "message": "Lekcija"
+  },
+  "presetHide": {
+    "message": "Īslaicīgi paslēpt"
+  },
+  "profilesTitle": {
+    "message": "Lietotņu profili"
+  },
+  "profilesEnabled": {
+    "message": "Lietot profilus automātiski"
+  },
+  "profilesHint": {
+    "message": "Kad dzinējs ir pievienots, PiP pielāgojas aktīvajai lietotnei. Tiek saglabātas tikai jūsu pievienotās kārtulas."
+  },
+  "profileProcessLabel": {
+    "message": "Izpildāmā faila nosaukums"
+  },
+  "profilePlaceholder": {
+    "message": "Piem., League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Pēdējā lietotne"
+  },
+  "profileAdd": {
+    "message": "Pievienot"
+  },
+  "profileFps": {
+    "message": "FPS (Apgrieztā caurspīdība)"
+  },
+  "profileWork": {
+    "message": "Programmēšana un darbs"
+  },
+  "profileStream": {
+    "message": "Straumēšana un tērzēšana"
+  },
+  "profileInvalid": {
+    "message": "Ievadiet izpildāmā faila nosaukumu (līdz 120 rakstzīmēm)."
+  },
+  "profileDuplicate": {
+    "message": "Šai lietotnei jau ir kārtula."
+  },
+  "profileUnavailable": {
+    "message": "Nesen izmantota lietotne nav atrasta. Faila nosaukumu varat ievadīt manuāli."
+  },
+  "itemRemove": {
+    "message": "Noņemt $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Aizsargātie HUD apgabali"
+  },
+  "zonesHint": {
+    "message": "Velciet, lai iezīmētu apgabalu. Noklikšķiniet uz tā, lai to noņemtu. Režīmā “Pārvietot uz citu stūri” dzinējs izvairās no šiem apgabaliem."
+  },
+  "zoneProtected": {
+    "message": "Aizsargāts apgabals"
+  },
+  "zoneLeft": {
+    "message": "Minikarte apakšā pa kreisi"
+  },
+  "zoneRight": {
+    "message": "Minikarte apakšā pa labi"
+  },
+  "zoneBar": {
+    "message": "Prasmju josla apakšā"
+  },
+  "zoneClear": {
+    "message": "Notīrīt visu"
+  },
+  "zoneFull": {
+    "message": "Var aizsargāt līdz 8 apgabaliem."
+  },
+  "zoneDuplicate": {
+    "message": "Šis apgabals jau ir aizsargāts."
+  },
+  "zoneName": {
+    "message": "Apgabals Nr. $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Iezīmējiet apgabalu, kura platums un augstums katrs ir vismaz 2 %."
+  },
+  "warnForbidden": {
+    "message": "Piekļuve dzinējam liegta. Paplašinājuma ID neatbilst dzinējā reģistrētajam ID. Atkārtoti instalējiet šim paplašinājumam paredzēto dzinēju."
+  },
+  "diagTitle": {
+    "message": "Dzinēja un PiP diagnostika"
+  },
+  "diagEngine": {
+    "message": "Dzinējs"
+  },
+  "diagProtocol": {
+    "message": "Protokols"
+  },
+  "diagBindings": {
+    "message": "Saistītie PiP logi"
+  },
+  "diagHotkeys": {
+    "message": "Globālie īsinājumtaustiņi"
+  },
+  "diagProfile": {
+    "message": "Aktīvais profils"
+  },
+  "diagReconnect": {
+    "message": "Savienot vēlreiz"
+  },
+  "diagRebind": {
+    "message": "Vēlreiz meklēt logus"
+  },
+  "diagCopy": {
+    "message": "Kopēt diagnostikas datus"
+  },
+  "diagPrivacy": {
+    "message": "Kopijā netiek iekļauti lietotņu nosaukumi, vietrāži URL, subtitri un tērzēšanas saturs."
+  },
+  "diagUnknown": {
+    "message": "Nav pieejams"
+  },
+  "diagDenied": {
+    "message": "Piekļuve liegta"
+  },
+  "diagOffline": {
+    "message": "Atvienots"
+  },
+  "diagMismatch": {
+    "message": "Versijas nesakrīt"
+  },
+  "diagOk": {
+    "message": "Darbojas"
+  },
+  "diagNone": {
+    "message": "Nav"
+  },
+  "diagConnecting": {
+    "message": "Atjauno savienojumu…"
+  },
+  "diagRetryCount": {
+    "message": "Meklē PiP logus (skaits: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostikas dati nokopēti."
+  },
+  "diagCopyFailed": {
+    "message": "Neizdevās kopēt. Pārbaudiet piekļuvi starpliktuvei."
   }
 }

@@ -8,6 +8,9 @@ vm.runInNewContext(fs.readFileSync(new URL("../../extension/shared/settings.js",
 const {
   CORNERS,
   DEFAULTS,
+  PRESETS,
+  applyPreset,
+  detectPreset,
   HOLD_KEYS,
   PEEK_KEYS,
   HOLD_MATCH,
@@ -26,6 +29,85 @@ const {
   bindPeekAndShortcuts,
 } = sandbox.GhostPiPSettings;
 const plain = (v) => JSON.parse(JSON.stringify(v));
+
+test("the five presets patch only their own fields and round-trip through detection", () => {
+  const original = merge({
+    enabled: false, allSites: false, media: { seekSec: 10 }, hotkeys: { hold: "Shift" },
+    dodge: { home: "TL", safeZones: [{ id: "z", x: 0, y: 0.3, w: 0.2, h: 0.3 }] },
+    autoProfiles: { rules: [{ id: "r", process: "demo", preset: "hide" }] },
+    peek: { key: "Mouse5", idleOpacity: 0.2, activeOpacity: 1 },
+  });
+  const before = plain(original);
+  const presets = {
+    gaming: { clickThrough: true, opacity: 0.55, dodge: { enabled: true, style: "move" }, peek: { enabled: false } },
+    fps: { clickThrough: true, opacity: 0.7, dodge: { enabled: false }, peek: { enabled: true, idleOpacity: 0, activeOpacity: 0.8 } },
+    work: { clickThrough: false, opacity: 0.75, dodge: { enabled: true, style: "fade" }, peek: { enabled: false } },
+    stream: { clickThrough: false, opacity: 0.9, showChat: true, dodge: { enabled: true, style: "move" }, peek: { enabled: false } },
+    lecture: { clickThrough: false, opacity: 1, showChat: false, dodge: { enabled: false }, peek: { enabled: false } },
+  };
+  assert.deepEqual(plain(PRESETS), presets);
+  for (const [id, fields] of Object.entries(presets)) {
+    const after = applyPreset(original, id);
+    assert.deepEqual(plain(after), {
+      ...before, ...fields, dodge: { ...before.dodge, ...fields.dodge }, peek: { ...before.peek, ...fields.peek },
+    });
+    assert.equal(detectPreset(after), id);
+    assert.equal(detectPreset({ ...after, opacity: 0.37 }), null);
+  }
+  assert.equal(detectPreset(DEFAULTS), null);
+  assert.equal(detectPreset({ ...applyPreset(original, "stream"), showChat: false }), null);
+  assert.deepEqual(plain(applyPreset(original, "constructor")), before);
+  assert.deepEqual(plain(original), before);
+});
+
+test("auto profiles accept only unique executable names and valid presets, stripping paths and extra fields", () => {
+  const rules = [
+    { id: "r1", process: " C:\\Games\\Demo\x00 App.EXE ", preset: "gaming", other: 1 },
+    { id: "r2", process: "Demo APP", preset: "work" },
+    { id: "r1", process: "second", preset: "fps" },
+    { id: "r3", process: "editor", preset: "hide" },
+    { id: "bad", process: "bogus", preset: "constructor" },
+    { id: "bad", process: ".exe", preset: "gaming" },
+    { id: "bad", process: "x".repeat(121), preset: "gaming" },
+    { id: "bad", process: " / \t ", preset: "lecture" }, null, {}, 0,
+  ];
+  const s = merge({ autoProfiles: { enabled: "no", rules, extra: true } });
+  assert.deepEqual(plain(s.autoProfiles), { enabled: true, rules: [
+    { id: "r1", process: "demo app.exe", preset: "gaming" },
+    { id: "r3", process: "editor", preset: "hide" },
+  ] });
+  assert.deepEqual(plain(patch(s, { autoProfiles: { enabled: false } }).settings.autoProfiles),
+    { ...plain(s.autoProfiles), enabled: false });
+  assert.equal(patch(s, { autoProfiles: { rules: {} } }).ok, false);
+  assert.deepEqual(plain(patch(DEFAULTS, { autoProfiles: { rules } }).settings.autoProfiles), plain(s.autoProfiles));
+  rules[0].process = "mutated";
+  assert.equal(s.autoProfiles.rules[0].process, "demo app.exe");
+});
+
+test("safe zones reject bad geometry, clamp far edges and keep unique, independent records", () => {
+  const z = { id: "z", x: 0.75, y: 1, w: 0.5, h: 0.1, other: true };
+  const safeZones = [null, {}, ...[ { w: NaN }, { h: 0.019 }, { w: 1.01 }, { x: -1 }, { x: 1.1 },
+    { y: Infinity }, { y: "0" }, { id: 3 } ].map((fields) => ({ ...z, ...fields })), z, z];
+  const expected = [{ id: "z", x: 0.75, y: 0.98, w: 0.25, h: 0.02 }];
+  const s = merge({ dodge: { safeZones } });
+  assert.deepEqual(plain(s.dodge.safeZones), expected);
+  assert.deepEqual(plain(patch(DEFAULTS, { dodge: { safeZones } }).settings.dodge.safeZones), expected);
+  assert.equal(patch(s, { dodge: { safeZones: false } }).ok, false);
+  z.x = 0;
+  assert.deepEqual(plain(patch(s, { dodge: { enabled: false } }).settings.dodge.safeZones), expected);
+});
+
+test("merge and patch cap valid entries at 20 profiles and 8 zones, and accept empty arrays to clear", () => {
+  const data = {
+    autoProfiles: { rules: Array.from({ length: 25 }, (_, i) => ({ id: String(i), process: "app" + i, preset: "work" })) },
+    dodge: { safeZones: Array.from({ length: 10 }, (_, i) => ({ id: String(i), x: i / 10, y: 0, w: 0.02, h: 1 })) },
+  };
+  for (const s of [merge(data), patch(DEFAULTS, data).settings]) {
+    assert.equal(s.autoProfiles.rules.length, 20);
+    assert.equal(s.dodge.safeZones.length, 8);
+    assert.deepEqual(plain(patch(s, { autoProfiles: { rules: [] }, dodge: { safeZones: [] } }).settings), plain(DEFAULTS));
+  }
+});
 
 test("missing or garbage storage yields defaults", () => {
   assert.deepEqual(plain(merge(undefined)), plain(DEFAULTS));

@@ -246,22 +246,22 @@
     "message": "कनेक्शन फिर से जांचें"
   },
   "guideEngineNote": {
-    "message": "इंजन <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> में इंस्टॉल होता है, सिर्फ़ तब चलता है जब Chrome में फ़ुल मोड खुला हो, और GhostPiP बंद करने पर बंद हो जाता है। इसे हटाने के लिए <code>uninstall.bat</code> चलाएं।"
+    "message": "इंजन <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> में इंस्टॉल होता है। माउस हुक और टाइमर सिर्फ़ तब काम करते हैं जब PiP चालू हो। एक्सटेंशन में GhostPiP बंद करने पर इंजन भी बंद हो जाता है। इसे अनइंस्टॉल करने के लिए <code>uninstall.bat</code> चलाएँ।"
   },
   "guideAvTitle": {
-    "message": "अगर आपका एंटीवायरस इंजन को ब्लॉक करे"
+    "message": "सुरक्षा चेतावनी मिलने पर क्या करें"
   },
   "guideAvBody": {
-    "message": "इंजन दूसरी विंडो के ऊपर एक पारदर्शी विंडो दिखाता है और माउस इनपुट आगे भेजता है, इसलिए कुछ एंटीवायरस (जैसे Avast <code>Win64:Evo-gen</code>) बिना साइन किए गए बिल्ड को गलती से फ़्लैग कर सकते हैं। यह कभी नेटवर्क का इस्तेमाल नहीं करता और न ही फ़ाइलें इकट्ठा करता है।"
+    "message": "इंजन दूसरी विंडो के ऊपर पारदर्शी परत दिखाता है और माउस इनपुट आगे भेजता है। यह ऑफ़लाइन काम करता है, नेटवर्क से नहीं जुड़ता और फ़ाइलें इकट्ठी नहीं करता। बिना डिजिटल हस्ताक्षर वाले वर्शन पर SmartScreen या एंटीवायरस चेतावनी दिखा सकता है।"
   },
   "guideAv1": {
-    "message": "एंटीवायरस क्वारंटीन से <code>GhostPiP.Engine.exe</code> को रीस्टोर करें।"
+    "message": "पक्का करें कि आपने GitHub से आधिकारिक रिलीज़ डाउनलोड की है। <code>GhostPiP.Engine.exe</code> के SHA-256 हैश का मिलान उसी रिलीज़ की <code>SHA256SUMS.txt</code> फ़ाइल में दिए गए मान से करें।"
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> फ़ोल्डर को एंटीवायरस के अपवादों में जोड़ें।"
+    "message": "अगर चेतावनी बार-बार मिले, तो सुरक्षा सॉफ़्टवेयर देने वाली कंपनी से फ़ाइल की जाँच कराएँ या इंजन इंस्टॉल किए बिना ब्राउज़र के अपने PiP मोड का इस्तेमाल करें।"
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> फिर से चलाएं।"
+    "message": "<code>install.bat</code> फिर से तभी चलाएँ जब हैश मेल खाता हो और सुरक्षा सॉफ़्टवेयर फ़ाइल चलाने की अनुमति देता हो।"
   },
   "guideControlsTitle": {
     "message": "कंट्रोल"
@@ -342,7 +342,8 @@
     "message": "$SEC$ से॰",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "वॉल्यूम $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "बंद करें"
+  },
+  "quickPresets": {
+    "message": "त्वरित प्रीसेट"
+  },
+  "presetGaming": {
+    "message": "गेम"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "काम"
+  },
+  "presetStream": {
+    "message": "लाइव"
+  },
+  "presetLecture": {
+    "message": "कक्षा"
+  },
+  "presetHide": {
+    "message": "कुछ देर के लिए छिपाएँ"
+  },
+  "profilesTitle": {
+    "message": "ऐप के अनुसार प्रोफ़ाइल"
+  },
+  "profilesEnabled": {
+    "message": "प्रोफ़ाइल अपने आप लागू करें"
+  },
+  "profilesHint": {
+    "message": "इंजन कनेक्ट होने पर PiP की सेटिंग उस ऐप के अनुसार बदलती है जिसका आप इस्तेमाल कर रहे हैं। सिर्फ़ आपके जोड़े हुए नियम सेव होते हैं।"
+  },
+  "profileProcessLabel": {
+    "message": "एक्ज़ीक्यूटेबल फ़ाइल का नाम"
+  },
+  "profilePlaceholder": {
+    "message": "जैसे, League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "हाल का ऐप"
+  },
+  "profileAdd": {
+    "message": "जोड़ें"
+  },
+  "profileFps": {
+    "message": "FPS (रिवर्स पारदर्शिता)"
+  },
+  "profileWork": {
+    "message": "कोडिंग और काम"
+  },
+  "profileStream": {
+    "message": "स्ट्रीमिंग और चैट"
+  },
+  "profileInvalid": {
+    "message": "एक्ज़ीक्यूटेबल फ़ाइल का नाम डालें। नाम 120 अक्षरों से ज़्यादा लंबा न हो।"
+  },
+  "profileDuplicate": {
+    "message": "इस ऐप के लिए पहले से एक नियम है।"
+  },
+  "profileUnavailable": {
+    "message": "हाल में इस्तेमाल किया गया कोई ऐप नहीं मिला। आप फ़ाइल का नाम खुद डाल सकते हैं।"
+  },
+  "itemRemove": {
+    "message": "$NAME$ हटाएँ",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD के सुरक्षित क्षेत्र"
+  },
+  "zonesHint": {
+    "message": "क्षेत्र बनाने के लिए माउस खींचें। उसे हटाने के लिए उस पर क्लिक करें। “दूसरे कोने में जाएं” मोड में इंजन इन क्षेत्रों को खाली रखता है।"
+  },
+  "zoneProtected": {
+    "message": "सुरक्षित क्षेत्र"
+  },
+  "zoneLeft": {
+    "message": "नीचे बाईं ओर छोटा मैप"
+  },
+  "zoneRight": {
+    "message": "नीचे दाईं ओर छोटा मैप"
+  },
+  "zoneBar": {
+    "message": "नीचे स्किल बार"
+  },
+  "zoneClear": {
+    "message": "सभी हटाएँ"
+  },
+  "zoneFull": {
+    "message": "आप ज़्यादा से ज़्यादा 8 क्षेत्र सुरक्षित रख सकते हैं।"
+  },
+  "zoneDuplicate": {
+    "message": "यह क्षेत्र पहले से सुरक्षित है।"
+  },
+  "zoneName": {
+    "message": "क्षेत्र $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "ऐसा क्षेत्र बनाएँ जिसकी चौड़ाई और ऊँचाई दोनों कम से कम 2% हों।"
+  },
+  "warnForbidden": {
+    "message": "इंजन का ऐक्सेस नहीं मिला। एक्सटेंशन का आईडी इंजन में रजिस्टर किए गए आईडी से मेल नहीं खाता। इस एक्सटेंशन के लिए इंजन फिर से इंस्टॉल करें।"
+  },
+  "diagTitle": {
+    "message": "इंजन और PiP की जाँच"
+  },
+  "diagEngine": {
+    "message": "इंजन"
+  },
+  "diagProtocol": {
+    "message": "प्रोटोकॉल"
+  },
+  "diagBindings": {
+    "message": "जुड़ी हुई PiP विंडो"
+  },
+  "diagHotkeys": {
+    "message": "पूरे सिस्टम के शॉर्टकट"
+  },
+  "diagProfile": {
+    "message": "सक्रिय प्रोफ़ाइल"
+  },
+  "diagReconnect": {
+    "message": "फिर से कनेक्ट करें"
+  },
+  "diagRebind": {
+    "message": "विंडो फिर से ढूँढें"
+  },
+  "diagCopy": {
+    "message": "जाँच की जानकारी कॉपी करें"
+  },
+  "diagPrivacy": {
+    "message": "कॉपी में ऐप के नाम, यूआरएल, सबटाइटल या चैट के मैसेज शामिल नहीं होते।"
+  },
+  "diagUnknown": {
+    "message": "उपलब्ध नहीं"
+  },
+  "diagDenied": {
+    "message": "ऐक्सेस नहीं मिला"
+  },
+  "diagOffline": {
+    "message": "कनेक्शन टूटा"
+  },
+  "diagMismatch": {
+    "message": "वर्शन मेल नहीं खाते"
+  },
+  "diagOk": {
+    "message": "ठीक है"
+  },
+  "diagNone": {
+    "message": "कोई नहीं"
+  },
+  "diagConnecting": {
+    "message": "फिर से कनेक्ट हो रहा है…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP विंडो खोजी जा रही हैं।",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "जाँच की जानकारी कॉपी हो गई।"
+  },
+  "diagCopyFailed": {
+    "message": "कॉपी नहीं हो सकी। क्लिपबोर्ड के ऐक्सेस की अनुमति जाँचें।"
   }
 }

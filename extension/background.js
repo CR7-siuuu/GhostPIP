@@ -10,6 +10,7 @@ const DEFAULT_ENGINE = {
   elevated: null,
   hotkeyErrors: [],
   protocolMismatch: false,
+  errorReason: null,
 };
 const MEDIA_ACTIONS = [
   "PLAY_PAUSE", "SEEK", "SEEK_TO", "JUMP_LIVE", "VOLUME", "SET_VOLUME", "TOGGLE_MUTE", "PREV_ITEM", "NEXT_ITEM",
@@ -18,15 +19,63 @@ const MEDIA_ACTIONS = [
 let settingsQueue = Promise.resolve();
 let pipQueue = Promise.resolve();
 let reviewPromptQueue = Promise.resolve();
-let framingQueue = Promise.resolve();
 let sitesPromise = null;
 let nativePort = null;
-let engineAllowed = true;
+let portGen = 0;
+let engineAllowed = false;
 let engineInstalled = false;
 let enginePeekActive = false;
 let engineHostMissing = false;
 let reconnectAttempt = 0;
 let lastEngineJson = null;
+// Volatile only. Session/local storage must not become a foreground-app log.
+let activeProfile = null;
+let lastNonBrowserApp = null;
+let lastAppRequest = null;
+
+function isPopup(sender) {
+  return sender?.url?.split(/[?#]/, 1)[0] === chrome.runtime.getURL("popup/popup.html");
+}
+
+function setActiveProfile(next) {
+  if (activeProfile?.ruleId === next?.ruleId && activeProfile?.preset === next?.preset) return;
+  activeProfile = next;
+  // Only send the preset to PiP renderers. The popup reads the rule ID via GET_STATE.
+  const update = { type: "PROFILE_PRESET_CHANGED", preset: next?.preset ?? null };
+  chrome.runtime.sendMessage?.(update).catch(() => {});
+  queuePip((pip) => {
+    for (const entry of Object.values(pip)) {
+      if (entry.kind === "document") sendTab(entry.tabId, update);
+    }
+  });
+}
+
+function finishLastApp(ok, process = null) {
+  if (!lastAppRequest) return;
+  clearTimeout(lastAppRequest.timer);
+  lastNonBrowserApp = process;
+  lastAppRequest.resolve({ ok, process });
+  lastAppRequest = null;
+}
+
+function resetProfileState() {
+  finishLastApp(false);
+  lastNonBrowserApp = null;
+  setActiveProfile(null);
+}
+
+async function requestLastApp(_msg, sender) {
+  if (!isPopup(sender)) return { ok: false, process: null };
+  await ready();
+  if (!engineAllowed || !nativePort?.__gotHello) return { ok: false, process: null };
+  if (lastAppRequest) return lastAppRequest.promise;
+  // Old protocol-v1 hosts may ignore this optional request.
+  let resolve;
+  const promise = new Promise((done) => { resolve = done; });
+  lastAppRequest = { promise, resolve, timer: setTimeout(() => finishLastApp(false), 2000) };
+  if (!postToEngine({ v: 1, type: "REQUEST_LAST_APP" })) finishLastApp(false);
+  return promise;
+}
 
 const lastFramesByTab = new Map();
 const lastSubtitlesByTab = new Map();
@@ -66,11 +115,19 @@ function setPopupTab(sourceTabId, popupTabId) {
   info.popupTabId = popupTabId;
   sourceByPopupTab.set(popupTabId, sourceTabId);
   persistPopupMaps();
-  allowChatFramingInTab(popupTabId);
+}
+
+function isPopupPlayer(sender) {
+  return sender.url?.split("?")[0] === chrome.runtime.getURL("player/player.html");
+}
+
+function canFramePopupChat(sourceTabId, sender) {
+  const info = popupPipBySource.get(sourceTabId);
+  return Boolean(info?.chatUrl && info.popupTabId === sender.tab?.id && isPopupPlayer(sender));
 }
 
 function ready() {
-  return loadPopupMaps();
+  return startup;
 }
 
 chrome.storage.onChanged?.addListener((changes, area) => {
@@ -91,30 +148,27 @@ function sendTab(tabId, msg) {
 
 const sameIds = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
 
-// Session rules outlive the service worker, so they are the record of which tabs may frame chat.
-function updateChatFraming(mutate) {
-  const run = framingQueue.then(async () => {
-    const rules = await chrome.declarativeNetRequest.getSessionRules();
-    const before = [...new Set(rules.flatMap((r) => r.condition.tabIds ?? []))].sort((a, b) => a - b);
-    const ids = new Set(before);
-    mutate(ids);
-    const after = [...ids].sort((a, b) => a - b);
-    if (rules.length && sameIds(before, after)) return;
-    await chrome.declarativeNetRequest.updateSessionRules({
-      removeRuleIds: rules.map((r) => r.id),
-      addRules: Protocol.chatFramingRules(chrome.runtime.id, after),
-    });
-  });
-  framingQueue = run.catch(() => {});
-  return framingQueue;
-}
-
-function allowChatFramingInTab(tabId) {
-  if (Number.isInteger(tabId) && tabId >= 0) updateChatFraming((ids) => ids.add(tabId));
-}
-
-function forgetChatFramingTab(tabId) {
-  updateChatFraming((ids) => ids.delete(tabId));
+// Session rules survive worker restarts. Reconcile them from live sessions inside pipQueue.
+async function syncChatFraming(pip) {
+  const dnr = chrome.declarativeNetRequest;
+  if (!dnr) return;
+  const chats = Object.values(pip).filter((p) =>
+    engineAllowed && (p.kind === "document" || p.kind === "popup") && p.chatVisible,
+  );
+  const ids = chats.map((p) => p.tabId).sort((a, b) => a - b);
+  const rules = await dnr.getSessionRules();
+  // Document PiP subframes can lack the opener's tab ID. A popup has its own regular tab.
+  const hasDocument = chats.some((p) => p.kind === "document");
+  const addRules = ids.length
+    ? Protocol.chatFramingRules(chrome.runtime.id, ids).filter((r) => hasDocument || r.condition.tabIds)
+    : [];
+  const expected = new Map(addRules.map((r) => [r.id, r.condition]));
+  if (rules.length === addRules.length && rules.every(({ id, condition }) => {
+    const next = expected.get(id);
+    return next && sameIds(condition.tabIds ?? [], next.tabIds ?? []) &&
+      sameIds(condition.initiatorDomains ?? [], next.initiatorDomains ?? []);
+  })) return;
+  await dnr.updateSessionRules({ removeRuleIds: rules.map((r) => r.id), addRules });
 }
 
 function isNormalWebTab(tab) {
@@ -132,14 +186,36 @@ function notifySenderReceivers(sourceTabId) {
   const senderPort = senderStreamPorts.get(sourceTabId);
   if (!senderPort) return;
   let active = false;
+  let needsFrames = false;
   for (const rp of receiverStreamPorts.values()) {
-    if (rp.sourceTabId === sourceTabId && rp.visible) active = true;
+    if (rp.sourceTabId !== sourceTabId || !rp.visible) continue;
+    active = true;
+    if (!rp.rtcReady) needsFrames = true;
   }
-  if (senderPort.__receiversActive === active) return;
+  if (senderPort.__receiversActive === active && senderPort.__needsFrames === needsFrames) return;
   senderPort.__receiversActive = active;
+  senderPort.__needsFrames = needsFrames;
   try {
-    senderPort.postMessage({ type: "RECEIVERS", active });
+    senderPort.postMessage({ type: "RECEIVERS", active, needsFrames });
   } catch {}
+}
+
+function removeReceiver(portId) {
+  const entry = receiverStreamPorts.get(portId);
+  if (!entry) return;
+  receiverStreamPorts.delete(portId);
+  const { sourceTabId } = entry;
+  try {
+    senderStreamPorts.get(sourceTabId)?.postMessage({ type: "RTC_CLOSE", portId });
+  } catch {}
+  notifySenderReceivers(sourceTabId);
+}
+
+function forgetReceiversInTab(tabId) {
+  if (!Number.isInteger(tabId)) return;
+  for (const [portId, entry] of receiverStreamPorts) {
+    if (entry.receiverTabId === tabId) removeReceiver(portId);
+  }
 }
 
 chrome.runtime.onConnect.addListener((port) => {
@@ -149,8 +225,15 @@ chrome.runtime.onConnect.addListener((port) => {
     if (!Number.isFinite(sourceTabId)) return;
     senderStreamPorts.set(sourceTabId, port);
     notifySenderReceivers(sourceTabId);
+    // A receiver can reconnect before its sender when the worker restarts.
+    for (const [portId, rp] of receiverStreamPorts) {
+      if (rp.sourceTabId !== sourceTabId) continue;
+      try {
+        port.postMessage({ type: "RTC_INIT", portId });
+      } catch {}
+    }
     port.onMessage.addListener((msg) => {
-      if (!msg) return;
+      if (!msg || senderStreamPorts.get(sourceTabId) !== port) return;
       const taggedOut = { ...msg, sourceTabId };
       if (msg.type === "FRAME" && msg.dataUrl) {
         lastFramesByTab.set(sourceTabId, taggedOut);
@@ -160,13 +243,16 @@ chrome.runtime.onConnect.addListener((port) => {
       } else if (msg.type === "MEDIA_STATE" && msg.state) {
         lastMediaStateByTab.set(sourceTabId, msg.state);
       }
-      if (msg.portId && receiverStreamPorts.has(msg.portId)) {
+      if (msg.portId) {
+        const target = receiverStreamPorts.get(msg.portId);
+        if (target?.sourceTabId !== sourceTabId) return;
         try {
-          receiverStreamPorts.get(msg.portId).port.postMessage(taggedOut);
+          target.port.postMessage(taggedOut);
         } catch {}
         return;
       }
       for (const rp of receiverStreamPorts.values()) {
+        if (msg.type === "FRAME" && (!rp.visible || rp.rtcReady)) continue;
         if (rp.sourceTabId === sourceTabId) {
           try {
             rp.port.postMessage(taggedOut);
@@ -177,6 +263,9 @@ chrome.runtime.onConnect.addListener((port) => {
     port.onDisconnect.addListener(() => {
       if (senderStreamPorts.get(sourceTabId) === port) {
         senderStreamPorts.delete(sourceTabId);
+        if ([...receiverStreamPorts.values()].some((rp) => rp.sourceTabId === sourceTabId)) {
+          sendTab(sourceTabId, { type: "INTAB_RECONNECT_SENDER" });
+        }
       }
     });
   } else if (port.name === "ghostpip-receiver" || port.name?.startsWith("ghostpip-receiver:")) {
@@ -186,15 +275,18 @@ chrome.runtime.onConnect.addListener((port) => {
     if (
       Number.isFinite(parsedSrcId) &&
       Number.isFinite(receiverTabId) &&
-      port.sender?.url?.startsWith(chrome.runtime.getURL("player/"))
+      isPopupPlayer(port.sender)
     ) {
       sourceByPopupTab.set(receiverTabId, parsedSrcId);
       if (popupPipBySource.get(parsedSrcId)?.popupTabId == null) setPopupTab(parsedSrcId, receiverTabId);
     }
+    // Disconnecting locally does not fire onDisconnect on this side of a Chrome port.
+    forgetReceiversInTab(receiverTabId);
     const entry = {
-      port,
+      port, receiverTabId,
       sourceTabId: parsedSrcId ?? sourceByPopupTab.get(receiverTabId) ?? null,
-      visible: true,
+      visible: false,
+      rtcReady: false,
     };
     receiverStreamPorts.set(portId, entry);
 
@@ -227,7 +319,7 @@ chrome.runtime.onConnect.addListener((port) => {
     }
 
     port.onMessage.addListener((msg) => {
-      if (!msg) return;
+      if (!msg || !receiverStreamPorts.has(portId)) return;
       const prevTarget = entry.sourceTabId ?? sourceByPopupTab.get(receiverTabId);
       if (Number.isFinite(msg.sourceTabId) && entry.sourceTabId !== msg.sourceTabId) {
         entry.sourceTabId = msg.sourceTabId;
@@ -239,6 +331,7 @@ chrome.runtime.onConnect.addListener((port) => {
       }
       if (msg.type === "RECEIVER_STATE") {
         entry.visible = msg.visible !== false;
+        entry.rtcReady = msg.rtcReady === true;
         if (Number.isFinite(prevTarget) && prevTarget !== targetSrcId) notifySenderReceivers(prevTarget);
         if (Number.isFinite(targetSrcId)) notifySenderReceivers(targetSrcId);
         return;
@@ -255,22 +348,12 @@ chrome.runtime.onConnect.addListener((port) => {
         sendTab(targetSrcId, { type: "INTAB_RECONNECT_SENDER" });
       }
     });
-    port.onDisconnect.addListener(() => {
-      receiverStreamPorts.delete(portId);
-      const targetSrcId = entry.sourceTabId ?? sourceByPopupTab.get(receiverTabId);
-      const senderPort = Number.isFinite(targetSrcId) ? senderStreamPorts.get(targetSrcId) : null;
-      if (senderPort) {
-        try {
-          senderPort.postMessage({ type: "RTC_CLOSE", portId });
-        } catch {}
-      }
-      if (Number.isFinite(targetSrcId)) notifySenderReceivers(targetSrcId);
-    });
+    port.onDisconnect.addListener(() => removeReceiver(portId));
   }
 });
 
 function postToEngine(msg) {
-  if (!nativePort) return false;
+  if (!nativePort?.__gotHello) return false;
   try {
     nativePort.postMessage(msg);
     return true;
@@ -279,18 +362,12 @@ function postToEngine(msg) {
   }
 }
 
-async function syncEngineSessionState(pipOverride = null) {
-  if (!nativePort) return;
-  const pip = pipOverride
-    ? pipOverride
-    : await chrome.storage.session
-        .get("pip")
-        .then((r) => r?.pip || {})
-        .catch(() => ({}));
+function syncEngineSessionState(pip = null) {
+  if (!pip) return queuePip(syncEngineSessionState);
   postToEngine({
     v: 1,
     type: "SESSION_STATE",
-    active: Object.keys(pip || {}).length > 0,
+    active: Object.values(pip).some((entry) => !entry.lostReason),
   });
 }
 
@@ -346,9 +423,19 @@ function updateSettings(mutator) {
     const res = mutator(current);
     if (res.ok) {
       await chrome.storage.local.set({ settings: res.settings });
-      if (res.settings.enabled && !nativePort) connectEngine();
+      engineAllowed = res.settings.enabled;
       postToEngine({ v: 1, type: "STATE", settings: res.settings });
-      if ((current.peek.enabled || enginePeekActive) && (!res.settings.enabled || !res.settings.peek.enabled)) {
+      if (!engineAllowed) {
+        disconnectEngine();
+        await closeAllPopupPips();
+        await clearPipSessions();
+      } else if (!current.enabled) {
+        retryEngine();
+      } else if (!nativePort) {
+        connectEngine();
+      }
+      if ((current.peek.enabled || enginePeekActive) &&
+          (!res.settings.enabled || (!res.settings.peek.enabled && activeProfile?.preset !== "fps"))) {
         enginePeekActive = false;
         broadcastPeekState(false);
       }
@@ -426,23 +513,39 @@ function queueReviewPrompt(task) {
   return run;
 }
 
-function updatePipEntry(tabId, mutator) {
+function queuePip(task) {
   const run = pipQueue.then(async () => {
     const { pip = {} } = await chrome.storage.session.get("pip");
+    return task(pip);
+  });
+  pipQueue = run.catch(() => {});
+  return run;
+}
+
+function clearPipSessions() {
+  return queuePip(async () => {
+    await chrome.storage.session.set({ pip: {} });
+    broadcastPipSessionsChanged({});
+    await syncChatFraming({});
+  });
+}
+
+function updatePipEntry(tabId, mutator, afterSave) {
+  return queuePip(async (pip) => {
     const prev = pip[tabId];
     const next = mutator(prev);
     const prevDocId = getDocPipStatus(pip).docPipTabId;
     if (next) pip[tabId] = next;
     else delete pip[tabId];
-    await chrome.storage.session.set({ pip });
+    if (prev && prev === next) return { saved: prev, pip, wasPresent: true };
+    if (prev || next) await chrome.storage.session.set({ pip });
     const nextDocId = getDocPipStatus(pip).docPipTabId;
     if (prevDocId !== nextDocId) {
       broadcastPipSessionsChanged(pip);
     }
+    await afterSave?.(next, pip);
     return { saved: next, pip, wasPresent: prev !== undefined };
   });
-  pipQueue = run.catch(() => {});
-  return run;
 }
 
 function postPipOpened(saved, pip, pipBounds) {
@@ -451,17 +554,20 @@ function postPipOpened(saved, pip, pipBounds) {
 }
 
 function pipChanged(tabId, entry) {
-  return updatePipEntry(tabId, () => entry).then(async (change) => {
-    const { saved, pip } = change;
-    if (!nativePort) connectEngine();
-    if (saved) {
-      const { pipBounds } = await chrome.storage.local.get("pipBounds").catch(() => ({}));
-      postPipOpened(saved, pip, pipBounds);
-    } else {
-      postToEngine({ v: 1, type: "PIP_CLOSED", tabId });
+  return updatePipEntry(tabId, () => engineAllowed ? entry : null, async (saved, pip) => {
+    if (saved && !nativePort) connectEngine();
+    // A new port replays the latest snapshot once, in this same queue.
+    const port = nativePort;
+    if (port?.__synced) {
+      if (saved) {
+        const { pipBounds } = await chrome.storage.local.get("pipBounds").catch(() => ({}));
+        if (port === nativePort) postPipOpened(saved, pip, pipBounds);
+      } else {
+        postToEngine({ v: 1, type: "PIP_CLOSED", tabId });
+      }
+      if (port === nativePort) syncEngineSessionState(pip);
     }
-    await syncEngineSessionState(pip);
-    return change;
+    await syncChatFraming(pip);
   });
 }
 
@@ -476,7 +582,6 @@ async function closePopupPipForSource(sourceTabId, { notifySource = false } = {}
   if (info.popupTabId != null) sourceByPopupTab.delete(info.popupTabId);
   await persistPopupMaps();
   if (info.popupTabId != null) {
-    forgetChatFramingTab(info.popupTabId);
     await pipChanged(info.popupTabId, null);
   }
   if (info.popupWindowId != null) {
@@ -508,24 +613,49 @@ function setEngineInstalled(installed) {
 }
 
 function onHello(msg) {
-  if (nativePort) nativePort.__gotHello = true;
+  setEngineInstalled(true);
+  if (msg.v !== 1) {
+    disconnectEngine("protocol_mismatch");
+    setHostMissing(true);
+    return;
+  }
+  if (nativePort && !nativePort.__gotHello) {
+    nativePort.__gotHello = true;
+    syncNewPort(nativePort);
+    startPing();
+  }
   reconnectAttempt = 0;
   setHostMissing(false);
-  setEngineInstalled(true);
   setEngineState({
     connected: true,
     installed: true,
     engineVersion: typeof msg.engineVersion === "string" ? msg.engineVersion : null,
     elevated: typeof msg.elevated === "boolean" ? msg.elevated : null,
     hotkeyErrors: Array.isArray(msg.hotkeyErrors) ? msg.hotkeyErrors.map(String) : [],
-    protocolMismatch: msg.v !== 1,
+    protocolMismatch: false,
+    errorReason: null,
   });
 }
 
 function onEngineMessage(msg) {
-  if (msg?.type === "HELLO") onHello(msg);
+  if (msg?.type === "HELLO") return onHello(msg);
   if (!Protocol.isEngineMessage(msg)) return;
+  if (!engineAllowed && msg.intent !== "EMERGENCY_RELEASE") return { ok: false, disabled: true };
   switch (msg.type) {
+    case "ACTIVE_PROFILE": {
+      if (msg.ruleId === null && msg.preset === null) return setActiveProfile(null);
+      if (typeof msg.ruleId !== "string" || !msg.ruleId.trim() || msg.ruleId.length > 120 ||
+          typeof msg.preset !== "string" || !(msg.preset === "hide" || Object.hasOwn(GhostPiPSettings.PRESETS, msg.preset))) return;
+      setActiveProfile({ ruleId: msg.ruleId, preset: msg.preset, process: GhostPiPSettings.normalizeProcess(msg.process) });
+      break;
+    }
+    case "LAST_APP": {
+      if (!lastAppRequest) return;
+      const name = GhostPiPSettings.normalizeProcess(msg.process);
+      const valid = name && !/^(chrome|msedge|whale|brave)(\.exe)?$/.test(name);
+      finishLastApp(msg.process === null || Boolean(valid), valid ? name : null);
+      break;
+    }
     case "INTENT": {
       if (msg.intent === "SET_HOME" && typeof msg.corner === "string") {
         updateSettings((s) => GhostPiPSettings.patch(s, { dodge: { home: msg.corner } }));
@@ -562,8 +692,8 @@ function onEngineMessage(msg) {
           deltaVolume: Number(msg.delta) || 0,
           tabId: Number.isFinite(msg.tabId) ? msg.tabId : null,
         });
-      } else if (INTENTS[msg.intent]) {
-        INTENTS[msg.intent](msg);
+      } else {
+        return dispatchIntent(msg.intent, msg);
       }
       break;
     }
@@ -572,18 +702,24 @@ function onEngineMessage(msg) {
       broadcastPeekState(enginePeekActive);
       break;
     }
-    case "PIP_BOUND": {
-      if (Number.isFinite(msg.tabId)) {
-        updatePipEntry(msg.tabId, (prev) => (prev ? { ...prev, bound: true, lostReason: null } : null));
-      }
-      break;
-    }
+    case "PIP_BOUND":
     case "PIP_LOST": {
-      if (Number.isFinite(msg.tabId)) {
-        const reason = typeof msg.reason === "string" ? msg.reason : "unknown";
-        updatePipEntry(msg.tabId, (prev) => (prev ? { ...prev, bound: false, lostReason: reason } : null));
-      }
-      break;
+      if (!Number.isInteger(msg.tabId)) return;
+      const bound = msg.type === "PIP_BOUND";
+      const lostReason = bound ? null : (typeof msg.reason === "string" && msg.reason) || "unknown";
+      const port = nativePort;
+      return updatePipEntry(
+        msg.tabId,
+        (prev) => prev && nativePort === port ? { ...prev, bound, lostReason } : prev,
+        (saved, pip) => {
+          if (!saved || nativePort !== port || !port?.__gotHello) return;
+          if (saved.kind === "native") sendTab(msg.tabId, { type: "PIP_BINDING", bound });
+          if (saved.kind === "document" && activeProfile) {
+            sendTab(msg.tabId, { type: "PROFILE_PRESET_CHANGED", preset: bound ? activeProfile.preset : null });
+          }
+          syncEngineSessionState(pip);
+        },
+      );
     }
     case "PIP_BOUNDS": {
       if (Number.isFinite(msg.x) && Number.isFinite(msg.y) && Number.isFinite(msg.w) && Number.isFinite(msg.h)) {
@@ -660,14 +796,14 @@ function startPing() {
   }, 20000);
 }
 
-function disconnectEngine() {
+function disconnectEngine(errorReason = null) {
   stopPing();
+  resetProfileState();
   clearTimeout(reconnectTimer);
   reconnectTimer = null;
   const port = nativePort;
   nativePort = null;
   if (port) {
-    port.__intentionalDisconnect = true;
     try {
       port.disconnect();
     } catch {}
@@ -676,10 +812,13 @@ function disconnectEngine() {
     enginePeekActive = false;
     broadcastPeekState(false);
   }
-  setEngineState({ ...DEFAULT_ENGINE, installed: engineInstalled });
+  setEngineState({
+    ...DEFAULT_ENGINE, installed: engineInstalled, errorReason, protocolMismatch: errorReason === "protocol_mismatch",
+  });
+  if (port) resetBindings(portGen);
 }
 
-// Survives service-worker restarts so a missing host is not re-probed on every wake.
+// Permanent host/compatibility errors survive worker restarts until an explicit retry.
 function setHostMissing(missing) {
   if (engineHostMissing === missing) return;
   engineHostMissing = missing;
@@ -700,30 +839,35 @@ function scheduleReconnect(errorMessage) {
   }, Protocol.reconnectDelayMs(reconnectAttempt++));
 }
 
-function onEngineDisconnect(port) {
+function resetBindings(generation) {
+  return queuePip(async (pip) => {
+    if (generation !== portGen) return;
+    let changed = false;
+    for (const entry of Object.values(pip)) {
+      if (!entry.bound) continue;
+      entry.bound = false;
+      changed = true;
+      if (entry.kind === "native") sendTab(entry.tabId, { type: "PIP_BINDING", bound: false });
+    }
+    if (changed) await chrome.storage.session.set({ pip });
+  });
+}
+
+function onEngineDisconnect(port, generation) {
   const errorMessage = chrome.runtime.lastError?.message;
+  if (generation !== portGen || nativePort !== port) return;
   stopPing();
-  if (nativePort === port) nativePort = null;
+  resetProfileState();
+  nativePort = null;
   if (enginePeekActive) {
     enginePeekActive = false;
     broadcastPeekState(false);
   }
-  if (!port?.__gotHello && !port?.__intentionalDisconnect && engineAllowed) setEngineInstalled(false);
-  setEngineState({ ...DEFAULT_ENGINE, installed: engineInstalled });
-  chrome.storage.session
-    .get("pip")
-    .then(({ pip = {} }) => {
-      let changed = false;
-      for (const k of Object.keys(pip)) {
-        if (pip[k]?.bound) {
-          pip[k] = { ...pip[k], bound: false };
-          changed = true;
-        }
-      }
-      if (changed) chrome.storage.session.set({ pip });
-    })
-    .catch(() => {});
-  if (!port?.__intentionalDisconnect) scheduleReconnect(errorMessage);
+  const errorReason = Protocol.classifyHostError(errorMessage);
+  if (errorReason || !port.__gotHello) setEngineInstalled(errorReason === "forbidden");
+  setEngineState({ ...DEFAULT_ENGINE, installed: engineInstalled, errorReason });
+  resetBindings(generation);
+  scheduleReconnect(errorMessage);
 }
 
 // Implicit callers respect a known-missing host and a pending backoff; explicit user actions go through retryEngine.
@@ -734,46 +878,51 @@ function connectEngine() {
   let port;
   try {
     port = chrome.runtime.connectNative(HOST_NAME);
-  } catch {
+  } catch (error) {
+    const errorReason = Protocol.classifyHostError(error?.message);
+    if (errorReason) setEngineInstalled(errorReason === "forbidden");
+    setEngineState({ ...DEFAULT_ENGINE, installed: engineInstalled, errorReason });
+    scheduleReconnect(error?.message);
     return null;
   }
+  const generation = ++portGen;
   nativePort = port;
-  port.onMessage.addListener(onEngineMessage);
-  port.onDisconnect.addListener(() => onEngineDisconnect(port));
-  startPing();
-
-  Promise.all([
-    chrome.storage.local.get(["settings", "engineInstalled", "pipBounds"]),
-    chrome.storage.session.get("pip"),
-  ])
-    .then(([{ settings, engineInstalled: storedInstalled, pipBounds }, { pip = {} }]) => {
-      if (typeof storedInstalled === "boolean" && !engineInstalled) {
-        engineInstalled = storedInstalled;
-      }
-      const merged = GhostPiPSettings.merge(settings);
-      engineAllowed = Boolean(merged.enabled);
-      if (nativePort !== port) return;
-      postToEngine({ v: 1, type: "STATE", settings: merged });
-      syncEngineSessionState(pip);
-      postToEngine({
-        v: 1,
-        type: "LOCALE",
-        strings: {
-          trayTip: chrome.i18n.getMessage("engineTrayTip"),
-          trayActive: chrome.i18n.getMessage("engineTrayActive"),
-          trayEmergency: chrome.i18n.getMessage("engineTrayEmergency"),
-          trayExit: chrome.i18n.getMessage("engineTrayExit"),
-        },
-      });
-      if (!engineAllowed) {
-        disconnectEngine();
-        return;
-      }
-      for (const entry of Object.values(pip)) postPipOpened(entry, pip, pipBounds);
-    })
-    .catch(() => {});
-
+  port.onMessage.addListener((msg) => {
+    if (generation !== portGen || nativePort !== port || (!port.__gotHello && msg?.type !== "HELLO")) return;
+    onEngineMessage(msg);
+  });
+  port.onDisconnect.addListener(() => onEngineDisconnect(port, generation));
   return port;
+}
+
+function syncNewPort(port) {
+  return queuePip(async (pip) => {
+    const { settings, pipBounds } = await chrome.storage.local.get(["settings", "pipBounds"]);
+    if (nativePort !== port || !engineAllowed) return;
+    const merged = GhostPiPSettings.merge(settings);
+    if (!merged.enabled) return disconnectEngine();
+    postToEngine({ v: 1, type: "STATE", settings: merged });
+    postToEngine({
+      v: 1,
+      type: "LOCALE",
+      strings: {
+        trayTip: chrome.i18n.getMessage("engineTrayTip"),
+        trayActive: chrome.i18n.getMessage("engineTrayActive"),
+        trayEmergency: chrome.i18n.getMessage("engineTrayEmergency"),
+        trayExit: chrome.i18n.getMessage("engineTrayExit"),
+      },
+    });
+    const entries = Object.values(pip);
+    for (const entry of entries) {
+      if (entry.bound && entry.kind === "native") sendTab(entry.tabId, { type: "PIP_BINDING", bound: false });
+      entry.bound = false;
+      entry.lostReason = null;
+      postPipOpened(entry, pip, pipBounds);
+    }
+    port.__synced = true;
+    syncEngineSessionState(pip);
+    if (entries.length) await chrome.storage.session.set({ pip });
+  });
 }
 
 function retryEngine() {
@@ -803,13 +952,13 @@ chrome.runtime.onInstalled.addListener(({ reason }) => {
     chrome.tabs.create({ url: chrome.runtime.getURL("guide/guide.html") }).catch(() => {});
   }
   updateSettings((s) => ({ ok: true, settings: s }));
-  retryEngine();
+  ready().then(retryEngine);
   reconcileAllSitesScripts();
   reinjectContentScripts();
 });
 
 chrome.runtime.onStartup?.addListener(() => {
-  retryEngine();
+  ready().then(retryEngine);
   reconcileAllSitesScripts();
 });
 
@@ -819,14 +968,25 @@ chrome.permissions?.onAdded?.addListener(() => {
 });
 chrome.permissions?.onRemoved?.addListener(() => reconcileAllSitesScripts());
 
-updateChatFraming(() => {});
-chrome.storage.session
-  .get("engineHostMissing")
-  .then(({ engineHostMissing: missing }) => {
-    engineHostMissing = Boolean(missing);
-    connectEngine();
-  })
-  .catch(() => connectEngine());
+async function startWorker() {
+  const [{ settings, engineInstalled: installed }, { engineHostMissing: missing }] = await Promise.all([
+    chrome.storage.local.get(["settings", "engineInstalled"]),
+    chrome.storage.session.get("engineHostMissing"),
+    loadPopupMaps(),
+  ]);
+  engineAllowed = GhostPiPSettings.merge(settings).enabled;
+  engineInstalled = Boolean(installed);
+  engineHostMissing = Boolean(missing);
+  if (!engineAllowed) {
+    disconnectEngine();
+    await closeAllPopupPips();
+    return clearPipSessions();
+  }
+  await queuePip(syncChatFraming).catch(() => {});
+  connectEngine();
+}
+const startup = startWorker();
+settingsQueue = startup.catch(() => {});
 
 function loadSites() {
   sitesPromise ??= fetch(chrome.runtime.getURL("config/selectors.json"))
@@ -858,19 +1018,22 @@ chrome.tabs.onUpdated?.addListener((tabId, changeInfo) => {
 
 chrome.tabs.onRemoved.addListener(async (tabId) => {
   await ready();
-  forgetChatFramingTab(tabId);
+  forgetReceiversInTab(tabId);
   lastFramesByTab.delete(tabId);
   lastSubtitlesByTab.delete(tabId);
   lastMediaStateByTab.delete(tabId);
   if (sourceByPopupTab.has(tabId)) {
     const srcId = sourceByPopupTab.get(tabId);
-    await closePopupPipForSource(srcId, { notifySource: true });
-    return;
+    sourceByPopupTab.delete(tabId);
+    if (popupPipBySource.get(srcId)?.popupTabId === tabId) {
+      await closePopupPipForSource(srcId, { notifySource: true });
+      return;
+    }
   }
   if (popupPipBySource.has(tabId)) {
     await closePopupPipForSource(tabId, { notifySource: false });
   }
-  pipChanged(tabId, null);
+  await pipChanged(tabId, null);
 });
 
 async function findMuteTargetTab(preferredTabId = null) {
@@ -902,7 +1065,8 @@ async function executeMediaAction(
 ) {
   const { settings: rawSettings } = await chrome.storage.local.get("settings");
   const settings = GhostPiPSettings.merge(rawSettings);
-  if (!settings.enabled || (!fromUi && !settings.media.enabled)) return { ok: false };
+  if (!settings.enabled) return { ok: false, disabled: true };
+  if (!fromUi && !settings.media.enabled) return { ok: false };
   const tab = await findMediaTargetTab(tabId);
   if (!tab?.id) return { ok: false };
 
@@ -970,17 +1134,22 @@ async function executeMediaAction(
   return res || { ok: false };
 }
 
+// Recheck the switch inside the writer queue in case a disable was queued during dispatch.
+function toggleSetting(patchFor) {
+  return updateSettings((s) => s.enabled
+    ? GhostPiPSettings.patch(s, patchFor(s))
+    : { ok: false, disabled: true });
+}
+
 const INTENTS = {
   EMERGENCY_RELEASE: () =>
     updateSettings((s) => GhostPiPSettings.patch(s, { clickThrough: false, peek: { enabled: false } })),
-  TOGGLE_CLICK_THROUGH: () =>
-    updateSettings((s) => GhostPiPSettings.patch(s, { clickThrough: !s.clickThrough })),
-  TOGGLE_DODGE: () =>
-    updateSettings((s) => GhostPiPSettings.patch(s, { dodge: { enabled: !s.dodge.enabled } })),
-  TOGGLE_PEEK: () =>
-    updateSettings((s) => GhostPiPSettings.patch(s, { peek: { enabled: !s.peek.enabled } })),
+  TOGGLE_CLICK_THROUGH: () => toggleSetting((s) => ({ clickThrough: !s.clickThrough })),
+  TOGGLE_DODGE: () => toggleSetting((s) => ({ dodge: { enabled: !s.dodge.enabled } })),
+  TOGGLE_PEEK: () => toggleSetting((s) => ({ peek: { enabled: !s.peek.enabled } })),
   TOGGLE_MUTE: async () => {
     const tab = await findMuteTargetTab();
+    if (!engineAllowed) return { ok: false, disabled: true };
     if (!tab) return { ok: false };
     const muted = !tab.mutedInfo?.muted;
     const updated = await chrome.tabs.update(tab.id, { muted });
@@ -1014,11 +1183,21 @@ const COMMAND_TO_INTENT = {
   "toggle-click-through": "TOGGLE_CLICK_THROUGH",
   "toggle-dodge": "TOGGLE_DODGE",
   "toggle-mute": "TOGGLE_MUTE",
+  "toggle-peek": "TOGGLE_PEEK",
 };
 
+async function dispatchIntent(intent, msg) {
+  if (!Object.hasOwn(INTENTS, intent)) return { ok: false };
+  if (intent !== "EMERGENCY_RELEASE") {
+    await settingsQueue;
+    const { settings } = await chrome.storage.local.get("settings");
+    if (!engineAllowed || settings?.enabled === false) return { ok: false, disabled: true };
+  }
+  return INTENTS[intent](msg);
+}
+
 function dispatchCommand(command) {
-  const intent = COMMAND_TO_INTENT[command];
-  return intent ? INTENTS[intent]() : Promise.resolve({ ok: false });
+  return dispatchIntent(COMMAND_TO_INTENT[command]);
 }
 
 globalThis.GhostPiPBackground = {
@@ -1116,6 +1295,7 @@ const handlers = {
   },
   async SET_TAB_MUTE({ muted = false, sourceTabId } = {}, sender) {
     const targetTabId = await resolveTargetSourceTabId(sourceTabId, sender, true);
+    if (!engineAllowed) return { ok: false, disabled: true };
     if (Number.isFinite(targetTabId)) {
       await chrome.tabs.update(targetTabId, { muted: Boolean(muted) }).catch(() => {});
     }
@@ -1133,6 +1313,7 @@ const handlers = {
   },
   async SKIP_AD({ sourceTabId } = {}, sender) {
     const targetTabId = await resolveTargetSourceTabId(sourceTabId, sender);
+    if (!engineAllowed) return { ok: false, disabled: true };
     if (Number.isFinite(targetTabId)) {
       await sendTab(targetTabId, { type: "INTAB_SKIP_AD" });
     }
@@ -1142,6 +1323,7 @@ const handlers = {
     const sourceTabId = sender?.tab?.id;
     if (!Number.isFinite(sourceTabId) || !chrome.windows?.create) return { ok: false };
     await ready();
+    if (!engineAllowed) return { ok: false, disabled: true };
     await closePopupPipForSource(sourceTabId, { notifySource: false });
     if (typeof subtitle === "string") {
       lastSubtitlesByTab.set(sourceTabId, subtitle);
@@ -1175,12 +1357,13 @@ const handlers = {
     const popupWindowId = win?.id ?? null;
     const popupTabId = win?.tabs?.[0]?.id ?? null;
     if (popupWindowId == null) return { ok: false };
+    if (!engineAllowed) {
+      await chrome.windows.remove(popupWindowId).catch(() => {});
+      return { ok: false, disabled: true };
+    }
     popupPipBySource.set(sourceTabId, { popupWindowId, popupTabId, chatUrl: safeChatUrl });
     sourceByPopupWindow.set(popupWindowId, sourceTabId);
-    if (popupTabId != null) {
-      sourceByPopupTab.set(popupTabId, sourceTabId);
-      if (safeChatUrl) allowChatFramingInTab(popupTabId);
-    }
+    if (popupTabId != null) sourceByPopupTab.set(popupTabId, sourceTabId);
     await persistPopupMaps();
     return { ok: true, popupWindowId, popupTabId };
   },
@@ -1199,31 +1382,35 @@ const handlers = {
     }
     return { ok: true };
   },
-  async PIP_OPENED({ kind, rect, dpr, sourceTabId }, sender) {
+  async PIP_OPENED({ kind, rect, dpr, sourceTabId, chatVisible }, sender) {
     const pipTabId = sender?.tab?.id;
     const safeRect = Protocol.sanitizeRect(rect);
     if (!Number.isInteger(pipTabId) || pipTabId < 0 || !Protocol.isPipKind(kind) || !safeRect || !Protocol.isDpr(dpr)) {
       return { ok: false };
     }
     await ready();
+    if (!engineAllowed) return { ok: false, disabled: true };
     const effectiveSourceTabId =
       kind === "popup" && Number.isInteger(sourceTabId) && sourceTabId >= 0
         ? sourceTabId
         : sourceByPopupTab.get(pipTabId) ?? pipTabId;
-    if (kind === "popup" && Number.isFinite(effectiveSourceTabId)) {
+    if (kind === "popup" && isPopupPlayer(sender) && popupPipBySource.get(effectiveSourceTabId)?.popupTabId == null) {
       setPopupTab(effectiveSourceTabId, pipTabId);
-    } else if (kind === "document") {
-      allowChatFramingInTab(pipTabId);
     }
-    const { pip, wasPresent } = await pipChanged(pipTabId, {
+    const { pip, saved, wasPresent } = await pipChanged(pipTabId, {
       v: 1,
       type: "PIP_OPENED",
       tabId: pipTabId,
       sourceTabId: effectiveSourceTabId,
       kind,
+      bound: false,
+      chatVisible: kind === "document"
+        ? chatVisible !== false
+        : kind === "popup" && Boolean(chatVisible && canFramePopupChat(effectiveSourceTabId, sender)),
       rect: safeRect,
       dpr,
     });
+    if (!saved) return { ok: false, disabled: true };
     if (!wasPresent) {
       await queueReviewPrompt(async () => {
         const { reviewPrompt } = await chrome.storage.local.get("reviewPrompt");
@@ -1234,26 +1421,51 @@ const handlers = {
     const { engine } = await chrome.storage.session.get("engine");
     return {
       ok: true,
+      chatVisible: saved.chatVisible,
+      profilePreset: activeProfile?.preset ?? null,
       engineConnected: Boolean(engine?.connected),
       peekActive: Boolean(enginePeekActive),
       tabMuted: Boolean(sender?.tab?.mutedInfo?.muted),
       multiPip: Object.keys(pip || {}).length > 1,
     };
   },
-  async PIP_RECT_UPDATED({ rect }, sender) {
+  async PIP_CHAT_STATE({ visible }, sender) {
+    const tabId = sender?.tab?.id;
+    await ready();
+    if (!engineAllowed || !Number.isInteger(tabId)) return { ok: false };
+    const { saved } = await updatePipEntry(tabId, (prev) => {
+      if (!prev) return null;
+      const allowed = prev.kind === "document" || (prev.kind === "popup" && canFramePopupChat(prev.sourceTabId, sender));
+      return { ...prev, chatVisible: Boolean(allowed && visible) };
+    }, (_saved, pip) => syncChatFraming(pip));
+    return { ok: Boolean(saved && (!visible || saved.chatVisible)) };
+  },
+  async PIP_RECT_UPDATED({ rect, dpr }, sender) {
     const safeRect = Protocol.sanitizeRect(rect);
     if (sender?.tab?.id != null && safeRect) {
-      if (!nativePort && engineAllowed) connectEngine();
-      const { saved, pip } = await updatePipEntry(sender.tab.id, (prev) => (prev ? { ...prev, rect: safeRect } : null));
-      if (saved && !saved.bound) {
-        const { pipBounds } = await chrome.storage.local.get("pipBounds").catch(() => ({}));
-        postPipOpened(saved, pip, pipBounds);
-      }
+      await ready();
+      if (!engineAllowed) return { ok: false, disabled: true };
+      const tabId = sender.tab.id;
+      await updatePipEntry(
+        tabId,
+        (prev) => {
+          if (!prev) return null;
+          const nextDpr = Protocol.isDpr(dpr) ? dpr : prev.dpr;
+          if (nextDpr === prev.dpr && Object.keys(safeRect).every((key) => prev.rect?.[key] === safeRect[key])) return prev;
+          return { ...prev, rect: safeRect, dpr: nextDpr };
+        },
+        (saved) => {
+          if (saved && !saved.bound && !saved.lostReason && nativePort?.__synced) {
+            postToEngine({ v: 1, type: "PIP_RECT_UPDATED", tabId, rect: safeRect, dpr: saved.dpr });
+          }
+        },
+      );
     }
     return { ok: true };
   },
   async PIP_CLOSED(_msg, sender) {
     if (sender?.tab?.id != null) {
+      await ready();
       await pipChanged(sender.tab.id, null);
     }
     return { ok: true };
@@ -1291,7 +1503,7 @@ const handlers = {
       return { show: true, reviewUrl: Protocol.reviewUrlFor(chrome.runtime.id) };
     });
   },
-  async GET_STATE() {
+  async GET_STATE(_msg, sender) {
     const [{ settings, engineInstalled: storedInstalled }, { pip = {}, engine }, allSitesGranted] = await Promise.all([
       chrome.storage.local.get(["settings", "engineInstalled"]),
       chrome.storage.session.get(["pip", "engine"]),
@@ -1304,14 +1516,53 @@ const handlers = {
       engine && typeof engine === "object"
         ? { ...DEFAULT_ENGINE, ...engine, installed: Boolean(engine.connected || engine.installed) }
         : { ...DEFAULT_ENGINE, installed: !merged.enabled && Boolean(engineInstalled) };
+    const entries = Object.values(pip);
+    const liveEngine = {
+      ...baseEngine,
+      activeProfile,
+      lastNonBrowserApp: isPopup(sender) ? lastNonBrowserApp : null,
+    };
+    const diagnostics = {
+      extensionVersion: chrome.runtime.getManifest().version,
+      engine: liveEngine,
+      pipCount: entries.length,
+      boundPipCount: entries.filter((entry) => entry.bound === true).length,
+      safeZoneCount: merged.dodge.safeZones.length,
+      autoProfileCount: merged.autoProfiles.enabled ? merged.autoProfiles.rules.length : 0,
+    };
     return {
       settings: merged,
       pip,
-      engine: baseEngine,
+      engine: liveEngine,
+      diagnostics,
       allSitesGranted,
       peekActive: Boolean(enginePeekActive),
       ...getDocPipStatus(pip),
     };
+  },
+  GET_LAST_APP: requestLastApp,
+  REQUEST_LAST_APP: requestLastApp,
+  async REBIND_PIPS() {
+    await ready();
+    const port = nativePort;
+    if (!engineAllowed || !port?.__gotHello) return { ok: false, count: 0 };
+    return queuePip(async (pip) => {
+      const { pipBounds } = await chrome.storage.local.get("pipBounds").catch(() => ({}));
+      if (port !== nativePort || !port.__synced || !engineAllowed) return { ok: false, count: 0 };
+      let count = 0;
+      for (const entry of Object.values(pip)) {
+        // Older saved sessions may omit bound before the very first binding.
+        if (entry.bound || !postPipOpened(entry, pip, pipBounds)) continue;
+        entry.bound = false;
+        entry.lostReason = null;
+        count++;
+      }
+      if (count) {
+        await chrome.storage.session.set({ pip });
+        if (port === nativePort) syncEngineSessionState(pip);
+      }
+      return { ok: true, count };
+    });
   },
   async PATCH_FLOAT_LAYOUT({ patch } = {}) {
     if (!patch || typeof patch !== "object") return { ok: false };
@@ -1320,19 +1571,6 @@ const handlers = {
   },
   async PATCH_SETTINGS({ patch, keepLayoutPos }) {
     const res = await updateSettings((current) => GhostPiPSettings.patch(current, patch));
-    if (res.ok && patch?.enabled === false) {
-      engineAllowed = false;
-      await closeAllPopupPips();
-      await chrome.storage.session.set({ pip: {} });
-      syncEngineSessionState({});
-      broadcastPipSessionsChanged({});
-      setTimeout(() => {
-        if (!engineAllowed) disconnectEngine();
-      }, 60);
-    } else if (res.ok && patch?.enabled === true) {
-      engineAllowed = true;
-      retryEngine();
-    }
     if (res.ok && patch?.dodge?.home && !keepLayoutPos) {
       await updateFloatLayout((cur) => (cur.pos || cur.pipPos ? { ...cur, pos: null, pipPos: null } : null));
       await chrome.storage.local.remove("pipBounds").catch(() => {});
@@ -1340,8 +1578,7 @@ const handlers = {
     return res;
   },
   async INTENT({ intent }) {
-    const fn = INTENTS[intent];
-    return fn ? fn() : { ok: false };
+    return dispatchIntent(intent);
   },
   async MEDIA_ACTION(
     { action, deltaSec = 0, timeSec = null, deltaVolume = 0, volume = null, final = false, fromUi = false, sourceTabId = null } = {},
@@ -1360,6 +1597,9 @@ const handlers = {
     });
   },
   async RECONNECT_ENGINE() {
+    await ready();
+    if (!engineAllowed) return { ok: false, disabled: true };
+    if (nativePort) disconnectEngine();
     retryEngine();
     const { engine } = await chrome.storage.session.get("engine");
     return {

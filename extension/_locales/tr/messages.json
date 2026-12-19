@@ -45,7 +45,8 @@
     "message": "Opaklık %$PCT$",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Video üzerinde kaydırarak da ayarlayabilirsiniz · tıklama geçirme sırasında $HOLD$ + kaydırma kullanın",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Tıklama geçirme sırasında bile $HOLD$ tuşlarını basılı tutarak taşıyabilir, yeniden boyutlandırabilir veya kaydırma tekerleğiyle opaklığı değiştirebilirsiniz.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Kısayol çakışması: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Bağlantıyı yeniden kontrol et"
   },
   "guideEngineNote": {
-    "message": "Motor <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> konumuna yüklenir, yalnızca Chrome'da Tam mod açıkken çalışır ve GhostPiP'i kapattığınızda kapanır. Kaldırmak için <code>uninstall.bat</code> dosyasını çalıştırın."
+    "message": "Motor <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> klasörüne yüklenir. Fare kancası ve zamanlayıcı yalnızca PiP etkinken çalışır. Uzantıda GhostPiP’yi kapattığınızda motor da kapanır. Kaldırmak için <code>uninstall.bat</code> dosyasını çalıştırın."
   },
   "guideAvTitle": {
-    "message": "Antivirüsünüz motoru engellerse"
+    "message": "Güvenlik uyarısı alırsanız"
   },
   "guideAvBody": {
-    "message": "Motor diğer pencerelerin üzerinde şeffaf bir pencere gösterip fare girdisini ilettiği için bazı antivirüs ürünleri (ör. Avast <code>Win64:Evo-gen</code>) imzasız sürümleri yanlışlıkla işaretleyebilir. Motor asla ağı kullanmaz ve dosya toplamaz."
+    "message": "Motor diğer pencerelerin üzerinde saydam bir katman gösterir ve fare girdilerini iletir. Çevrimdışı çalışır, ağa bağlanmaz ve dosya toplamaz. SmartScreen veya antivirüs yazılımı imzasız sürümler için uyarı gösterebilir."
   },
   "guideAv1": {
-    "message": "<code>GhostPiP.Engine.exe</code> dosyasını antivirüs karantinasından geri yükleyin."
+    "message": "Dosyayı GitHub’daki resmî sürümden indirdiğinizi doğrulayın. <code>GhostPiP.Engine.exe</code> dosyasının SHA-256 özetini aynı sürümün <code>SHA256SUMS.txt</code> dosyasındaki değerle karşılaştırın."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> klasörünü antivirüs istisnalarına ekleyin."
+    "message": "Uyarı devam ederse güvenlik yazılımı sağlayıcınızdan dosyayı incelemesini isteyin veya motoru yüklemeden tarayıcının yerleşik PiP özelliğini kullanın."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> dosyasını yeniden çalıştırın."
+    "message": "<code>install.bat</code> dosyasını yalnızca özetler eşleştiğinde ve güvenlik yazılımı dosyaya izin verdiğinde yeniden çalıştırın."
   },
   "guideControlsTitle": {
     "message": "Kontroller"
@@ -338,7 +342,8 @@
     "message": "$SEC$ sn",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Ses $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Kapat"
+  },
+  "quickPresets": {
+    "message": "Hızlı ayarlar"
+  },
+  "presetGaming": {
+    "message": "Oyun"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "İş"
+  },
+  "presetStream": {
+    "message": "Yayın"
+  },
+  "presetLecture": {
+    "message": "Ders"
+  },
+  "presetHide": {
+    "message": "Geçici olarak gizle"
+  },
+  "profilesTitle": {
+    "message": "Uygulama profilleri"
+  },
+  "profilesEnabled": {
+    "message": "Profilleri otomatik uygula"
+  },
+  "profilesHint": {
+    "message": "Motor bağlıyken PiP, etkin uygulamaya göre ayarlanır. Yalnızca eklediğiniz kurallar kaydedilir."
+  },
+  "profileProcessLabel": {
+    "message": "Yürütülebilir dosyanın adı"
+  },
+  "profilePlaceholder": {
+    "message": "Ör. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Son uygulama"
+  },
+  "profileAdd": {
+    "message": "Ekle"
+  },
+  "profileFps": {
+    "message": "FPS (Ters Şeffaflık)"
+  },
+  "profileWork": {
+    "message": "Kodlama ve iş"
+  },
+  "profileStream": {
+    "message": "Yayın ve sohbet"
+  },
+  "profileInvalid": {
+    "message": "En fazla 120 karakterden oluşan bir yürütülebilir dosya adı girin."
+  },
+  "profileDuplicate": {
+    "message": "Bu uygulama için zaten bir kural var."
+  },
+  "profileUnavailable": {
+    "message": "Son kullanılan uygulama bulunamadı. Dosya adını elle girebilirsiniz."
+  },
+  "itemRemove": {
+    "message": "$NAME$ öğesini kaldır",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Korunan HUD alanları"
+  },
+  "zonesHint": {
+    "message": "Alan çizmek için sürükleyin, silmek için alana tıklayın. Motor, “Başka köşeye taşı” modunda bu alanlardan kaçınır."
+  },
+  "zoneProtected": {
+    "message": "Korunan alan"
+  },
+  "zoneLeft": {
+    "message": "Sol alttaki mini harita"
+  },
+  "zoneRight": {
+    "message": "Sağ alttaki mini harita"
+  },
+  "zoneBar": {
+    "message": "Alttaki yetenek çubuğu"
+  },
+  "zoneClear": {
+    "message": "Tümünü temizle"
+  },
+  "zoneFull": {
+    "message": "En fazla 8 alanı koruyabilirsiniz."
+  },
+  "zoneDuplicate": {
+    "message": "Bu alan zaten korunuyor."
+  },
+  "zoneName": {
+    "message": "Alan $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Genişliği ve yüksekliği en az %2 olan bir alan çizin."
+  },
+  "warnForbidden": {
+    "message": "Motora erişim reddedildi. Uzantının kimliği motorda kayıtlı kimlikle eşleşmiyor. Motoru bu uzantı için yeniden yükleyin."
+  },
+  "diagTitle": {
+    "message": "Motor ve PiP tanılaması"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Bağlı PiP pencereleri"
+  },
+  "diagHotkeys": {
+    "message": "Genel kısayollar"
+  },
+  "diagProfile": {
+    "message": "Etkin profil"
+  },
+  "diagReconnect": {
+    "message": "Yeniden bağlan"
+  },
+  "diagRebind": {
+    "message": "Pencereleri tekrar bul"
+  },
+  "diagCopy": {
+    "message": "Tanılama bilgilerini kopyala"
+  },
+  "diagPrivacy": {
+    "message": "Kopyada uygulama adları, URL’ler, altyazılar ve sohbet içeriği yer almaz."
+  },
+  "diagUnknown": {
+    "message": "Kullanılamıyor"
+  },
+  "diagDenied": {
+    "message": "Erişim reddedildi"
+  },
+  "diagOffline": {
+    "message": "Bağlantı kesildi"
+  },
+  "diagMismatch": {
+    "message": "Sürümler eşleşmiyor"
+  },
+  "diagOk": {
+    "message": "Sorun yok"
+  },
+  "diagNone": {
+    "message": "Yok"
+  },
+  "diagConnecting": {
+    "message": "Yeniden bağlanılıyor…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP penceresi aranıyor.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Tanılama bilgileri kopyalandı."
+  },
+  "diagCopyFailed": {
+    "message": "Kopyalanamadı. Pano erişimini kontrol edin."
   }
 }

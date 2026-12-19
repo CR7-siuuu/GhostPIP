@@ -194,7 +194,7 @@ try {
       st.badge === "엔진 연결됨" &&
       st.bannerHidden === true &&
       engineState?.connected === true &&
-      engineState?.engineVersion === "1.1.5" &&
+      engineState?.engineVersion === JSON.parse(read("extension/manifest.json")).version &&
       spawnedPids.length >= 1;
     return {
       ok,

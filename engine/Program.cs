@@ -129,6 +129,8 @@ public static unsafe partial class Program
     private static bool _wasInteractive;
     private static bool _webSessionActive;
     private static bool _lastPeekEmitted;
+    private static nuint _tickTimer;
+    private static bool _testInputPending;
     private static long _lastSeekBackAtMs = -1000;
     private static long _lastSeekForwardAtMs = -1000;
 
@@ -168,10 +170,6 @@ public static unsafe partial class Program
             _pipTracker = new PipTracker(_hwnd, _ghostStyle, msg => _nativeHost.Send(msg), () => _clock.ElapsedMilliseconds, OnPipUnbound);
             _pipTracker.SetDefaultCorner(_settings.Dodge.Home);
 
-            _mouseHookDelegate = OnLowLevelMouse;
-            _mouseHook = SetWindowsHookExW(WH_MOUSE_LL, _mouseHookDelegate, GetModuleHandleW(null), 0);
-
-            SetTimer(_hwnd, TIMER_ID_TICK, TICK_INTERVAL_MS, IntPtr.Zero);
             _nativeHost.Start();
             SendHello(hotkeyErrors);
 
@@ -189,13 +187,58 @@ public static unsafe partial class Program
         }
     }
 
+    // The enclosing open, close or tick synchronizes registrations after tracking settles.
     private static void OnPipUnbound(TrackedPip pip)
     {
         _pointer.Forget(pip.Hwnd);
         if (_holdDrag?.Pip == pip)
             _holdDrag = null;
-        ApplyHotkeys();
-        RefreshHookSnapshot();
+    }
+
+    private static bool ShouldRunActiveLoop() =>
+        _settings.Enabled && Volatile.Read(ref _cleanedUp) == 0 &&
+        (_pipTracker is { Tracked.Count: > 0 } or { HasPending: true } || _webSessionActive ||
+         _hasTestCursor || _testHold.HasValue || _testPeek.HasValue || _testInputPending);
+
+    private static void SyncActiveHooksAndTimer()
+    {
+        if (!ShouldRunActiveLoop())
+        {
+            if (_tickTimer != 0 || _mouseHook != 0)
+                StopActiveLoop();
+            return;
+        }
+
+        if (_tickTimer == 0)
+        {
+            _tickTimer = SetTimer(_hwnd, TIMER_ID_TICK, TICK_INTERVAL_MS, IntPtr.Zero);
+            if (_tickTimer == 0)
+                LogError("SetTimer", new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError()));
+        }
+        if (_mouseHook == IntPtr.Zero)
+        {
+            RefreshHookSnapshot();
+            _mouseHookDelegate ??= OnLowLevelMouse;
+            _mouseHook = SetWindowsHookExW(WH_MOUSE_LL, _mouseHookDelegate, GetModuleHandleW(null), 0);
+            if (_mouseHook == IntPtr.Zero)
+                LogError("SetWindowsHookExW", new System.ComponentModel.Win32Exception(Marshal.GetLastPInvokeError()));
+        }
+    }
+
+    private static void StopActiveLoop()
+    {
+        if (_mouseHook != IntPtr.Zero)
+        {
+            UnhookWindowsHookEx(_mouseHook);
+            _mouseHook = IntPtr.Zero;
+        }
+        if (_tickTimer != 0)
+        {
+            KillTimer(_hwnd, _tickTimer);
+            _tickTimer = 0;
+        }
+        ResetPointerState();
+        _lastPeekEmitted = false;
     }
 
     private static nint CreateHiddenMessageWindow()
@@ -249,7 +292,7 @@ public static unsafe partial class Program
         switch (msg)
         {
             case WM_TIMER:
-                if ((nuint)wParam == TIMER_ID_TICK)
+                if (_tickTimer != 0 && (nuint)wParam == _tickTimer)
                     OnTick();
                 return true;
 
@@ -316,11 +359,15 @@ public static unsafe partial class Program
         _webSessionActive &&
         _pipTracker is { Tracked.Count: > 0 };
 
-    private static string[] ApplyHotkeys() =>
-        _hotkeys?.Apply(_settings.Hotkeys, peek: _settings.EffectivePeek.Enabled, media: MediaHotkeysWanted()) ?? [];
+    private static bool _mediaKeysActive;
+    private static string[] ApplyHotkeys()
+    {
+        _mediaKeysActive = MediaHotkeysWanted();
+        return _hotkeys?.Apply(_settings.Hotkeys, media: _mediaKeysActive) ?? [];
+    }
 
     private static bool IsPassThroughActive() =>
-        _settings.ClickThrough || _settings.EffectivePeek.Enabled;
+        EffectiveSettings.ClickThrough || EffectiveSettings.EffectivePeek.Enabled;
 
     private static void OnHotkey(int id)
     {
@@ -436,8 +483,7 @@ public static unsafe partial class Program
         if (Interlocked.Exchange(ref _cleanedUp, 1) != 0)
             return;
 
-        try { if (_mouseHook != IntPtr.Zero) { UnhookWindowsHookEx(_mouseHook); _mouseHook = IntPtr.Zero; } } catch { }
-        try { if (_hwnd != IntPtr.Zero) KillTimer(_hwnd, TIMER_ID_TICK); } catch { }
+        try { StopActiveLoop(); } catch { }
         try { _ghostStyle.RestoreAll(); } catch { }
         try { _pipTracker?.Dispose(); } catch { }
         try { _hotkeys?.Dispose(); } catch { }

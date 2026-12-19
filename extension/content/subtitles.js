@@ -138,7 +138,7 @@
     return kind === "subtitles" || kind === "captions" || (kind !== "metadata" && kind !== "chapters");
   }
 
-  function observe(getVideoInput, onSubtitle) {
+  function observe(getVideoInput, onSubtitle, { shouldSuppressNativeTracks = false } = {}) {
     const resolveVideo = typeof getVideoInput === "function" ? getVideoInput : () => getVideoInput;
     const emit = typeof onSubtitle === "function" ? onSubtitle : () => {};
     const suppressedTracks = new Set();
@@ -148,22 +148,46 @@
     let stopped = false;
     let throttleTimer = null;
 
+    function restoreTrack(track) {
+      if (!suppressedTracks.delete(track)) return;
+      try {
+        if (track.mode === "hidden") track.mode = "showing";
+      } catch {}
+    }
+
+    function restoreSuppressedTracks() {
+      for (const track of suppressedTracks) restoreTrack(track);
+    }
+
+    function onRemoveTrack({ track }) {
+      if (listenedTracks.delete(track)) track.removeEventListener?.("cuechange", scheduleCheck);
+      restoreTrack(track);
+      scheduleCheck();
+    }
+
+    function unbindTracks() {
+      boundTrackList?.removeEventListener?.("change", scheduleCheck);
+      boundTrackList?.removeEventListener?.("addtrack", scheduleCheck);
+      boundTrackList?.removeEventListener?.("removetrack", onRemoveTrack);
+      boundTrackList = null;
+      for (const track of listenedTracks) track.removeEventListener?.("cuechange", scheduleCheck);
+      listenedTracks.clear();
+      restoreSuppressedTracks();
+    }
+
     function syncTracks(video) {
-      const list = video?.textTracks;
-      if (!list) return [];
+      const list = video?.textTracks ?? null;
       if (boundTrackList !== list) {
-        if (boundTrackList) {
-          try {
-            boundTrackList.removeEventListener("change", scheduleCheck);
-            boundTrackList.removeEventListener("addtrack", scheduleCheck);
-          } catch {}
-        }
+        unbindTracks();
         boundTrackList = list;
-        try {
-          list.addEventListener("change", scheduleCheck);
-          list.addEventListener("addtrack", scheduleCheck);
-        } catch {}
+        list?.addEventListener?.("change", scheduleCheck);
+        list?.addEventListener?.("addtrack", scheduleCheck);
+        list?.addEventListener?.("removetrack", onRemoveTrack);
       }
+      if (!list) return [];
+      const suppress = typeof shouldSuppressNativeTracks === "function"
+        ? shouldSuppressNativeTracks() : shouldSuppressNativeTracks;
+      if (!suppress) restoreSuppressedTracks();
       const active = [];
       for (let i = 0; i < list.length; i++) {
         const track = list[i];
@@ -175,10 +199,12 @@
           } catch {}
         }
         if (track.mode === "showing") {
-          suppressedTracks.add(track);
-          try {
-            track.mode = "hidden";
-          } catch {}
+          if (suppress) {
+            try {
+              track.mode = "hidden";
+              suppressedTracks.add(track);
+            } catch {}
+          }
           active.push(track);
         } else if (suppressedTracks.has(track)) {
           if (track.mode === "hidden") active.push(track);
@@ -204,6 +230,7 @@
 
     function check() {
       if (stopped) return;
+      clearTimeout(throttleTimer);
       throttleTimer = null;
       const video = resolveVideo();
       const tracks = syncTracks(video);
@@ -249,25 +276,7 @@
         throttleTimer = null;
         clearInterval(pollTimer);
         mutObs.disconnect();
-        if (boundTrackList) {
-          try {
-            boundTrackList.removeEventListener("change", scheduleCheck);
-            boundTrackList.removeEventListener("addtrack", scheduleCheck);
-          } catch {}
-          boundTrackList = null;
-        }
-        for (const track of listenedTracks) {
-          try {
-            track.removeEventListener("cuechange", scheduleCheck);
-          } catch {}
-        }
-        listenedTracks.clear();
-        for (const track of suppressedTracks) {
-          try {
-            if (track.mode === "hidden") track.mode = "showing";
-          } catch {}
-        }
-        suppressedTracks.clear();
+        unbindTracks();
       },
     };
   }

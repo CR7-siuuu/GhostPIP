@@ -8,6 +8,8 @@ public static unsafe partial class Program
     /// <summary>Gives the user their mouse back without waiting on the extension, then tells it why.</summary>
     private static void EmergencyRelease()
     {
+        // Do not let the current app immediately re-enable click-through after an emergency.
+        _suspendProfile = _activeProfile is not null;
         _settings = _settings with
         {
             ClickThrough = false,
@@ -27,15 +29,27 @@ public static unsafe partial class Program
 
         while (_nativeHost.TryDequeue(out var msg) && msg is not null)
         {
+            // One-shot test inputs need a live snapshot, even without a persistent test override.
+            if (msg is TestMouseMessage or TestWheelMessage)
+            {
+                _testInputPending = true;
+                SyncActiveHooksAndTimer();
+            }
             switch (msg)
             {
                 case StateMessage stateMsg:
                     ApplyStateMessage(stateMsg.Settings);
+                    if (!_settings.Enabled)
+                        return;
                     break;
 
                 case PipOpenedMessage openedMsg:
                     _pipTracker?.OnPipOpened(openedMsg, _clock.ElapsedMilliseconds);
                     SyncSessionAndPeekState();
+                    break;
+
+                case PipRectUpdatedMessage rectMsg:
+                    _pipTracker?.OnPipRectUpdated(rectMsg);
                     break;
 
                 case PipClosedMessage closedMsg:
@@ -58,6 +72,16 @@ public static unsafe partial class Program
 
                 case PingMessage:
                     _nativeHost.Send(new PongMessage());
+                    break;
+
+                case RequestLastAppMessage:
+                    _nativeHost.Send(new LastAppMessage(RequestLastApp()));
+                    break;
+
+                case TestForegroundAppMessage foreground when Protocol.TestMode:
+                    _testForeground = foreground;
+                    _suspendProfile = false;
+                    RefreshTrackedPeekStyles(SyncSessionAndPeekState());
                     break;
 
                 case LocaleMessage localeMsg:
@@ -125,6 +149,7 @@ public static unsafe partial class Program
                     }
                     break;
             }
+            SyncActiveHooksAndTimer();
         }
 
         RefreshHookSnapshot();
@@ -164,7 +189,7 @@ public static unsafe partial class Program
             _ghostStyle.ResizeLogicalWindow(target.Hwnd, rc.W, nextH);
         }
 
-        if (!target.CustomPos)
+        if (!target.CustomPos && !target.DodgeState.Offset && !ProfileHidden)
             SnapWindowToCorner(target.Hwnd, target.DodgeState.Corner);
 
         if (TryGetLogicalRect(target.Hwnd, out var updated))
@@ -190,10 +215,10 @@ public static unsafe partial class Program
         target.SubtitleText = text;
         if (string.Equals(target.Kind, "native", StringComparison.Ordinal))
         {
-            if (!string.IsNullOrWhiteSpace(text) && target.Subtitle is null)
+            if (!ProfileHidden && !string.IsNullOrWhiteSpace(text) && target.Subtitle is null)
                 target.Subtitle = new SubtitleOverlay();
 
-            bool isPeeking = _settings.EffectivePeek.Enabled && HasActiveMediaSession() && IsPeekDown();
+            bool isPeeking = EffectiveSettings.EffectivePeek.Enabled && HasActiveMediaSession() && IsPeekDown();
             UpdateSubtitleFromWindow(target, ComputeEffectiveOpacity(target, _wasInteractive, isPeeking));
         }
         else
@@ -238,7 +263,7 @@ public static unsafe partial class Program
 
         bool peekNow = SyncSessionAndPeekState();
 
-        if (!IsPassThroughActive() || !_settings.Dodge.Enabled || styleChanged)
+        if (!IsPassThroughActive() || !EffectiveSettings.Dodge.Enabled || styleChanged)
             ClearTrackedFade();
 
         if (homeChanged && _pipTracker is not null && _pipTracker.Tracked.Count > 0)
@@ -277,7 +302,7 @@ public static unsafe partial class Program
 
         double initOpacity = ComputeEffectiveOpacity(pip, isInteractive: false, isPeeking: peekNow);
         bool initClickThrough = IsPassThroughActive();
-        _ghostStyle.Apply(pip.Hwnd, initOpacity, initClickThrough, hideHeader: true, allowZeroAlpha: _settings.EffectivePeek.Enabled);
+        _ghostStyle.Apply(pip.Hwnd, initOpacity, initClickThrough, hideHeader: true, allowZeroAlpha: EffectiveSettings.AllowZeroAlpha);
 
         if (!TryGetLogicalRect(pip.Hwnd, out var initRc))
             return;

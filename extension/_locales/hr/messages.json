@@ -246,22 +246,22 @@
     "message": "Ponovno provjeri vezu"
   },
   "guideEngineNote": {
-    "message": "Motor se instalira u <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, radi samo dok je u Chromeu otvoren puni način i zatvara se kad isključite GhostPiP. Za uklanjanje pokrenite <code>uninstall.bat</code>."
+    "message": "Motor se instalira u mapu <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Presretanje događaja miša i mjerač vremena rade samo dok je PiP aktivan. Kad isključite GhostPiP u proširenju, motor prestaje raditi. Za deinstalaciju pokrenite <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Ako antivirusni program blokira motor"
+    "message": "Ako se pojavi sigurnosno upozorenje"
   },
   "guideAvBody": {
-    "message": "Motor prikazuje prozirni prozor iznad drugih prozora i prosljeđuje unos mišem, pa neki antivirusni programi (npr. Avast <code>Win64:Evo-gen</code>) mogu greškom označiti nepotpisane verzije. Nikad ne koristi mrežu niti prikuplja datoteke."
+    "message": "Motor prikazuje proziran sloj iznad drugih prozora i prosljeđuje unose mišem. Radi lokalno, bez pristupa mreži i prikupljanja datoteka. SmartScreen ili antivirusni program može prikazati upozorenje za nepotpisane verzije."
   },
   "guideAv1": {
-    "message": "Vratite <code>GhostPiP.Engine.exe</code> iz karantene antivirusnog programa."
+    "message": "Provjerite jeste li preuzeli službeno izdanje s GitHuba. Usporedite SHA-256 sažetak datoteke <code>GhostPiP.Engine.exe</code> s vrijednošću u datoteci <code>SHA256SUMS.txt</code> za isto izdanje."
   },
   "guideAv2": {
-    "message": "Dodajte mapu <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> u iznimke antivirusnog programa."
+    "message": "Ako se upozorenje i dalje prikazuje, zatražite analizu datoteke od dobavljača sigurnosnog programa ili upotrijebite ugrađeni PiP preglednika bez instaliranja motora."
   },
   "guideAv3": {
-    "message": "Ponovno pokrenite <code>install.bat</code>."
+    "message": "Ponovno pokrenite <code>install.bat</code> samo ako se vrijednosti podudaraju i sigurnosni program dopušta pokretanje datoteke."
   },
   "guideControlsTitle": {
     "message": "Kontrole"
@@ -342,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "Glasnoća $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Zatvori"
+  },
+  "quickPresets": {
+    "message": "Brze postavke"
+  },
+  "presetGaming": {
+    "message": "Igre"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Rad"
+  },
+  "presetStream": {
+    "message": "Uživo"
+  },
+  "presetLecture": {
+    "message": "Nastava"
+  },
+  "presetHide": {
+    "message": "Privremeno sakrij"
+  },
+  "profilesTitle": {
+    "message": "Profili aplikacija"
+  },
+  "profilesEnabled": {
+    "message": "Automatski primijeni profile"
+  },
+  "profilesHint": {
+    "message": "Kad je motor povezan, PiP se prilagođava aktivnoj aplikaciji. Spremaju se samo pravila koja dodate."
+  },
+  "profileProcessLabel": {
+    "message": "Naziv izvršne datoteke"
+  },
+  "profilePlaceholder": {
+    "message": "Npr. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Zadnja aplikacija"
+  },
+  "profileAdd": {
+    "message": "Dodaj"
+  },
+  "profileFps": {
+    "message": "FPS (Obrnuta prozirnost)"
+  },
+  "profileWork": {
+    "message": "Programiranje i rad"
+  },
+  "profileStream": {
+    "message": "Prijenos i razgovor"
+  },
+  "profileInvalid": {
+    "message": "Unesite naziv izvršne datoteke (do 120 znakova)."
+  },
+  "profileDuplicate": {
+    "message": "Za ovu aplikaciju već postoji pravilo."
+  },
+  "profileUnavailable": {
+    "message": "Nije pronađena nedavno korištena aplikacija. Naziv datoteke možete unijeti ručno."
+  },
+  "itemRemove": {
+    "message": "Ukloni $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zaštićena područja HUD-a"
+  },
+  "zonesHint": {
+    "message": "Povucite da biste nacrtali područje. Kliknite ga da biste ga uklonili. U načinu rada „Premjesti u drugi kut” motor izbjegava ta područja."
+  },
+  "zoneProtected": {
+    "message": "Zaštićeno područje"
+  },
+  "zoneLeft": {
+    "message": "Minikarta dolje lijevo"
+  },
+  "zoneRight": {
+    "message": "Minikarta dolje desno"
+  },
+  "zoneBar": {
+    "message": "Traka vještina pri dnu"
+  },
+  "zoneClear": {
+    "message": "Izbriši sve"
+  },
+  "zoneFull": {
+    "message": "Možete zaštititi do 8 područja."
+  },
+  "zoneDuplicate": {
+    "message": "Ovo je područje već zaštićeno."
+  },
+  "zoneName": {
+    "message": "Područje $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Širina i visina označenog područja moraju biti najmanje 2 %."
+  },
+  "warnForbidden": {
+    "message": "Pristup motoru je odbijen. ID proširenja ne odgovara ID-u registriranom u motoru. Ponovno instalirajte motor za ovo proširenje."
+  },
+  "diagTitle": {
+    "message": "Dijagnostika motora i PiP-a"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Povezani PiP prozori"
+  },
+  "diagHotkeys": {
+    "message": "Globalni prečaci"
+  },
+  "diagProfile": {
+    "message": "Aktivni profil"
+  },
+  "diagReconnect": {
+    "message": "Ponovno poveži"
+  },
+  "diagRebind": {
+    "message": "Ponovno pronađi prozore"
+  },
+  "diagCopy": {
+    "message": "Kopiraj dijagnostičke podatke"
+  },
+  "diagPrivacy": {
+    "message": "Kopija ne sadrži nazive aplikacija, URL-ove, titlove ni sadržaj razgovora."
+  },
+  "diagUnknown": {
+    "message": "Nedostupno"
+  },
+  "diagDenied": {
+    "message": "Pristup odbijen"
+  },
+  "diagOffline": {
+    "message": "Nije povezano"
+  },
+  "diagMismatch": {
+    "message": "Verzije se razlikuju"
+  },
+  "diagOk": {
+    "message": "U redu"
+  },
+  "diagNone": {
+    "message": "Nema"
+  },
+  "diagConnecting": {
+    "message": "Ponovno povezivanje…"
+  },
+  "diagRetryCount": {
+    "message": "Traženje PiP prozora (broj: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Dijagnostički podaci su kopirani."
+  },
+  "diagCopyFailed": {
+    "message": "Kopiranje nije uspjelo. Provjerite pristup međuspremniku."
   }
 }

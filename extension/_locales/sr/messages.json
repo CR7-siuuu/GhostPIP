@@ -45,7 +45,8 @@
     "message": "Непрозирност $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Можете и да скролујете изнад видеа · током клика кроз користите $HOLD$ + скроловање",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Чак и током клика кроз, држите $HOLD$ да померите прозор, промените величину или точкићем миша подесите непрозирност.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Сукоб пречица: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Поново провери везу"
   },
   "guideEngineNote": {
-    "message": "Мотор се инсталира у <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, ради само док је у Chrome-у отворен пун режим и затвара се када искључите GhostPiP. Да бисте га уклонили, покрените <code>uninstall.bat</code>."
+    "message": "Мотор се инсталира у фасциклу <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Пресретање догађаја миша и тајмер раде само док је PiP активан. Када искључите GhostPiP у додатку, мотор се затвара. Да бисте га деинсталирали, покрените <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Ако антивирус блокира мотор"
+    "message": "Ако се појави безбедносно упозорење"
   },
   "guideAvBody": {
-    "message": "Мотор приказује провидни прозор изнад других прозора и прослеђује унос миша, па неки антивируси (нпр. Avast <code>Win64:Evo-gen</code>) могу грешком означити непотписане верзије. Никада не користи мрежу нити прикупља датотеке."
+    "message": "Мотор приказује провидан слој преко других прозора и прослеђује унос мишем. Ради локално, без приступа мрежи и прикупљања датотека. SmartScreen или антивирусни програм може да прикаже упозорење за непотписане верзије."
   },
   "guideAv1": {
-    "message": "Вратите <code>GhostPiP.Engine.exe</code> из карантина антивируса."
+    "message": "Проверите да ли сте преузели званично издање са платформе GitHub. Упоредите SHA-256 хеш датотеке <code>GhostPiP.Engine.exe</code> са вредношћу у датотеци <code>SHA256SUMS.txt</code> за исто издање."
   },
   "guideAv2": {
-    "message": "Додајте фасциклу <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> у изузетке антивируса."
+    "message": "Ако се упозорење и даље приказује, затражите анализу датотеке од добављача безбедносног софтвера или користите уграђени PiP прегледача без инсталирања мотора."
   },
   "guideAv3": {
-    "message": "Поново покрените <code>install.bat</code>."
+    "message": "Поново покрените <code>install.bat</code> само ако се хешеви подударају и безбедносни софтвер дозвољава покретање датотеке."
   },
   "guideControlsTitle": {
     "message": "Контроле"
@@ -338,7 +342,8 @@
     "message": "$SEC$ с",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Јачина $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Затвори"
+  },
+  "quickPresets": {
+    "message": "Брза подешавања"
+  },
+  "presetGaming": {
+    "message": "Игре"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Рад"
+  },
+  "presetStream": {
+    "message": "Уживо"
+  },
+  "presetLecture": {
+    "message": "Настава"
+  },
+  "presetHide": {
+    "message": "Привремено сакриј"
+  },
+  "profilesTitle": {
+    "message": "Профили апликација"
+  },
+  "profilesEnabled": {
+    "message": "Аутоматски примењуј профиле"
+  },
+  "profilesHint": {
+    "message": "Када је мотор повезан, PiP се прилагођава активној апликацији. Чувају се само правила која додате."
+  },
+  "profileProcessLabel": {
+    "message": "Назив извршне датотеке"
+  },
+  "profilePlaceholder": {
+    "message": "Нпр. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Последња апликација"
+  },
+  "profileAdd": {
+    "message": "Додај"
+  },
+  "profileFps": {
+    "message": "FPS (Обрнута провидност)"
+  },
+  "profileWork": {
+    "message": "Програмирање и рад"
+  },
+  "profileStream": {
+    "message": "Пренос и ћаскање"
+  },
+  "profileInvalid": {
+    "message": "Унесите назив извршне датотеке (до 120 знакова)."
+  },
+  "profileDuplicate": {
+    "message": "За ову апликацију већ постоји правило."
+  },
+  "profileUnavailable": {
+    "message": "Није пронађена недавно коришћена апликација. Назив датотеке можете да унесете ручно."
+  },
+  "itemRemove": {
+    "message": "Уклони $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Заштићене области HUD-а"
+  },
+  "zonesHint": {
+    "message": "Превуците мишем да бисте нацртали област. Кликните на њу да бисте је уклонили. У режиму „Помери у други угао“ мотор избегава ове области."
+  },
+  "zoneProtected": {
+    "message": "Заштићена област"
+  },
+  "zoneLeft": {
+    "message": "Мини-мапа доле лево"
+  },
+  "zoneRight": {
+    "message": "Мини-мапа доле десно"
+  },
+  "zoneBar": {
+    "message": "Трака вештина при дну"
+  },
+  "zoneClear": {
+    "message": "Обриши све"
+  },
+  "zoneFull": {
+    "message": "Можете да заштитите највише 8 области."
+  },
+  "zoneDuplicate": {
+    "message": "Ова област је већ заштићена."
+  },
+  "zoneName": {
+    "message": "Област $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Нацртајте област чија су ширина и висина најмање по 2%."
+  },
+  "warnForbidden": {
+    "message": "Приступ мотору је одбијен. ИД додатка се не подудара са ИД-ом регистрованим у мотору. Поново инсталирајте мотор за овај додатак."
+  },
+  "diagTitle": {
+    "message": "Дијагностика мотора и PiP-а"
+  },
+  "diagEngine": {
+    "message": "Мотор"
+  },
+  "diagProtocol": {
+    "message": "Протокол"
+  },
+  "diagBindings": {
+    "message": "Повезани PiP прозори"
+  },
+  "diagHotkeys": {
+    "message": "Глобалне пречице"
+  },
+  "diagProfile": {
+    "message": "Активни профил"
+  },
+  "diagReconnect": {
+    "message": "Повежи поново"
+  },
+  "diagRebind": {
+    "message": "Поново пронађи прозоре"
+  },
+  "diagCopy": {
+    "message": "Копирај дијагностичке податке"
+  },
+  "diagPrivacy": {
+    "message": "Копија не садржи називе апликација, URL адресе, титлове ни садржај ћаскања."
+  },
+  "diagUnknown": {
+    "message": "Недоступно"
+  },
+  "diagDenied": {
+    "message": "Приступ одбијен"
+  },
+  "diagOffline": {
+    "message": "Није повезано"
+  },
+  "diagMismatch": {
+    "message": "Верзије се разликују"
+  },
+  "diagOk": {
+    "message": "У реду"
+  },
+  "diagNone": {
+    "message": "Нема"
+  },
+  "diagConnecting": {
+    "message": "Поновно повезивање…"
+  },
+  "diagRetryCount": {
+    "message": "Претрага PiP прозора (број: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Дијагностички подаци су копирани."
+  },
+  "diagCopyFailed": {
+    "message": "Копирање није успело. Проверите приступ привременој меморији."
   }
 }

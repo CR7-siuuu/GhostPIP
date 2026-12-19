@@ -45,7 +45,8 @@
     "message": "Αδιαφάνεια $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Μπορείτε επίσης να κάνετε κύλιση πάνω στο βίντεο · με διέλευση κλικ χρησιμοποιήστε $HOLD$ + κύλιση",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Ακόμη και με διέλευση κλικ, κρατήστε πατημένο το $HOLD$ για μετακίνηση, αλλαγή μεγέθους ή ρύθμιση της αδιαφάνειας με τη ροδέλα.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Διένεξη συντομεύσεων: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Νέος έλεγχος σύνδεσης"
   },
   "guideEngineNote": {
-    "message": "Η μηχανή εγκαθίσταται στο <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, εκτελείται μόνο όσο το Chrome έχει ανοιχτή την πλήρη λειτουργία και τερματίζεται όταν απενεργοποιείτε το GhostPiP. Για κατάργηση, εκτελέστε το <code>uninstall.bat</code>."
+    "message": "Η μηχανή εγκαθίσταται στον φάκελο <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Η αναχαίτιση συμβάντων του ποντικιού και το χρονόμετρο λειτουργούν μόνο όταν το PiP είναι ενεργό. Αν απενεργοποιήσετε το GhostPiP στην επέκταση, η μηχανή κλείνει. Για απεγκατάσταση εκτελέστε το <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Αν το antivirus μπλοκάρει τη μηχανή"
+    "message": "Αν εμφανιστεί προειδοποίηση ασφαλείας"
   },
   "guideAvBody": {
-    "message": "Η μηχανή εμφανίζει ένα διάφανο παράθυρο πάνω από άλλα παράθυρα και προωθεί την είσοδο του ποντικιού, οπότε ορισμένα προγράμματα antivirus (π.χ. Avast <code>Win64:Evo-gen</code>) μπορεί να επισημάνουν λανθασμένα μη υπογεγραμμένες εκδόσεις. Δεν χρησιμοποιεί ποτέ το δίκτυο ούτε συλλέγει αρχεία."
+    "message": "Η μηχανή προβάλλει ένα διαφανές επίπεδο πάνω από άλλα παράθυρα και προωθεί τις ενέργειες του ποντικιού. Λειτουργεί τοπικά, χωρίς πρόσβαση στο δίκτυο ή συλλογή αρχείων. Το SmartScreen ή το πρόγραμμα προστασίας από ιούς μπορεί να εμφανίσει προειδοποίηση για ανυπόγραφες εκδόσεις."
   },
   "guideAv1": {
-    "message": "Επαναφέρετε το <code>GhostPiP.Engine.exe</code> από την καραντίνα του antivirus."
+    "message": "Βεβαιωθείτε ότι κατεβάσατε την επίσημη έκδοση από το GitHub. Συγκρίνετε την τιμή SHA-256 του <code>GhostPiP.Engine.exe</code> με την αντίστοιχη τιμή στο <code>SHA256SUMS.txt</code> της ίδιας έκδοσης."
   },
   "guideAv2": {
-    "message": "Προσθέστε τον φάκελο <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> στις εξαιρέσεις του antivirus."
+    "message": "Αν η προειδοποίηση επιμένει, ζητήστε από τον πάροχο του λογισμικού ασφαλείας να αναλύσει το αρχείο ή χρησιμοποιήστε το ενσωματωμένο PiP του προγράμματος περιήγησης χωρίς τη μηχανή."
   },
   "guideAv3": {
-    "message": "Εκτελέστε ξανά το <code>install.bat</code>."
+    "message": "Εκτελέστε ξανά το <code>install.bat</code> μόνο αν οι τιμές συμφωνούν και το λογισμικό ασφαλείας επιτρέπει την εκτέλεση του αρχείου."
   },
   "guideControlsTitle": {
     "message": "Χειρισμός"
@@ -338,7 +342,8 @@
     "message": "$SEC$ δευτ.",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Ένταση $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Κλείσιμο"
+  },
+  "quickPresets": {
+    "message": "Γρήγορες ρυθμίσεις"
+  },
+  "presetGaming": {
+    "message": "Παιχνίδι"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Εργασία"
+  },
+  "presetStream": {
+    "message": "Ζωντανά"
+  },
+  "presetLecture": {
+    "message": "Μάθημα"
+  },
+  "presetHide": {
+    "message": "Προσωρινή απόκρυψη"
+  },
+  "profilesTitle": {
+    "message": "Προφίλ εφαρμογών"
+  },
+  "profilesEnabled": {
+    "message": "Αυτόματη εφαρμογή προφίλ"
+  },
+  "profilesHint": {
+    "message": "Όταν η μηχανή είναι συνδεδεμένη, το PiP προσαρμόζεται στην ενεργή εφαρμογή. Αποθηκεύονται μόνο οι κανόνες που προσθέτετε."
+  },
+  "profileProcessLabel": {
+    "message": "Όνομα εκτελέσιμου αρχείου"
+  },
+  "profilePlaceholder": {
+    "message": "π.χ. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Πρόσφατη εφαρμογή"
+  },
+  "profileAdd": {
+    "message": "Προσθήκη"
+  },
+  "profileFps": {
+    "message": "FPS (Αντίστροφη διαφάνεια)"
+  },
+  "profileWork": {
+    "message": "Προγραμματισμός και εργασία"
+  },
+  "profileStream": {
+    "message": "Μετάδοση και συνομιλία"
+  },
+  "profileInvalid": {
+    "message": "Εισαγάγετε το όνομα του εκτελέσιμου αρχείου (έως 120 χαρακτήρες)."
+  },
+  "profileDuplicate": {
+    "message": "Υπάρχει ήδη κανόνας για αυτήν την εφαρμογή."
+  },
+  "profileUnavailable": {
+    "message": "Δεν βρέθηκε πρόσφατη εφαρμογή. Μπορείτε να πληκτρολογήσετε το όνομα του εκτελέσιμου αρχείου."
+  },
+  "itemRemove": {
+    "message": "Κατάργηση $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Προστατευμένες ζώνες HUD"
+  },
+  "zonesHint": {
+    "message": "Σύρετε για να σχεδιάσετε μια ζώνη. Κάντε κλικ πάνω της για να τη διαγράψετε. Στη λειτουργία «Μετακίνηση σε άλλη γωνία» η μηχανή αποφεύγει αυτές τις ζώνες."
+  },
+  "zoneProtected": {
+    "message": "Προστατευμένη ζώνη"
+  },
+  "zoneLeft": {
+    "message": "Μικρός χάρτης κάτω αριστερά"
+  },
+  "zoneRight": {
+    "message": "Μικρός χάρτης κάτω δεξιά"
+  },
+  "zoneBar": {
+    "message": "Γραμμή δεξιοτήτων στο κάτω μέρος"
+  },
+  "zoneClear": {
+    "message": "Εκκαθάριση όλων"
+  },
+  "zoneFull": {
+    "message": "Μπορείτε να προστατεύσετε έως 8 ζώνες."
+  },
+  "zoneDuplicate": {
+    "message": "Αυτή η ζώνη προστατεύεται ήδη."
+  },
+  "zoneName": {
+    "message": "Ζώνη $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Σχεδιάστε μια ζώνη με πλάτος τουλάχιστον 2% και ύψος τουλάχιστον 2%."
+  },
+  "warnForbidden": {
+    "message": "Δεν επιτρέπεται η πρόσβαση στη μηχανή. Το αναγνωριστικό της επέκτασης δεν ταιριάζει με αυτό που έχει καταχωριστεί στη μηχανή. Εγκαταστήστε ξανά τη μηχανή για αυτήν την επέκταση."
+  },
+  "diagTitle": {
+    "message": "Διαγνωστικός έλεγχος μηχανής και PiP"
+  },
+  "diagEngine": {
+    "message": "Μηχανή"
+  },
+  "diagProtocol": {
+    "message": "Πρωτόκολλο"
+  },
+  "diagBindings": {
+    "message": "Συνδεδεμένα παράθυρα PiP"
+  },
+  "diagHotkeys": {
+    "message": "Καθολικές συντομεύσεις"
+  },
+  "diagProfile": {
+    "message": "Ενεργό προφίλ"
+  },
+  "diagReconnect": {
+    "message": "Επανασύνδεση"
+  },
+  "diagRebind": {
+    "message": "Νέα αναζήτηση παραθύρων"
+  },
+  "diagCopy": {
+    "message": "Αντιγραφή διαγνωστικών"
+  },
+  "diagPrivacy": {
+    "message": "Το αντίγραφο δεν περιέχει ονόματα εφαρμογών, διευθύνσεις URL, υπότιτλους ή μηνύματα συνομιλίας."
+  },
+  "diagUnknown": {
+    "message": "Μη διαθέσιμο"
+  },
+  "diagDenied": {
+    "message": "Άρνηση πρόσβασης"
+  },
+  "diagOffline": {
+    "message": "Χωρίς σύνδεση"
+  },
+  "diagMismatch": {
+    "message": "Ασυμφωνία εκδόσεων"
+  },
+  "diagOk": {
+    "message": "Εντάξει"
+  },
+  "diagNone": {
+    "message": "Κανένα"
+  },
+  "diagConnecting": {
+    "message": "Επανασύνδεση…"
+  },
+  "diagRetryCount": {
+    "message": "Αναζήτηση παραθύρων PiP (πλήθος: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Τα διαγνωστικά αντιγράφηκαν."
+  },
+  "diagCopyFailed": {
+    "message": "Η αντιγραφή απέτυχε. Ελέγξτε την πρόσβαση στο πρόχειρο."
   }
 }

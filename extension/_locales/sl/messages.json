@@ -45,7 +45,8 @@
     "message": "Neprosojnost $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Kolesce lahko vrtite tudi nad videom · med klikom skozi uporabite $HOLD$ + kolesce",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Tudi med klikom skozi pridržite $HOLD$, da premaknete okno, spremenite velikost ali s kolescem prilagodite neprosojnost.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Spor bližnjic: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Znova preveri povezavo"
   },
   "guideEngineNote": {
-    "message": "Pogon se namesti v <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, deluje le, ko je v Chromu odprt polni način, in se zapre, ko izklopite GhostPiP. Če ga želite odstraniti, zaženite <code>uninstall.bat</code>."
+    "message": "Pogon se namesti v mapo <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Prestrezanje dogodkov miške in časovnik delujeta samo, ko je PiP aktiven. Ko v razširitvi izklopite GhostPiP, se pogon zapre. Za odstranitev zaženite <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Če protivirusni program blokira pogon"
+    "message": "Če se prikaže varnostno opozorilo"
   },
   "guideAvBody": {
-    "message": "Pogon prikazuje prosojno okno nad drugimi okni in posreduje vnos miške, zato lahko nekateri protivirusni programi (npr. Avast <code>Win64:Evo-gen</code>) pomotoma označijo nepodpisane različice. Nikoli ne uporablja omrežja in ne zbira datotek."
+    "message": "Pogon nad drugimi okni prikazuje prosojno plast in posreduje vnose miške. Deluje lokalno, brez dostopa do omrežja in brez zbiranja datotek. SmartScreen ali protivirusni program lahko pri nepodpisanih različicah prikaže opozorilo."
   },
   "guideAv1": {
-    "message": "Obnovite <code>GhostPiP.Engine.exe</code> iz karantene protivirusnega programa."
+    "message": "Preverite, ali ste prenesli uradno izdajo s platforme GitHub. Primerjajte zgoščeno vrednost SHA-256 datoteke <code>GhostPiP.Engine.exe</code> z vrednostjo v datoteki <code>SHA256SUMS.txt</code> za isto izdajo."
   },
   "guideAv2": {
-    "message": "Dodajte mapo <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> med izjeme protivirusnega programa."
+    "message": "Če se opozorilo ponavlja, prosite ponudnika varnostnega programa za analizo datoteke ali uporabite vgrajeni PiP brskalnika brez namestitve pogona."
   },
   "guideAv3": {
-    "message": "Znova zaženite <code>install.bat</code>."
+    "message": "Znova zaženite <code>install.bat</code> le, če se vrednosti ujemata in varnostni program dovoli zagon datoteke."
   },
   "guideControlsTitle": {
     "message": "Kontrolniki"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Glasnost $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Zapri"
+  },
+  "quickPresets": {
+    "message": "Hitre nastavitve"
+  },
+  "presetGaming": {
+    "message": "Igre"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Delo"
+  },
+  "presetStream": {
+    "message": "V živo"
+  },
+  "presetLecture": {
+    "message": "Pouk"
+  },
+  "presetHide": {
+    "message": "Začasno skrij"
+  },
+  "profilesTitle": {
+    "message": "Profili aplikacij"
+  },
+  "profilesEnabled": {
+    "message": "Samodejno uporabi profile"
+  },
+  "profilesHint": {
+    "message": "Ko je pogon povezan, se PiP prilagodi aktivni aplikaciji. Shranijo se le pravila, ki jih dodate sami."
+  },
+  "profileProcessLabel": {
+    "message": "Ime izvršljive datoteke"
+  },
+  "profilePlaceholder": {
+    "message": "Npr. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Zadnja aplikacija"
+  },
+  "profileAdd": {
+    "message": "Dodaj"
+  },
+  "profileFps": {
+    "message": "FPS (Obratna prosojnost)"
+  },
+  "profileWork": {
+    "message": "Programiranje in delo"
+  },
+  "profileStream": {
+    "message": "Pretakanje in klepet"
+  },
+  "profileInvalid": {
+    "message": "Vnesite ime izvršljive datoteke (do 120 znakov)."
+  },
+  "profileDuplicate": {
+    "message": "Za to aplikacijo že obstaja pravilo."
+  },
+  "profileUnavailable": {
+    "message": "Nedavno uporabljene aplikacije ni bilo mogoče najti. Ime datoteke lahko vnesete ročno."
+  },
+  "itemRemove": {
+    "message": "Odstrani $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zaščitena območja HUD"
+  },
+  "zonesHint": {
+    "message": "Z vlečenjem narišite območje. S klikom ga odstranite. V načinu »Premakni v drug kot« se pogon tem območjem izogiba."
+  },
+  "zoneProtected": {
+    "message": "Zaščiteno območje"
+  },
+  "zoneLeft": {
+    "message": "Mali zemljevid levo spodaj"
+  },
+  "zoneRight": {
+    "message": "Mali zemljevid desno spodaj"
+  },
+  "zoneBar": {
+    "message": "Vrstica spretnosti spodaj"
+  },
+  "zoneClear": {
+    "message": "Počisti vse"
+  },
+  "zoneFull": {
+    "message": "Zaščitite lahko do 8 območij."
+  },
+  "zoneDuplicate": {
+    "message": "To območje je že zaščiteno."
+  },
+  "zoneName": {
+    "message": "Območje $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Narišite območje, široko in visoko vsaj 2 %."
+  },
+  "warnForbidden": {
+    "message": "Dostop do pogona je zavrnjen. ID razširitve se ne ujema z ID-jem, registriranim v pogonu. Znova namestite pogon za to razširitev."
+  },
+  "diagTitle": {
+    "message": "Diagnostika pogona in PiP"
+  },
+  "diagEngine": {
+    "message": "Pogon"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Povezana okna PiP"
+  },
+  "diagHotkeys": {
+    "message": "Globalne bližnjice"
+  },
+  "diagProfile": {
+    "message": "Aktivni profil"
+  },
+  "diagReconnect": {
+    "message": "Znova poveži"
+  },
+  "diagRebind": {
+    "message": "Znova poišči okna"
+  },
+  "diagCopy": {
+    "message": "Kopiraj diagnostične podatke"
+  },
+  "diagPrivacy": {
+    "message": "Kopija ne vključuje imen aplikacij, naslovov URL, podnapisov ali vsebine klepeta."
+  },
+  "diagUnknown": {
+    "message": "Ni na voljo"
+  },
+  "diagDenied": {
+    "message": "Dostop zavrnjen"
+  },
+  "diagOffline": {
+    "message": "Ni povezave"
+  },
+  "diagMismatch": {
+    "message": "Različici se ne ujemata"
+  },
+  "diagOk": {
+    "message": "V redu"
+  },
+  "diagNone": {
+    "message": "Brez"
+  },
+  "diagConnecting": {
+    "message": "Vnovično povezovanje…"
+  },
+  "diagRetryCount": {
+    "message": "Iskanje oken PiP (število: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostični podatki so kopirani."
+  },
+  "diagCopyFailed": {
+    "message": "Kopiranje ni uspelo. Preverite dostop do odložišča."
   }
 }

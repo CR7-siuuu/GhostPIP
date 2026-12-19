@@ -148,11 +148,15 @@
     return Math.min(RECONNECT_MAX_MS, RECONNECT_BASE_MS * 2 ** Math.max(0, attempt));
   }
 
-  // "Forbidden" means a host manifest exists but does not list this extension, which is also "not installed for us".
+  function classifyHostError(message) {
+    if (/access to the specified native messaging host is forbidden/i.test(message)) return "forbidden";
+    if (/native messaging host not found/i.test(message)) return "missing";
+    return null;
+  }
+
+  // Both permanent errors should suppress automatic retries, including for older callers.
   function isHostMissingError(message) {
-    return /native messaging host not found|access to the specified native messaging host is forbidden/i.test(
-      String(message || ""),
-    );
+    return classifyHostError(message) !== null;
   }
 
   function isAllowedChatUrl(url) {
@@ -186,6 +190,30 @@
       remove(CHAT_CSP_REGEX, "content-security-policy");
     }
     return rules;
+  }
+
+  // Both PiP windows build their UI before Chrome reports the actual window rect.
+  // Wait for the worker to install the session rules before navigating the iframe.
+  function createChatSession(send, attach) {
+    let opened = false;
+    let visible = false;
+    async function setVisible(next) {
+      visible = next;
+      if (!opened) return;
+      const res = await send({ type: "PIP_CHAT_STATE", visible });
+      if (res?.ok && visible && next) attach();
+    }
+    async function open(message) {
+      const initial = visible;
+      const res = await send({ ...message, chatVisible: initial });
+      if (res?.ok) {
+        opened = true;
+        if (initial !== visible) await setVisible(visible);
+        else if (visible && res.chatVisible !== false) attach();
+      }
+      return res;
+    }
+    return { open, setVisible };
   }
 
   function siteIdFrom(site, url) {
@@ -277,13 +305,18 @@
 
   function boostVideoSdp(sdp) {
     if (typeof sdp !== "string") return sdp;
-    let out = sdp.replace(/(m=video .*\r\n)/, "$1b=AS:12000\r\n");
-    out = out.replace(
-      /(a=fmtp:\d+ )([^\r\n]*)/g,
-      (_m, p1, p2) =>
-        `${p1}${p2};x-google-min-bitrate=4000;x-google-start-bitrate=8000;x-google-max-bitrate=12000`,
-    );
-    return out;
+    return sdp.split(/(?=^m=)/m).map((section) => {
+      if (!section.startsWith("m=video ")) return section;
+      if (!/^b=AS:/im.test(section)) {
+        section = section.replace(/^(m=video [^\r\n]*)(\r?\n)/, "$1$2b=AS:12000$2");
+      }
+      return section.replace(/^a=fmtp:\d+ [^\r\n]*/gm, (line) => {
+        if (/x-google-max-bitrate=/i.test(line)) return line;
+        if (!/x-google-min-bitrate=/i.test(line)) line += ";x-google-min-bitrate=4000";
+        if (!/x-google-start-bitrate=/i.test(line)) line += ";x-google-start-bitrate=8000";
+        return line + ";x-google-max-bitrate=12000";
+      });
+    }).join("");
   }
 
   function resizePipWindow(w, deltaH) {
@@ -545,8 +578,10 @@
     isEngineMessage,
     reconnectDelayMs,
     isHostMissingError,
+    classifyHostError,
     isAllowedChatUrl,
     chatFramingRules,
+    createChatSession,
     chatUrlFor,
     mediaTargetCandidates,
     pickFallbackTab,

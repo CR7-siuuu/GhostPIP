@@ -39,15 +39,19 @@
     ".pzp-ad-skip-button",
     "[class*='pzp-ad'] button[class*='skip' i]",
     "[class*='ad_skip' i]",
-    "#skip_btn",
     "#da_btn_skip",
     ".da_skip",
-    ".btn_skip",
-    "button[data-role='skip']",
     "[aria-label*='광고 건너뛰기']",
     "[aria-label*='Skip Ad' i]",
     "[aria-label*='Skip Ads' i]",
   ].join(",");
+  const GENERIC_SKIP = "#skip_btn, .btn_skip, button[data-role='skip']";
+  const YOUTUBE_AD_PLAYER =
+    "#movie_player.ad-showing, #movie_player.ad-interrupting, .html5-video-player.ad-showing, .html5-video-player.ad-interrupting";
+
+  function isYouTubeAd(video) {
+    return /(^|\.)youtube\.com$/i.test(globalThis.location?.hostname) && Boolean(video?.closest?.(YOUTUBE_AD_PLAYER));
+  }
 
   function isVisibleElement(el) {
     if (!el || !el.isConnected || el.disabled) return false;
@@ -58,16 +62,16 @@
   }
 
   function findSkipAdElement(video) {
-    for (const el of document.querySelectorAll(AD_SKIP_SELECTORS)) {
+    const player = video?.closest?.(
+      "#movie_player, .html5-video-player, .pzp, .pzp-pc, [class*='live_player'], #livePlayer, .video_box, [class*='video-player']",
+    );
+    for (const el of document.querySelectorAll(`${AD_SKIP_SELECTORS},${GENERIC_SKIP}`)) {
       if (!isVisibleElement(el)) continue;
       const label = `${el.textContent || ""} ${el.getAttribute("aria-label") || ""}`.trim();
       if (isContentSkipLabel(label)) continue;
-      return el;
+      if (el.matches?.(AD_SKIP_SELECTORS) || isAdSkipLabel(label) || player?.contains(el)) return el;
     }
-    const container =
-      video?.closest?.(
-        "#movie_player, .html5-video-player, .pzp, [class*='live_player'], #livePlayer, .video_box, [class*='video-player']",
-      ) || video?.parentElement?.parentElement;
+    const container = player || video?.parentElement?.parentElement;
     if (container) {
       for (const btn of container.querySelectorAll("button, [role='button']")) {
         if (!isVisibleElement(btn)) continue;
@@ -86,11 +90,8 @@
     }
     const value =
       Boolean(findSkipAdElement(video)) ||
-      Boolean(
-        document.querySelector(
-          "#movie_player.ad-showing, #movie_player.ad-interrupting, .html5-video-player.ad-showing, .ytp-ad-player-overlay, .ytp-ad-player-overlay-layout",
-        ),
-      );
+      isYouTubeAd(video) ||
+      Boolean(video?.closest?.("#movie_player, .html5-video-player")?.querySelector(".ytp-ad-player-overlay, .ytp-ad-player-overlay-layout"));
     adCheckCache = { video, at: now, value };
     return value;
   }
@@ -108,11 +109,7 @@
       if (isVisibleElement(closeBtn)) closeBtn.click?.();
     }
     if (
-      video &&
-      (btn ||
-        document.querySelector(
-          "#movie_player.ad-showing, #movie_player.ad-interrupting, .html5-video-player.ad-showing",
-        )) &&
+      isYouTubeAd(video) &&
       Number.isFinite(video.duration) &&
       video.duration > 0 &&
       video.duration < 600

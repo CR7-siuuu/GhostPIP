@@ -45,7 +45,8 @@
     "message": "అపారదర్శకత $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "వీడియోపై స్క్రోల్ చేసి కూడా మార్చవచ్చు · క్లిక్-త్రూ సమయంలో $HOLD$ + స్క్రోల్ ఉపయోగించండి",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "క్లిక్-త్రూ సమయంలో కూడా, $HOLD$ నొక్కి పట్టుకుని కదపవచ్చు, పరిమాణం మార్చవచ్చు లేదా స్క్రోల్ వీల్‌తో అపారదర్శకతను మార్చవచ్చు.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "హాట్‌కీ వైరుధ్యం: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "కనెక్షన్‌ను మళ్లీ తనిఖీ చేయి"
   },
   "guideEngineNote": {
-    "message": "ఇంజిన్ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>లో ఇన్‌స్టాల్ అవుతుంది, Chromeలో పూర్తి మోడ్ తెరిచి ఉన్నప్పుడు మాత్రమే రన్ అవుతుంది, GhostPiPను ఆఫ్ చేసినప్పుడు నిష్క్రమిస్తుంది. తీసివేయడానికి <code>uninstall.bat</code>ను రన్ చేయండి."
+    "message": "ఇంజిన్ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ఫోల్డర్‌లో ఇన్‌స్టాల్ అవుతుంది. PiP సక్రియంగా ఉన్నప్పుడు మాత్రమే మౌస్ హుక్, టైమర్ పనిచేస్తాయి. పొడిగింపులో GhostPiP ఆఫ్ చేస్తే ఇంజిన్ మూసివేయబడుతుంది. అన్‌ఇన్‌స్టాల్ చేయడానికి <code>uninstall.bat</code> రన్ చేయండి."
   },
   "guideAvTitle": {
-    "message": "మీ యాంటీవైరస్ ఇంజిన్‌ను బ్లాక్ చేస్తే"
+    "message": "భద్రతా హెచ్చరిక కనిపిస్తే ఏం చేయాలి"
   },
   "guideAvBody": {
-    "message": "ఇంజిన్ ఇతర విండోలపై పారదర్శక విండోను చూపించి మౌస్ ఇన్‌పుట్‌ను ఫార్వర్డ్ చేస్తుంది కాబట్టి, కొన్ని యాంటీవైరస్ ఉత్పత్తులు (ఉదా. Avast <code>Win64:Evo-gen</code>) సంతకం చేయని బిల్డ్‌లను పొరపాటున ఫ్లాగ్ చేయవచ్చు. ఇది ఎప్పుడూ నెట్‌వర్క్‌ను ఉపయోగించదు, ఫైల్‌లను సేకరించదు."
+    "message": "ఇంజిన్ ఇతర విండోలపై పారదర్శక పొరను చూపించి మౌస్ ఇన్‌పుట్‌ను పంపుతుంది. ఇది ఆఫ్‌లైన్‌లో పనిచేస్తుంది. నెట్‌వర్క్‌కు కనెక్ట్ కాదు, ఫైళ్లను సేకరించదు. డిజిటల్ సంతకం లేని వెర్షన్‌లకు SmartScreen లేదా యాంటీవైరస్ హెచ్చరిక చూపవచ్చు."
   },
   "guideAv1": {
-    "message": "యాంటీవైరస్ క్వారంటైన్ నుండి <code>GhostPiP.Engine.exe</code>ను పునరుద్ధరించండి."
+    "message": "మీరు GitHub నుంచి అధికారిక విడుదలను డౌన్‌లోడ్ చేశారో లేదో తనిఖీ చేయండి. <code>GhostPiP.Engine.exe</code> ఫైల్ SHA-256 హ్యాష్‌ను అదే విడుదలలోని <code>SHA256SUMS.txt</code> ఫైల్‌లో ఇచ్చిన విలువతో పోల్చండి."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ఫోల్డర్‌ను యాంటీవైరస్ మినహాయింపులకు జోడించండి."
+    "message": "హెచ్చరిక కొనసాగితే భద్రతా సాఫ్ట్‌వేర్ ప్రదాతను ఫైల్ విశ్లేషించమని అడగండి లేదా ఇంజిన్‌ను ఇన్‌స్టాల్ చేయకుండా బ్రౌజర్‌లోని PiP వాడండి."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code>ను మళ్లీ రన్ చేయండి."
+    "message": "హ్యాష్ సరిపోలి, భద్రతా సాఫ్ట్‌వేర్ ఫైల్‌ను రన్ చేయడానికి అనుమతించినప్పుడు మాత్రమే <code>install.bat</code> మళ్లీ రన్ చేయండి."
   },
   "guideControlsTitle": {
     "message": "నియంత్రణలు"
@@ -338,7 +342,8 @@
     "message": "$SEC$ సె",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "వాల్యూమ్ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "మూసివేయండి"
+  },
+  "quickPresets": {
+    "message": "త్వరిత ప్రీసెట్‌లు"
+  },
+  "presetGaming": {
+    "message": "గేమ్"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "పని"
+  },
+  "presetStream": {
+    "message": "ప్రత్యక్షం"
+  },
+  "presetLecture": {
+    "message": "తరగతి"
+  },
+  "presetHide": {
+    "message": "తాత్కాలికంగా దాచు"
+  },
+  "profilesTitle": {
+    "message": "యాప్‌ల వారీగా ప్రొఫైల్‌లు"
+  },
+  "profilesEnabled": {
+    "message": "ప్రొఫైల్‌లను ఆటోమేటిక్‌గా వర్తింపజేయి"
+  },
+  "profilesHint": {
+    "message": "ఇంజిన్ కనెక్ట్ అయినప్పుడు, మీరు వాడుతున్న యాప్‌కు అనుగుణంగా PiP సెట్టింగ్‌లు మారతాయి. మీరు జోడించిన నియమాలు మాత్రమే సేవ్ అవుతాయి."
+  },
+  "profileProcessLabel": {
+    "message": "ఎగ్జిక్యూటబుల్ ఫైల్ పేరు"
+  },
+  "profilePlaceholder": {
+    "message": "ఉదా. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "ఇటీవలి యాప్"
+  },
+  "profileAdd": {
+    "message": "జోడించు"
+  },
+  "profileFps": {
+    "message": "FPS (రివర్స్ పారదర్శకత)"
+  },
+  "profileWork": {
+    "message": "కోడింగ్ మరియు పని"
+  },
+  "profileStream": {
+    "message": "స్ట్రీమింగ్ మరియు చాట్"
+  },
+  "profileInvalid": {
+    "message": "ఎగ్జిక్యూటబుల్ ఫైల్ పేరును 120 అక్షరాలకు మించకుండా నమోదు చేయండి."
+  },
+  "profileDuplicate": {
+    "message": "ఈ యాప్‌కు ఇప్పటికే ఒక నియమం ఉంది."
+  },
+  "profileUnavailable": {
+    "message": "ఇటీవల వాడిన యాప్ కనబడలేదు. ఫైల్ పేరును మీరే నమోదు చేయవచ్చు."
+  },
+  "itemRemove": {
+    "message": "$NAME$ తీసివేయి",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD రక్షిత ప్రాంతాలు"
+  },
+  "zonesHint": {
+    "message": "ప్రాంతాన్ని గీయడానికి మౌస్‌ను లాగండి. తీసివేయడానికి దానిపై క్లిక్ చేయండి. “మరో మూలకు జరుగు” మోడ్‌లో ఇంజిన్ ఈ ప్రాంతాలను కప్పకుండా చూస్తుంది."
+  },
+  "zoneProtected": {
+    "message": "రక్షిత ప్రాంతం"
+  },
+  "zoneLeft": {
+    "message": "దిగువ ఎడమవైపు మినీ మ్యాప్"
+  },
+  "zoneRight": {
+    "message": "దిగువ కుడివైపు మినీ మ్యాప్"
+  },
+  "zoneBar": {
+    "message": "దిగువన స్కిల్ బార్"
+  },
+  "zoneClear": {
+    "message": "అన్నీ తొలగించు"
+  },
+  "zoneFull": {
+    "message": "మీరు గరిష్ఠంగా 8 ప్రాంతాలను రక్షించవచ్చు."
+  },
+  "zoneDuplicate": {
+    "message": "ఈ ప్రాంతానికి ఇప్పటికే రక్షణ ఉంది."
+  },
+  "zoneName": {
+    "message": "ప్రాంతం $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "వెడల్పు, ఎత్తు రెండూ కనీసం 2% ఉండేలా ప్రాంతాన్ని గీయండి."
+  },
+  "warnForbidden": {
+    "message": "ఇంజిన్‌కు యాక్సెస్ నిరాకరించబడింది. పొడిగింపు ఐడీ ఇంజిన్‌లో నమోదు చేసిన ఐడీతో సరిపోలడం లేదు. ఈ పొడిగింపు కోసం ఇంజిన్‌ను మళ్లీ ఇన్‌స్టాల్ చేయండి."
+  },
+  "diagTitle": {
+    "message": "ఇంజిన్, PiP సమస్యల నిర్ధారణ"
+  },
+  "diagEngine": {
+    "message": "ఇంజిన్"
+  },
+  "diagProtocol": {
+    "message": "ప్రోటోకాల్"
+  },
+  "diagBindings": {
+    "message": "లింక్ చేసిన PiP విండోలు"
+  },
+  "diagHotkeys": {
+    "message": "సిస్టమ్ అంతటా పనిచేసే షార్ట్‌కట్‌లు"
+  },
+  "diagProfile": {
+    "message": "సక్రియ ప్రొఫైల్"
+  },
+  "diagReconnect": {
+    "message": "మళ్లీ కనెక్ట్ చేయి"
+  },
+  "diagRebind": {
+    "message": "విండోలను మళ్లీ వెతుకు"
+  },
+  "diagCopy": {
+    "message": "నిర్ధారణ వివరాలను కాపీ చేయి"
+  },
+  "diagPrivacy": {
+    "message": "కాపీలో యాప్ పేర్లు, URLలు, ఉపశీర్షికలు లేదా చాట్ సందేశాలు ఉండవు."
+  },
+  "diagUnknown": {
+    "message": "అందుబాటులో లేదు"
+  },
+  "diagDenied": {
+    "message": "యాక్సెస్ నిరాకరించబడింది"
+  },
+  "diagOffline": {
+    "message": "కనెక్షన్ తెగింది"
+  },
+  "diagMismatch": {
+    "message": "వెర్షన్‌లు సరిపోలడం లేదు"
+  },
+  "diagOk": {
+    "message": "సరిగ్గా ఉంది"
+  },
+  "diagNone": {
+    "message": "ఏదీ లేదు"
+  },
+  "diagConnecting": {
+    "message": "మళ్లీ కనెక్ట్ అవుతోంది…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP విండోల కోసం వెతుకుతోంది.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "నిర్ధారణ వివరాలు కాపీ అయ్యాయి."
+  },
+  "diagCopyFailed": {
+    "message": "కాపీ చేయలేకపోయాం. క్లిప్‌బోర్డ్ యాక్సెస్ అనుమతిని తనిఖీ చేయండి."
   }
 }

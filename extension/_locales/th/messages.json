@@ -45,7 +45,8 @@
     "message": "ความทึบ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "เลื่อนเมาส์บนวิดีโอเพื่อปรับได้เช่นกัน · ขณะคลิกทะลุให้ใช้ $HOLD$ + เลื่อน",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "แม้ขณะคลิกทะลุ ให้กด $HOLD$ ค้างไว้เพื่อย้าย ปรับขนาด หรือเปลี่ยนความทึบด้วยล้อเลื่อน",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "ปุ่มลัดซ้ำกัน: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "ตรวจสอบการเชื่อมต่ออีกครั้ง"
   },
   "guideEngineNote": {
-    "message": "เอนจินจะติดตั้งที่ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ทำงานเฉพาะเมื่อ Chrome เปิดโหมดเต็มอยู่ และจะปิดเมื่อคุณปิด GhostPiP หากต้องการลบ ให้เรียกใช้ <code>uninstall.bat</code>"
+    "message": "เอนจินติดตั้งอยู่ใน <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ตัวดักเหตุการณ์เมาส์และตัวจับเวลาจะทำงานเฉพาะเมื่อ PiP ทำงานอยู่ เมื่อปิด GhostPiP ในส่วนขยาย เอนจินจะปิดด้วย หากต้องการถอนการติดตั้ง ให้เรียกใช้ <code>uninstall.bat</code>"
   },
   "guideAvTitle": {
-    "message": "หากโปรแกรมป้องกันไวรัสบล็อกเอนจิน"
+    "message": "เมื่อมีคำเตือนด้านความปลอดภัย"
   },
   "guideAvBody": {
-    "message": "เอนจินแสดงหน้าต่างโปร่งใสเหนือหน้าต่างอื่นและส่งต่ออินพุตเมาส์ โปรแกรมป้องกันไวรัสบางตัว (เช่น Avast <code>Win64:Evo-gen</code>) จึงอาจตรวจจับบิลด์ที่ไม่ได้ลงนามผิดพลาด เอนจินไม่ใช้เครือข่ายและไม่เก็บรวบรวมไฟล์ใดๆ"
+    "message": "เอนจินแสดงชั้นโปร่งใสเหนือหน้าต่างอื่นและส่งต่อคำสั่งจากเมาส์ โดยทำงานแบบออฟไลน์ในเครื่อง ไม่เชื่อมต่อเครือข่ายและไม่รวบรวมไฟล์ SmartScreen หรือโปรแกรมป้องกันไวรัสอาจแสดงคำเตือนสำหรับรุ่นที่ไม่มีลายเซ็นดิจิทัล"
   },
   "guideAv1": {
-    "message": "กู้คืน <code>GhostPiP.Engine.exe</code> จากพื้นที่กักกันของโปรแกรมป้องกันไวรัส"
+    "message": "ตรวจสอบว่าดาวน์โหลดจากหน้ารุ่นเผยแพร่อย่างเป็นทางการบน GitHub แล้วเปรียบเทียบค่าแฮช SHA-256 ของ <code>GhostPiP.Engine.exe</code> กับค่าใน <code>SHA256SUMS.txt</code> ของรุ่นเดียวกัน"
   },
   "guideAv2": {
-    "message": "เพิ่มโฟลเดอร์ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ในรายการยกเว้นของโปรแกรมป้องกันไวรัส"
+    "message": "หากยังมีคำเตือน ให้ขอให้ผู้ให้บริการซอฟต์แวร์ความปลอดภัยวิเคราะห์ไฟล์ หรือใช้ PiP ที่มีอยู่ในเบราว์เซอร์โดยไม่ต้องติดตั้งเอนจิน"
   },
   "guideAv3": {
-    "message": "เรียกใช้ <code>install.bat</code> อีกครั้ง"
+    "message": "เรียกใช้ <code>install.bat</code> อีกครั้งเมื่อค่าแฮชตรงกันและซอฟต์แวร์ความปลอดภัยอนุญาตให้เรียกใช้ไฟล์แล้วเท่านั้น"
   },
   "guideControlsTitle": {
     "message": "การควบคุม"
@@ -338,7 +342,8 @@
     "message": "$SEC$ วินาที",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "ระดับเสียง $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "ปิด"
+  },
+  "quickPresets": {
+    "message": "ค่าที่ตั้งไว้ด่วน"
+  },
+  "presetGaming": {
+    "message": "เกม"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "ทำงาน"
+  },
+  "presetStream": {
+    "message": "สตรีม"
+  },
+  "presetLecture": {
+    "message": "เรียน"
+  },
+  "presetHide": {
+    "message": "ซ่อนชั่วคราว"
+  },
+  "profilesTitle": {
+    "message": "โปรไฟล์ตามแอป"
+  },
+  "profilesEnabled": {
+    "message": "ใช้โปรไฟล์โดยอัตโนมัติ"
+  },
+  "profilesHint": {
+    "message": "เมื่อเชื่อมต่อเอนจินแล้ว PiP จะปรับตามแอปที่กำลังใช้งาน ระบบจะบันทึกเฉพาะกฎที่คุณเพิ่มเอง"
+  },
+  "profileProcessLabel": {
+    "message": "ชื่อไฟล์ปฏิบัติการ"
+  },
+  "profilePlaceholder": {
+    "message": "เช่น League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "แอปล่าสุด"
+  },
+  "profileAdd": {
+    "message": "เพิ่ม"
+  },
+  "profileFps": {
+    "message": "FPS (ความโปร่งใสย้อนกลับ)"
+  },
+  "profileWork": {
+    "message": "เขียนโค้ดและทำงาน"
+  },
+  "profileStream": {
+    "message": "สตรีมและแชต"
+  },
+  "profileInvalid": {
+    "message": "ป้อนชื่อไฟล์ปฏิบัติการไม่เกิน 120 อักขระ"
+  },
+  "profileDuplicate": {
+    "message": "แอปนี้มีกฎอยู่แล้ว"
+  },
+  "profileUnavailable": {
+    "message": "ไม่พบแอปที่ใช้ล่าสุด คุณป้อนชื่อไฟล์ปฏิบัติการเองได้"
+  },
+  "itemRemove": {
+    "message": "ลบ $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "พื้นที่ป้องกัน HUD"
+  },
+  "zonesHint": {
+    "message": "ลากเพื่อวาดพื้นที่ แล้วคลิกพื้นที่นั้นเพื่อลบ เอนจินจะหลบพื้นที่เหล่านี้ในโหมด “ย้ายไปมุมอื่น”"
+  },
+  "zoneProtected": {
+    "message": "พื้นที่ที่ป้องกันไว้"
+  },
+  "zoneLeft": {
+    "message": "แผนที่ย่อมุมซ้ายล่าง"
+  },
+  "zoneRight": {
+    "message": "แผนที่ย่อมุมขวาล่าง"
+  },
+  "zoneBar": {
+    "message": "แถบสกิลด้านล่าง"
+  },
+  "zoneClear": {
+    "message": "ล้างทั้งหมด"
+  },
+  "zoneFull": {
+    "message": "ป้องกันได้สูงสุด 8 พื้นที่"
+  },
+  "zoneDuplicate": {
+    "message": "พื้นที่นี้ได้รับการป้องกันแล้ว"
+  },
+  "zoneName": {
+    "message": "พื้นที่ $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "วาดพื้นที่ให้มีความกว้างและความสูงอย่างน้อยด้านละ 2%"
+  },
+  "warnForbidden": {
+    "message": "เข้าถึงเอนจินไม่ได้เนื่องจากรหัสส่วนขยายไม่ตรงกับรหัสที่ลงทะเบียนไว้ในเอนจิน โปรดติดตั้งเอนจินสำหรับส่วนขยายนี้อีกครั้ง"
+  },
+  "diagTitle": {
+    "message": "ตรวจสอบเอนจินและ PiP"
+  },
+  "diagEngine": {
+    "message": "เอนจิน"
+  },
+  "diagProtocol": {
+    "message": "โปรโตคอล"
+  },
+  "diagBindings": {
+    "message": "หน้าต่าง PiP ที่เชื่อมโยง"
+  },
+  "diagHotkeys": {
+    "message": "แป้นพิมพ์ลัดทั้งระบบ"
+  },
+  "diagProfile": {
+    "message": "โปรไฟล์ที่ใช้งาน"
+  },
+  "diagReconnect": {
+    "message": "เชื่อมต่อใหม่"
+  },
+  "diagRebind": {
+    "message": "ค้นหาหน้าต่างอีกครั้ง"
+  },
+  "diagCopy": {
+    "message": "คัดลอกข้อมูลการวินิจฉัย"
+  },
+  "diagPrivacy": {
+    "message": "ข้อมูลที่คัดลอกจะไม่มีชื่อแอป URL คำบรรยาย หรือข้อความแชต"
+  },
+  "diagUnknown": {
+    "message": "ไม่มีข้อมูล"
+  },
+  "diagDenied": {
+    "message": "การเข้าถึงถูกปฏิเสธ"
+  },
+  "diagOffline": {
+    "message": "ไม่ได้เชื่อมต่อ"
+  },
+  "diagMismatch": {
+    "message": "เวอร์ชันไม่ตรงกัน"
+  },
+  "diagOk": {
+    "message": "ปกติ"
+  },
+  "diagNone": {
+    "message": "ไม่มี"
+  },
+  "diagConnecting": {
+    "message": "กำลังเชื่อมต่อใหม่…"
+  },
+  "diagRetryCount": {
+    "message": "กำลังค้นหาหน้าต่าง PiP จำนวน $COUNT$ หน้าต่าง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "คัดลอกข้อมูลการวินิจฉัยแล้ว"
+  },
+  "diagCopyFailed": {
+    "message": "คัดลอกไม่ได้ โปรดตรวจสอบสิทธิ์เข้าถึงคลิปบอร์ด"
   }
 }

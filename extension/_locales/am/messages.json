@@ -45,7 +45,8 @@
     "message": "ግልጽ አለመሆን $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "በቪዲዮው ላይም መሸብለል ይችላሉ · ጠቅታ ማሳለፍ ሲበራ $HOLD$ + ሸብልል ይጠቀሙ",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "ጠቅታ ማሳለፍ ሲበራም $HOLD$ ተጭነው በመያዝ መስኮቱን ማንቀሳቀስ፣ መጠኑን መቀየር ወይም በመዳፊት መንኮራኩር ግልጽ አለመሆንን ማስተካከል ይችላሉ።",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "የአቋራጭ ቁልፍ ግጭት፦ $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "ግንኙነቱን እንደገና አረጋግጥ"
   },
   "guideEngineNote": {
-    "message": "ሞተሩ በ<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ውስጥ ይጫናል፣ Chrome ሙሉ ሁነታን ሲከፍት ብቻ ይሰራል፣ GhostPiPን ሲያጠፉም ይዘጋል። ለማስወገድ <code>uninstall.bat</code>ን ያሂዱ።"
+    "message": "ሞተሩ በ<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ውስጥ ይጫናል። የመዳፊት እንቅስቃሴ መቆጣጠሪያውና ጊዜ ቆጣሪው የሚሠሩት PiP ገቢር ሲሆን ብቻ ነው። በቅጥያው ውስጥ GhostPiPን ሲያጠፉ ሞተሩ ይዘጋል። ለማስወገድ <code>uninstall.bat</code>ን ያሂዱ።"
   },
   "guideAvTitle": {
-    "message": "ጸረ-ቫይረስዎ ሞተሩን ካገደ"
+    "message": "የደህንነት ማስጠንቀቂያ ሲታይ"
   },
   "guideAvBody": {
-    "message": "ሞተሩ ከሌሎች መስኮቶች በላይ ግልጽ መስኮት ያሳያል እና የመዳፊት ግብዓትን ያስተላልፋል፣ ስለዚህ አንዳንድ የጸረ-ቫይረስ ምርቶች (ለምሳሌ Avast <code>Win64:Evo-gen</code>) ያልተፈረሙ ስሪቶችን በስህተት ሊጠቁሙ ይችላሉ። አውታረ መረብን በጭራሽ አይጠቀምም፣ ፋይሎችንም አይሰበስብም።"
+    "message": "ሞተሩ በሌሎች መስኮቶች ላይ ግልጽ ንብርብር ያሳያል፤ የመዳፊት ግብዓትንም ያስተላልፋል። ከአውታረ መረብ ጋር ሳይገናኝና ፋይሎችን ሳይሰበስብ በኮምፒውተርዎ ላይ ይሠራል። ዲጂታል ፊርማ ለሌላቸው ስሪቶች SmartScreen ወይም ጸረ ቫይረስ ማስጠንቀቂያ ሊያሳይ ይችላል።"
   },
   "guideAv1": {
-    "message": "<code>GhostPiP.Engine.exe</code>ን ከጸረ-ቫይረስዎ ማቆያ ወደነበረበት ይመልሱ።"
+    "message": "ይፋዊውን ስሪት ከGitHub እንዳወረዱ ያረጋግጡ። የ<code>GhostPiP.Engine.exe</code> SHA-256 ሃሽ በዚያው ስሪት <code>SHA256SUMS.txt</code> ፋይል ውስጥ ካለው እሴት ጋር ያወዳድሩ።"
   },
   "guideAv2": {
-    "message": "የ<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> አቃፊን ወደ ጸረ-ቫይረስዎ የማይካተቱ ዝርዝር ያክሉ።"
+    "message": "ማስጠንቀቂያው ከቀጠለ የደህንነት ሶፍትዌሩ አቅራቢ ፋይሉን እንዲመረምር ይጠይቁ ወይም ሞተሩን ሳይጭኑ የአሳሹን የPiP ባህሪ ይጠቀሙ።"
   },
   "guideAv3": {
-    "message": "<code>install.bat</code>ን እንደገና ያሂዱ።"
+    "message": "የሃሽ እሴቶቹ ሲዛመዱና የደህንነት ሶፍትዌሩ ፋይሉ እንዲሠራ ሲፈቅድ ብቻ <code>install.bat</code>ን እንደገና ያሂዱ።"
   },
   "guideControlsTitle": {
     "message": "መቆጣጠሪያዎች"
@@ -338,7 +342,8 @@
     "message": "$SEC$ ሴኮንድ",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "ድምጽ $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "ዝጋ"
+  },
+  "quickPresets": {
+    "message": "ፈጣን ቅንብሮች"
+  },
+  "presetGaming": {
+    "message": "ጨዋታ"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "ሥራ"
+  },
+  "presetStream": {
+    "message": "ቀጥታ ስርጭት"
+  },
+  "presetLecture": {
+    "message": "ትምህርት"
+  },
+  "presetHide": {
+    "message": "ለጊዜው ደብቅ"
+  },
+  "profilesTitle": {
+    "message": "የመተግበሪያ መገለጫዎች"
+  },
+  "profilesEnabled": {
+    "message": "መገለጫዎችን በራስ ሰር ተግብር"
+  },
+  "profilesHint": {
+    "message": "ሞተሩ ሲገናኝ የPiP ቅንብሮች በሚጠቀሙበት መተግበሪያ መሠረት ይቀየራሉ። የሚቀመጡት እርስዎ የጨመሯቸው ደንቦች ብቻ ናቸው።"
+  },
+  "profileProcessLabel": {
+    "message": "የሚሠራው የፕሮግራም ፋይል ስም"
+  },
+  "profilePlaceholder": {
+    "message": "ለምሳሌ፦ League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "የቅርብ ጊዜ መተግበሪያ"
+  },
+  "profileAdd": {
+    "message": "ጨምር"
+  },
+  "profileFps": {
+    "message": "FPS (የተገላቢጦሽ ግልጽነት)"
+  },
+  "profileWork": {
+    "message": "ኮድ መጻፍና ሥራ"
+  },
+  "profileStream": {
+    "message": "ስርጭትና ውይይት"
+  },
+  "profileInvalid": {
+    "message": "የፕሮግራሙን አስፈጻሚ ፋይል ስም እስከ 120 ቁምፊዎች ያስገቡ።"
+  },
+  "profileDuplicate": {
+    "message": "ለዚህ መተግበሪያ አስቀድሞ ደንብ ተቀምጧል።"
+  },
+  "profileUnavailable": {
+    "message": "በቅርቡ የተጠቀሙበት መተግበሪያ አልተገኘም። የፋይሉን ስም በእጅ ማስገባት ይችላሉ።"
+  },
+  "itemRemove": {
+    "message": "$NAME$ን አስወግድ",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "የተጠበቁ የHUD ቦታዎች"
+  },
+  "zonesHint": {
+    "message": "ቦታ ለመሳል መዳፊቱን ይጎትቱ። ለማስወገድ ቦታውን ጠቅ ያድርጉ። በ«ወደ ሌላ ጥግ ውሰድ» ሁነታ ሞተሩ እነዚህን ቦታዎች ያልፋል።"
+  },
+  "zoneProtected": {
+    "message": "የተጠበቀ ቦታ"
+  },
+  "zoneLeft": {
+    "message": "ከታች በግራ ያለ ትንሽ ካርታ"
+  },
+  "zoneRight": {
+    "message": "ከታች በቀኝ ያለ ትንሽ ካርታ"
+  },
+  "zoneBar": {
+    "message": "ከታች ያለ የችሎታ አሞሌ"
+  },
+  "zoneClear": {
+    "message": "ሁሉንም አጽዳ"
+  },
+  "zoneFull": {
+    "message": "እስከ 8 ቦታዎችን መጠበቅ ይችላሉ።"
+  },
+  "zoneDuplicate": {
+    "message": "ይህ ቦታ አስቀድሞ ተጠብቋል።"
+  },
+  "zoneName": {
+    "message": "ቦታ $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "ስፋቱና ቁመቱ እያንዳንዳቸው ቢያንስ 2% የሆኑበትን ቦታ ይሳሉ።"
+  },
+  "warnForbidden": {
+    "message": "ሞተሩን የመጠቀም ፈቃድ ተከልክሏል። የቅጥያው መለያ በሞተሩ ከተመዘገበው መለያ ጋር አይዛመድም። ለዚህ ቅጥያ የሚሆነውን ሞተር እንደገና ይጫኑ።"
+  },
+  "diagTitle": {
+    "message": "የሞተሩና የPiP ምርመራ"
+  },
+  "diagEngine": {
+    "message": "ሞተር"
+  },
+  "diagProtocol": {
+    "message": "ፕሮቶኮል"
+  },
+  "diagBindings": {
+    "message": "የተገናኙ የPiP መስኮቶች"
+  },
+  "diagHotkeys": {
+    "message": "በመላው ስርዓት የሚሠሩ አቋራጮች"
+  },
+  "diagProfile": {
+    "message": "በሥራ ላይ ያለ መገለጫ"
+  },
+  "diagReconnect": {
+    "message": "እንደገና አገናኝ"
+  },
+  "diagRebind": {
+    "message": "መስኮቶችን እንደገና ፈልግ"
+  },
+  "diagCopy": {
+    "message": "የምርመራ መረጃን ቅዳ"
+  },
+  "diagPrivacy": {
+    "message": "ቅጂው የመተግበሪያ ስሞችን፣ ዩአርኤሎችን፣ የትርጉም ጽሑፎችን ወይም የውይይት መልዕክቶችን አያካትትም።"
+  },
+  "diagUnknown": {
+    "message": "አይገኝም"
+  },
+  "diagDenied": {
+    "message": "ፈቃድ ተከልክሏል"
+  },
+  "diagOffline": {
+    "message": "ግንኙነት ተቋርጧል"
+  },
+  "diagMismatch": {
+    "message": "ስሪቶቹ አይዛመዱም"
+  },
+  "diagOk": {
+    "message": "ደህና ነው"
+  },
+  "diagNone": {
+    "message": "ምንም የለም"
+  },
+  "diagConnecting": {
+    "message": "እንደገና በመገናኘት ላይ…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ የPiP መስኮቶችን በመፈለግ ላይ።",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "የምርመራ መረጃው ተቀድቷል።"
+  },
+  "diagCopyFailed": {
+    "message": "መቅዳት አልተቻለም። ክሊፕቦርዱን የመጠቀም ፈቃድ ያረጋግጡ።"
   }
 }

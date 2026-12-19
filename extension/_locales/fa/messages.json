@@ -246,22 +246,22 @@
     "message": "بررسی دوباره اتصال"
   },
   "guideEngineNote": {
-    "message": "موتور در <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> نصب می‌شود، فقط وقتی حالت کامل در Chrome باز است اجرا می‌شود و با خاموش کردن GhostPiP بسته می‌شود. برای حذف آن، <code>uninstall.bat</code> را اجرا کنید."
+    "message": "موتور در <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> نصب می‌شود. دریافت رویدادهای ماوس و زمان‌سنج فقط هنگام فعال بودن PiP کار می‌کنند. اگر GhostPiP را در افزونه خاموش کنید، موتور بسته می‌شود. برای حذف آن <code>uninstall.bat</code> را اجرا کنید."
   },
   "guideAvTitle": {
-    "message": "اگر آنتی‌ویروس موتور را مسدود کرد"
+    "message": "اگر هشدار امنیتی دیدید"
   },
   "guideAvBody": {
-    "message": "موتور یک پنجره شفاف روی پنجره‌های دیگر نشان می‌دهد و ورودی ماوس را منتقل می‌کند، بنابراین برخی آنتی‌ویروس‌ها (مثلاً Avast <code>Win64:Evo-gen</code>) ممکن است نسخه‌های بدون امضا را به اشتباه مخرب تشخیص دهند. موتور هرگز از شبکه استفاده نمی‌کند و فایلی جمع‌آوری نمی‌کند."
+    "message": "موتور لایه‌ای شفاف روی پنجره‌های دیگر نمایش می‌دهد و ورودی ماوس را منتقل می‌کند. به‌صورت محلی و آفلاین کار می‌کند، به شبکه متصل نمی‌شود و فایلی جمع‌آوری نمی‌کند. ممکن است SmartScreen یا ضدویروس دربارهٔ نسخه‌های بدون امضای دیجیتال هشدار دهد."
   },
   "guideAv1": {
-    "message": "<code>GhostPiP.Engine.exe</code> را از قرنطینه آنتی‌ویروس بازیابی کنید."
+    "message": "مطمئن شوید نسخهٔ رسمی را از GitHub دریافت کرده‌اید. هش SHA-256 فایل <code>GhostPiP.Engine.exe</code> را با مقدار درج‌شده در <code>SHA256SUMS.txt</code> همان نسخه مقایسه کنید."
   },
   "guideAv2": {
-    "message": "پوشه <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> را به استثناهای آنتی‌ویروس اضافه کنید."
+    "message": "اگر هشدار ادامه داشت، از ارائه‌دهندهٔ نرم‌افزار امنیتی بخواهید فایل را بررسی کند یا بدون نصب موتور از PiP داخلی مرورگر استفاده کنید."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> را دوباره اجرا کنید."
+    "message": "فقط در صورتی <code>install.bat</code> را دوباره اجرا کنید که هش‌ها یکسان باشند و نرم‌افزار امنیتی اجازهٔ اجرای فایل را بدهد."
   },
   "guideControlsTitle": {
     "message": "کنترل‌ها"
@@ -342,7 +342,8 @@
     "message": "$SEC$ ثانیه",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "صدا $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "بستن"
+  },
+  "quickPresets": {
+    "message": "تنظیمات سریع"
+  },
+  "presetGaming": {
+    "message": "بازی"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "کار"
+  },
+  "presetStream": {
+    "message": "پخش زنده"
+  },
+  "presetLecture": {
+    "message": "کلاس"
+  },
+  "presetHide": {
+    "message": "پنهان کردن موقت"
+  },
+  "profilesTitle": {
+    "message": "نمایه‌های برنامه‌ها"
+  },
+  "profilesEnabled": {
+    "message": "اعمال خودکار نمایه‌ها"
+  },
+  "profilesHint": {
+    "message": "وقتی موتور متصل است، تنظیمات PiP بر اساس برنامهٔ فعال تغییر می‌کند. فقط قوانینی که خودتان اضافه می‌کنید ذخیره می‌شوند."
+  },
+  "profileProcessLabel": {
+    "message": "نام فایل اجرایی"
+  },
+  "profilePlaceholder": {
+    "message": "برای مثال League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "آخرین برنامه"
+  },
+  "profileAdd": {
+    "message": "افزودن"
+  },
+  "profileFps": {
+    "message": "FPS (شفافیت معکوس)"
+  },
+  "profileWork": {
+    "message": "برنامه‌نویسی و کار"
+  },
+  "profileStream": {
+    "message": "پخش زنده و گفت‌وگو"
+  },
+  "profileInvalid": {
+    "message": "نام فایل اجرایی را با حداکثر ۱۲۰ نویسه وارد کنید."
+  },
+  "profileDuplicate": {
+    "message": "برای این برنامه از قبل قانونی وجود دارد."
+  },
+  "profileUnavailable": {
+    "message": "برنامه‌ای که اخیراً استفاده شده باشد پیدا نشد. می‌توانید نام فایل اجرایی را دستی وارد کنید."
+  },
+  "itemRemove": {
+    "message": "حذف $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "ناحیه‌های محافظت‌شدهٔ HUD"
+  },
+  "zonesHint": {
+    "message": "برای رسم ناحیه، ماوس را بکشید. برای حذف آن روی ناحیه کلیک کنید. در حالت «رفتن به گوشه دیگر» موتور از این ناحیه‌ها دوری می‌کند."
+  },
+  "zoneProtected": {
+    "message": "ناحیهٔ محافظت‌شده"
+  },
+  "zoneLeft": {
+    "message": "نقشهٔ کوچک پایین چپ"
+  },
+  "zoneRight": {
+    "message": "نقشهٔ کوچک پایین راست"
+  },
+  "zoneBar": {
+    "message": "نوار مهارت‌ها در پایین"
+  },
+  "zoneClear": {
+    "message": "پاک کردن همه"
+  },
+  "zoneFull": {
+    "message": "حداکثر ۸ ناحیه را می‌توانید محافظت کنید."
+  },
+  "zoneDuplicate": {
+    "message": "این ناحیه از قبل محافظت شده است."
+  },
+  "zoneName": {
+    "message": "ناحیهٔ $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "ناحیه‌ای رسم کنید که عرض و ارتفاع آن هرکدام حداقل ۲٪ باشد."
+  },
+  "warnForbidden": {
+    "message": "دسترسی به موتور رد شد. شناسهٔ افزونه با شناسهٔ ثبت‌شده در موتور مطابقت ندارد. موتور را برای این افزونه دوباره نصب کنید."
+  },
+  "diagTitle": {
+    "message": "عیب‌یابی موتور و PiP"
+  },
+  "diagEngine": {
+    "message": "موتور"
+  },
+  "diagProtocol": {
+    "message": "پروتکل"
+  },
+  "diagBindings": {
+    "message": "پنجره‌های متصل PiP"
+  },
+  "diagHotkeys": {
+    "message": "میان‌برهای سراسری"
+  },
+  "diagProfile": {
+    "message": "نمایهٔ فعال"
+  },
+  "diagReconnect": {
+    "message": "اتصال دوباره"
+  },
+  "diagRebind": {
+    "message": "جست‌وجوی دوبارهٔ پنجره‌ها"
+  },
+  "diagCopy": {
+    "message": "کپی اطلاعات عیب‌یابی"
+  },
+  "diagPrivacy": {
+    "message": "نام برنامه‌ها، نشانی‌های اینترنتی، زیرنویس‌ها و متن گفت‌وگوها کپی نمی‌شوند."
+  },
+  "diagUnknown": {
+    "message": "در دسترس نیست"
+  },
+  "diagDenied": {
+    "message": "دسترسی رد شد"
+  },
+  "diagOffline": {
+    "message": "قطع ارتباط"
+  },
+  "diagMismatch": {
+    "message": "نسخه‌ها مطابقت ندارند"
+  },
+  "diagOk": {
+    "message": "سالم"
+  },
+  "diagNone": {
+    "message": "هیچ‌کدام"
+  },
+  "diagConnecting": {
+    "message": "در حال اتصال دوباره…"
+  },
+  "diagRetryCount": {
+    "message": "در حال جست‌وجوی $COUNT$ پنجرهٔ PiP…",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "اطلاعات عیب‌یابی کپی شد."
+  },
+  "diagCopyFailed": {
+    "message": "کپی انجام نشد. مجوز دسترسی به کلیپ‌بورد را بررسی کنید."
   }
 }

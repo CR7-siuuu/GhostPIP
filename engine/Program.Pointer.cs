@@ -70,6 +70,20 @@ public static unsafe partial class Program
     private static bool _lButtonDown;
     private static HoldDrag? _holdDrag;
 
+    private static void ResetPointerState()
+    {
+        _hookSnapshot = HookSnapshot.Empty;
+        _hookEvents.Clear();
+        _hookPosted = false;
+        _pendingAction = default;
+        _actionQueued = false;
+        _pointer.Reset();
+        _lButtonDown = false;
+        _holdDrag = null;
+        _holdMachine.Reset();
+        _wasInteractive = false;
+    }
+
     private static bool IsHoldDown()
     {
         if (_testHold is bool th)
@@ -103,7 +117,7 @@ public static unsafe partial class Program
     /// <summary>Rebuilds what the mouse hook may read: PiP rects in z-order and the gating flags.</summary>
     private static void RefreshHookSnapshot()
     {
-        if (_pipTracker is null || !_settings.Enabled)
+        if (_pipTracker is null || _tickTimer == 0 || ProfileHidden)
         {
             _hookSnapshot = HookSnapshot.Empty;
             return;
@@ -390,7 +404,7 @@ public static unsafe partial class Program
 
     private static void HandleOpacityWheel(int delta, bool holdDown)
     {
-        if (delta == 0 || !_settings.Enabled || _pipTracker is null)
+        if (delta == 0 || !_settings.Enabled || _pipTracker is null || ProfileHidden)
             return;
 
         double step = delta > 0 ? WHEEL_OPACITY_STEP : -WHEEL_OPACITY_STEP;
@@ -398,7 +412,8 @@ public static unsafe partial class Program
         _settings = _settings with { Opacity = next };
 
         bool effectiveClickThrough = IsPassThroughActive() && !holdDown;
-        bool allowZero = _settings.EffectivePeek.Enabled;
+        bool allowZero = EffectiveSettings.AllowZeroAlpha;
+        double preview = EffectiveSettings.Opacity;
         var tracked = _pipTracker.Tracked;
         for (int i = 0; i < tracked.Count; i++)
         {
@@ -406,8 +421,8 @@ public static unsafe partial class Program
             pip.WaitCursorLeave = true;
             pip.WheelPreview = true;
             pip.DodgeState = pip.DodgeState with { HoverSince = null, Faded = false };
-            _ghostStyle.Apply(pip.Hwnd, next, effectiveClickThrough, hideHeader: true, allowZeroAlpha: allowZero);
-            UpdateSubtitleFromWindow(pip, next);
+            _ghostStyle.Apply(pip.Hwnd, preview, effectiveClickThrough, hideHeader: true, allowZeroAlpha: allowZero);
+            UpdateSubtitleFromWindow(pip, preview);
         }
 
         _nativeHost?.Send(new IntentMessage("SET_OPACITY", Opacity: next));

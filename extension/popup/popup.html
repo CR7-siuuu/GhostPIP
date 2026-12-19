@@ -12,7 +12,7 @@
         <h1>GhostPiP</h1>
         <span class="brand-sub" data-i18n="popupSubtitle"></span>
       </div>
-      <span id="modeBadge" class="badge" role="status"></span>
+      <button id="modeBadge" type="button" class="badge" aria-controls="diagDetails" aria-expanded="false" data-i18n-title="diagTitle"></button>
     </header>
 
     <div id="engineWarning" class="warning" role="alert" hidden></div>
@@ -34,6 +34,28 @@
     </label>
 
     <main class="settings">
+      <div id="presetBar" role="group" data-i18n-aria-label="quickPresets">
+        <button type="button" data-preset="gaming">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6h10c3 0 4 5 5 11 0 3-3 3-5 0l-2-2H9l-2 2c-2 3-5 3-5 0C3 11 4 6 7 6Z M6 10.5h4M8 8.5v4M15 11.5h.2M18 9.5h.2"/></svg>
+          <span data-i18n="presetGaming"></span>
+        </button>
+        <button type="button" data-preset="fps" data-i18n-title="profileFps">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6M12 12h.1"/></svg>
+          <span data-i18n="presetFps"></span>
+        </button>
+        <button type="button" data-preset="work" data-i18n-title="profileWork">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M2 12q10 4 20 0M12 13v3"/></svg>
+          <span data-i18n="presetWork"></span>
+        </button>
+        <button type="button" data-preset="stream" data-i18n-title="profileStream">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3Z"/></svg>
+          <span data-i18n="presetStream"></span>
+        </button>
+        <button type="button" data-preset="lecture">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m1 9 11-5 11 5-11 5-11-5ZM6 12v5q6 5 12 0v-5M22 10v7"/></svg>
+          <span data-i18n="presetLecture"></span>
+        </button>
+      </div>
       <section class="card" data-i18n-aria-label="sectionBasic">
         <label class="row">
           <span class="row-title"><span data-i18n="clickThrough"></span> <kbd id="kbdClickThrough">Alt+G</kbd></span>
@@ -93,6 +115,32 @@
       </section>
 
       <div class="card card-list">
+        <details id="autoProfilesDetails">
+          <summary><span data-i18n="profilesTitle"></span><span id="profileCount" class="count"></span></summary>
+          <div class="details-body editor">
+            <label class="row">
+              <span class="row-title" data-i18n="profilesEnabled"></span>
+              <input id="autoProfilesEnabled" class="switch" type="checkbox" role="switch" />
+            </label>
+            <small class="hint" data-i18n="profilesHint"></small>
+            <form id="profileForm">
+              <input id="profileProcess" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-aria-label="profileProcessLabel" />
+              <button type="button" class="mini-btn" id="lastApp" data-i18n="profileRecent"></button>
+              <select id="profilePreset" data-i18n-aria-label="quickPresets">
+                <option value="gaming" data-i18n="presetGaming"></option>
+                <option value="fps" data-i18n="profileFps"></option>
+                <option value="work" data-i18n="profileWork"></option>
+                <option value="stream" data-i18n="profileStream"></option>
+                <option value="lecture" data-i18n="presetLecture"></option>
+                <option value="hide" data-i18n="presetHide"></option>
+              </select>
+              <button type="submit" class="mini-btn primary" id="addProfile" data-i18n="profileAdd"></button>
+            </form>
+            <small id="profileStatus" class="feedback" role="status"></small>
+            <ul class="item-list" id="profileList"></ul>
+          </div>
+        </details>
+
         <details id="dodgeDetails">
           <summary data-i18n="dodgeSettings"></summary>
           <div class="details-body">
@@ -141,6 +189,30 @@
               </span>
               <input id="autoReturn" class="switch" type="checkbox" role="switch" />
             </label>
+          </div>
+        </details>
+
+        <details id="safeZonesDetails">
+          <summary><span data-i18n="zonesTitle"></span><span id="zoneCount" class="count"></span></summary>
+          <div class="details-body editor">
+            <small class="hint" data-i18n="zonesHint"></small>
+            <div id="zoneScreen" role="group" data-i18n-aria-label="zonesTitle">
+              <div id="zoneHome" data-i18n-title="homePosition" aria-hidden="true"></div>
+              <div id="zoneLayer"></div>
+              <div id="zoneDraft" hidden></div>
+            </div>
+            <div class="zone-key">
+              <span data-i18n="homePosition"></span>
+              <span data-i18n="zoneProtected"></span>
+            </div>
+            <div id="zoneActions">
+              <button type="button" class="mini-btn" data-zone="left" data-i18n="zoneLeft"></button>
+              <button type="button" class="mini-btn" data-zone="right" data-i18n="zoneRight"></button>
+              <button type="button" class="mini-btn" data-zone="bar" data-i18n="zoneBar"></button>
+              <button type="button" class="mini-btn" id="clearZones" data-i18n="zoneClear"></button>
+            </div>
+            <small id="zoneStatus" class="feedback" role="status"></small>
+            <ul class="item-list" id="zoneList"></ul>
           </div>
         </details>
 
@@ -292,6 +364,28 @@
         <button id="reviewAction" type="button" class="btn review-btn" data-i18n="reviewPromptAction"></button>
       </section>
     </main>
+
+    <section class="card card-list diagnostics">
+      <details id="diagDetails">
+        <summary><span data-i18n="diagTitle"></span></summary>
+        <div class="details-body editor">
+          <dl class="diag-list">
+            <div><dt data-i18n="diagEngine"></dt><dd id="diagEngine"></dd></div>
+            <div><dt data-i18n="diagProtocol"></dt><dd id="diagProtocol"></dd></div>
+            <div><dt data-i18n="diagBindings"></dt><dd id="diagBindings"></dd></div>
+            <div><dt data-i18n="diagHotkeys"></dt><dd id="diagHotkeys"></dd></div>
+            <div><dt data-i18n="diagProfile"></dt><dd id="diagProfile"></dd></div>
+          </dl>
+          <div class="diag-actions">
+            <button type="button" class="mini-btn" id="diagReconnect" data-i18n="diagReconnect"></button>
+            <button type="button" class="mini-btn" id="diagRebind" data-i18n="diagRebind"></button>
+            <button type="button" class="mini-btn primary" id="diagCopy" data-i18n="diagCopy"></button>
+          </div>
+          <small class="hint" data-i18n="diagPrivacy"></small>
+          <small id="diagStatus" class="feedback" role="status"></small>
+        </div>
+      </details>
+    </section>
 
     <script src="../shared/i18n.js"></script>
     <script src="../shared/settings.js"></script>

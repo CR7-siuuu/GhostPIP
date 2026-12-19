@@ -46,18 +46,18 @@ public sealed class Hotkeys : IDisposable
     }
 
     /// <summary>
-    /// Brings registrations in line with the wanted set. Peek is registered only while peek mode is
-    /// on, media keys only while a tracked PiP is playing. An id whose spec is unchanged since the
+    /// Peek is a toggle like click-through and stays registered even when the mode is off.
+    /// Only media keys depend on the active session. An id whose spec is unchanged since the
     /// last attempt is left alone, so a failing combo is not retried every tick; call
     /// <see cref="UnregisterAll"/> first to force a retry after the user edits hotkeys.
     /// </summary>
-    public string[] Apply(HotkeyConfig config, bool peek, bool media)
+    public string[] Apply(HotkeyConfig config, bool media)
     {
         var errors = new List<string>();
         Sync(ID_CLICK_THROUGH, config.ClickThrough, noRepeat: true, errors);
         Sync(ID_DODGE, config.Dodge, noRepeat: true, errors);
         Sync(ID_MUTE, config.Mute, noRepeat: true, errors);
-        Sync(ID_PEEK, peek ? config.Peek : null, noRepeat: true, errors);
+        Sync(ID_PEEK, config.Peek, noRepeat: true, errors);
         Sync(ID_PLAY_PAUSE, media ? config.PlayPause : null, noRepeat: true, errors);
         Sync(ID_SEEK_BACK, media ? config.SeekBack : null, noRepeat: false, errors);
         Sync(ID_SEEK_FORWARD, media ? config.SeekForward : null, noRepeat: false, errors);
@@ -72,7 +72,11 @@ public sealed class Hotkeys : IDisposable
     {
         string? wanted = string.IsNullOrWhiteSpace(spec) ? null : spec;
         if (_attempted.TryGetValue(id, out string? prev) && string.Equals(prev, wanted, StringComparison.Ordinal))
+        {
+            // A new HELLO after a media-session change reports all outstanding conflicts.
+            if (wanted is not null && !_registered.Contains(id)) errors.Add(wanted);
             return;
+        }
 
         _attempted[id] = wanted;
         if (_registered.Remove(id) && _hwnd != IntPtr.Zero)

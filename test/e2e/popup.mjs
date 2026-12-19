@@ -21,6 +21,7 @@ const STEPS = [
   "3 corner invariant",
   "4 toggle mute intent",
   "5 chrome.commands live",
+  "6 presets, profiles, HUD & diagnostics",
 ];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -164,7 +165,7 @@ try {
 
     await sw.evaluate(() =>
       chrome.storage.session.set({
-        engine: { connected: true, engineVersion: "0.1.0", elevated: false, hotkeyErrors: ["Alt+G"], protocolMismatch: false },
+        engine: { connected: true, engineVersion: chrome.runtime.getManifest().version, elevated: false, hotkeyErrors: ["Alt+G"], protocolMismatch: false },
       }),
     );
     const active = await poll(
@@ -408,6 +409,52 @@ try {
     return {
       ok,
       info: `clickThrough: ${before.clickThrough}->${afterCt.clickThrough}, dodgeEnabled: ${before.dodgeEnabled}->${afterDodge.dodgeEnabled}, hotkey=${hkUpdated.btn}, hold=${hkUpdated.hold}, masterToggle=${disabledPopup.badge}->restored=${reenabledPopup}`,
+    };
+  });
+  await step("6 presets, profiles, HUD & diagnostics", async () => {
+    await popupPage.click('[data-preset="gaming"]');
+    await popupPage.waitForSelector('[data-preset="gaming"][aria-pressed="true"]');
+    await popupPage.click("#autoProfilesDetails > summary");
+    await popupPage.type("#profileProcess", "Example.exe");
+    await popupPage.select("#profilePreset", "fps");
+    await popupPage.click("#addProfile");
+    await popupPage.waitForSelector('#profileList .remove-btn[aria-label*="example.exe"]');
+    await popupPage.click("#safeZonesDetails > summary");
+    await popupPage.click('[data-zone="left"]');
+    await popupPage.waitForSelector("#zoneLayer button");
+
+    const stored = await poll(
+      () => sw.evaluate(async () => (await chrome.storage.local.get("settings")).settings),
+      (s) => s.dodge.safeZones.length === 1 && s.autoProfiles.rules.length === 1,
+    );
+    assert.equal(stored.opacity, 0.55);
+    assert(stored.clickThrough && stored.dodge.enabled && stored.dodge.style === "move");
+    assert.equal(stored.autoProfiles.rules[0]?.process, "example.exe");
+    assert.equal(stored.autoProfiles.rules[0]?.preset, "fps");
+    assert.equal(stored.dodge.safeZones.length, 1);
+
+    // Capture the actual serialized report without writing to the user's clipboard.
+    await popupPage.evaluate(() => {
+      navigator.clipboard.writeText = async (text) => { window.copiedReport = text; };
+    });
+    await popupPage.click("#modeBadge");
+    await popupPage.waitForSelector('#diagDetails[open] #diagCopy', { visible: true });
+    await popupPage.click("#diagCopy");
+    const report = await popupPage.evaluate(() => JSON.parse(window.copiedReport));
+    assert.equal(report.extensionVersion, JSON.parse(fs.readFileSync(path.join(ROOT, "extension/manifest.json"))).version);
+    assert.equal(report.safeZoneCount, 1);
+    assert.equal(report.autoProfileCount, 1);
+    assert.doesNotMatch(JSON.stringify(report), /Example\.exe|https?:\/\//i);
+
+    await popupPage.click("#zoneLayer button");
+    await popupPage.click("#profileList .remove-btn");
+    const cleared = await poll(
+      () => sw.evaluate(async () => (await chrome.storage.local.get("settings")).settings),
+      (s) => !s.dodge.safeZones.length && !s.autoProfiles.rules.length,
+    );
+    return {
+      ok: !cleared.dodge.safeZones.length && !cleared.autoProfiles.rules.length,
+      info: `gaming=${stored.opacity}, profiles=${report.autoProfileCount}, zones=${report.safeZoneCount}, diagnostics=${report.extensionVersion}`,
     };
   });
 } finally {

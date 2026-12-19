@@ -45,7 +45,8 @@
     "message": "Непрозрачност $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Можете да превъртате и върху видеото · при пропускане на кликове използвайте $HOLD$ + колелце",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Дори при пропускане на кликове задръжте $HOLD$, за да местите, преоразмерявате или променяте непрозрачността с колелцето.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Конфликт на клавишни комбинации: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Провери връзката отново"
   },
   "guideEngineNote": {
-    "message": "Двигателят се инсталира в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, работи само докато в Chrome е отворен пълен режим, и се затваря, когато изключите GhostPiP. За премахване стартирайте <code>uninstall.bat</code>."
+    "message": "Двигателят се инсталира в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Прихващането на събития от мишката и таймерът работят само при активен PiP. Когато изключите GhostPiP в разширението, двигателят спира. За деинсталиране стартирайте <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Ако антивирусната програма блокира двигателя"
+    "message": "При предупреждение за сигурност"
   },
   "guideAvBody": {
-    "message": "Двигателят показва прозрачен прозорец над другите прозорци и препраща въвеждането от мишката, затова някои антивирусни програми (напр. Avast <code>Win64:Evo-gen</code>) може погрешно да маркират неподписаните компилации. Той никога не използва мрежата и не събира файлове."
+    "message": "Двигателят показва прозрачен слой над другите прозорци и препраща входните събития от мишката. Работи локално, без да се свързва с мрежата или да събира файлове. SmartScreen или антивирусната програма може да покаже предупреждение за неподписани версии."
   },
   "guideAv1": {
-    "message": "Възстановете <code>GhostPiP.Engine.exe</code> от карантината на антивирусната програма."
+    "message": "Проверете дали сте изтеглили официалната версия от GitHub. Сравнете SHA-256 хеша на <code>GhostPiP.Engine.exe</code> със стойността в <code>SHA256SUMS.txt</code> за същата версия."
   },
   "guideAv2": {
-    "message": "Добавете папката <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> към изключенията на антивирусната програма."
+    "message": "Ако предупреждението остане, поискайте анализ на файла от доставчика на защитния софтуер или използвайте вградения PiP на браузъра, без да инсталирате двигателя."
   },
   "guideAv3": {
-    "message": "Стартирайте <code>install.bat</code> отново."
+    "message": "Стартирайте <code>install.bat</code> отново само ако хешовете съвпадат и защитният софтуер разрешава изпълнението на файла."
   },
   "guideControlsTitle": {
     "message": "Управление"
@@ -338,7 +342,8 @@
     "message": "$SEC$ сек",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Звук $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Затваряне"
+  },
+  "quickPresets": {
+    "message": "Бързи настройки"
+  },
+  "presetGaming": {
+    "message": "Игри"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Работа"
+  },
+  "presetStream": {
+    "message": "Ефир"
+  },
+  "presetLecture": {
+    "message": "Лекция"
+  },
+  "presetHide": {
+    "message": "Временно скриване"
+  },
+  "profilesTitle": {
+    "message": "Профили за приложения"
+  },
+  "profilesEnabled": {
+    "message": "Автоматично прилагане на профили"
+  },
+  "profilesHint": {
+    "message": "Когато двигателят е свързан, PiP се настройва според активното приложение. Запазват се само добавените от вас правила."
+  },
+  "profileProcessLabel": {
+    "message": "Име на изпълнимия файл"
+  },
+  "profilePlaceholder": {
+    "message": "Напр. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Последно приложение"
+  },
+  "profileAdd": {
+    "message": "Добавяне"
+  },
+  "profileFps": {
+    "message": "FPS (Обратна прозрачност)"
+  },
+  "profileWork": {
+    "message": "Програмиране и работа"
+  },
+  "profileStream": {
+    "message": "Излъчване и чат"
+  },
+  "profileInvalid": {
+    "message": "Въведете име на изпълним файл с дължина до 120 знака."
+  },
+  "profileDuplicate": {
+    "message": "Вече има правило за това приложение."
+  },
+  "profileUnavailable": {
+    "message": "Няма намерено скорошно приложение. Можете да въведете името на файла ръчно."
+  },
+  "itemRemove": {
+    "message": "Премахване на $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Защитени зони на HUD"
+  },
+  "zonesHint": {
+    "message": "Плъзнете мишката, за да очертаете зона. Щракнете върху нея, за да я премахнете. В режим „Премести в друг ъгъл“ двигателят избягва тези зони."
+  },
+  "zoneProtected": {
+    "message": "Защитена зона"
+  },
+  "zoneLeft": {
+    "message": "Миникарта долу вляво"
+  },
+  "zoneRight": {
+    "message": "Миникарта долу вдясно"
+  },
+  "zoneBar": {
+    "message": "Лента с умения долу"
+  },
+  "zoneClear": {
+    "message": "Изчистване на всички"
+  },
+  "zoneFull": {
+    "message": "Можете да защитите до 8 зони."
+  },
+  "zoneDuplicate": {
+    "message": "Тази зона вече е защитена."
+  },
+  "zoneName": {
+    "message": "Зона $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Очертайте зона с ширина и височина поне по 2%."
+  },
+  "warnForbidden": {
+    "message": "Достъпът до двигателя е отказан. Идентификаторът на разширението не съвпада с регистрирания в двигателя. Преинсталирайте двигателя за това разширение."
+  },
+  "diagTitle": {
+    "message": "Диагностика на двигателя и PiP"
+  },
+  "diagEngine": {
+    "message": "Двигател"
+  },
+  "diagProtocol": {
+    "message": "Протокол"
+  },
+  "diagBindings": {
+    "message": "Свързани PiP прозорци"
+  },
+  "diagHotkeys": {
+    "message": "Глобални клавишни комбинации"
+  },
+  "diagProfile": {
+    "message": "Активен профил"
+  },
+  "diagReconnect": {
+    "message": "Повторно свързване"
+  },
+  "diagRebind": {
+    "message": "Ново търсене на прозорци"
+  },
+  "diagCopy": {
+    "message": "Копиране на диагностичните данни"
+  },
+  "diagPrivacy": {
+    "message": "Копието не включва имена на приложения, URL адреси, субтитри или съобщения от чата."
+  },
+  "diagUnknown": {
+    "message": "Няма данни"
+  },
+  "diagDenied": {
+    "message": "Отказан достъп"
+  },
+  "diagOffline": {
+    "message": "Няма връзка"
+  },
+  "diagMismatch": {
+    "message": "Различни версии"
+  },
+  "diagOk": {
+    "message": "Изправно"
+  },
+  "diagNone": {
+    "message": "Няма"
+  },
+  "diagConnecting": {
+    "message": "Повторно свързване…"
+  },
+  "diagRetryCount": {
+    "message": "Търсене на PiP прозорци (брой: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Диагностичните данни са копирани."
+  },
+  "diagCopyFailed": {
+    "message": "Копирането не бе успешно. Проверете достъпа до клипборда."
   }
 }

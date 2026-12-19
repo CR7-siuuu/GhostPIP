@@ -221,6 +221,15 @@ public static class SelfTest
         TestProtocol();
         suites++;
 
+        TestProfileProtocol();
+        suites++;
+
+        TestAutoProfiles();
+        suites++;
+
+        TestProtectedDodge();
+        suites++;
+
         TestHotkeys();
         suites++;
 
@@ -231,6 +240,9 @@ public static class SelfTest
         suites++;
 
         TestMultiWindowHelpers();
+        suites++;
+
+        TestPendingOpenTimeout();
         suites++;
 
         TestPointerSession();
@@ -308,6 +320,8 @@ public static class SelfTest
                sm.Settings.ClickThrough && Math.Abs(sm.Settings.Opacity - 1.0) < 1e-9 &&
                sm.Settings.EffectiveMedia == Settings.DefaultMedia &&
                sm.Settings.EffectivePeek == Settings.DefaultPeek &&
+               sm.Settings.EffectiveAutoProfiles is { Enabled: true, Rules.Count: 0 } &&
+               sm.Settings.Dodge.SafeZones is { Count: 0 } &&
                sm.Settings.Hotkeys is { PlayPause: "Alt+Space", SeekBack: "Alt+Left", SeekForward: "Alt+Right",
                                         Peek: "Alt+P", PrevItem: "Alt+Up", NextItem: "Alt+Down" },
                "Valid legacy STATE parsed with media/peek/hotkey defaults and opacity clamped to 1.0");
@@ -477,15 +491,15 @@ public static class SelfTest
                msg4 is LocaleMessage lm && lm.Tray == TrayStrings.English,
                "LOCALE falls back to English for missing strings");
 
-        byte[] helloBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.5", ["Alt+G"], Elevated: false));
+        byte[] helloBytes = Protocol.SerializeOutgoing(new HelloMessage(Protocol.EngineVersion, ["Alt+G"], Elevated: false));
         using var helloDoc = JsonDocument.Parse(helloBytes);
         Assert(helloDoc.RootElement.GetProperty("type").GetString() == "HELLO" &&
-               helloDoc.RootElement.GetProperty("engineVersion").GetString() == "1.1.5" &&
+               helloDoc.RootElement.GetProperty("engineVersion").GetString() == "1.2.0" &&
                !helloDoc.RootElement.GetProperty("elevated").GetBoolean() &&
                helloDoc.RootElement.GetProperty("hotkeyErrors")[0].GetString() == "Alt+G",
                "HELLO serialized with elevated=false");
 
-        byte[] helloElevBytes = Protocol.SerializeOutgoing(new HelloMessage("1.1.5", [], Elevated: true));
+        byte[] helloElevBytes = Protocol.SerializeOutgoing(new HelloMessage(Protocol.EngineVersion, [], Elevated: true));
         using var helloElevDoc = JsonDocument.Parse(helloElevBytes);
         Assert(helloElevDoc.RootElement.GetProperty("elevated").GetBoolean(),
                "HELLO serialized with elevated=true");
@@ -611,6 +625,135 @@ public static class SelfTest
         }
     }
 
+    private static void TestProfileProtocol()
+    {
+        const string json = """
+        {"v":1,"type":"STATE","settings":{
+          "dodge":{"allowed":["TL","BR"],"safeZones":[
+            {"id":"a","x":0.75,"y":1,"w":0.5,"h":0.1},
+            {"id":"b","x":0.3,"y":0.3,"w":0.01,"h":1},
+            {"id":"c","x":-1,"y":0,"w":1,"h":1},null,{}]},
+          "autoProfiles":{"rules":[
+            {"id":"r1","process":"C:\\Games\\DEMO\u0000 App.EXE ","preset":"gaming"},
+            {"id":"r2","process":"demo app","preset":"work"},
+            {"id":"r1","process":"other","preset":"fps"},
+            {"id":"r3","process":"no","preset":"bogus"},
+            {"id":"r4","process":"Editor","preset":"hide"},null,{}]}}}
+        """;
+        Assert(Protocol.TryParseIncoming(json, out var state) && state is StateMessage, "Parse protected settings");
+        var parsed = ((StateMessage)state!).Settings;
+        Assert(parsed.EffectiveAutoProfiles.Rules is
+               [{ Id: "r1", Process: "demo app.exe", Preset: "gaming" }, { Id: "r4", Process: "editor", Preset: "hide" }],
+               "Drop invalid and duplicate rules and retain only executable basenames");
+        Assert(parsed.Dodge.SafeZones is [{ Id: "a", X: 0.75, Y: 0.98, W: 0.25, H: 0.02 }], "Validate and clip zones");
+        string many = json.Replace("null,{}]", string.Join(",", Enumerable.Range(0, 25).Select(i =>
+            $$"""{"id":"x{{i}}","process":"x{{i}}","preset":"lecture","x":0,"y":0,"w":1,"h":1}""")) + "]");
+        Assert(Protocol.TryParseIncoming(many, out var capped) && capped is StateMessage
+               { Settings.EffectiveAutoProfiles.Rules.Count: 20, Settings.Dodge.SafeZones.Count: 8 }, "Profile and zone caps");
+        Assert(Protocol.TryParseIncoming("""{"v":1,"type":"REQUEST_LAST_APP"}""", out var request) &&
+               request is RequestLastAppMessage, "Parse explicit app request");
+        const string inject = """{"v":1,"type":"TEST_FOREGROUND_APP","process":"Game.EXE"}""";
+        bool previous = Protocol.TestMode;
+        try
+        {
+            Protocol.TestMode = false;
+            Assert(!Protocol.TryParseIncoming(inject, out _), "No simulated foreground outside test mode");
+            Protocol.TestMode = true;
+            Assert(Protocol.TryParseIncoming(inject, out var test) && test is TestForegroundAppMessage { Process: "game.exe" },
+                   "Simulated foreground");
+            Assert(Protocol.TryParseIncoming("""{"v":1,"type":"TEST_FOREGROUND_APP","process":null}""", out test) &&
+                   test is TestForegroundAppMessage { Process: null }, "Clear simulated foreground");
+            Assert(!Protocol.TryParseIncoming("""{"v":1,"type":"TEST_FOREGROUND_APP","process":5}""", out _),
+                   "Reject bad foreground input");
+        }
+        finally { Protocol.TestMode = previous; }
+
+        static string Wire(OutgoingMessage message) => Encoding.UTF8.GetString(Protocol.SerializeOutgoing(message));
+        Assert(Wire(new ActiveProfileMessage("r1", "fps")) ==
+               """{"v":1,"type":"ACTIVE_PROFILE","ruleId":"r1","preset":"fps","process":null}""", "Profile omits app name");
+        Assert(Wire(new ActiveProfileMessage(null, null)) ==
+               """{"v":1,"type":"ACTIVE_PROFILE","ruleId":null,"preset":null,"process":null}""", "Clear active rule");
+        Assert(Wire(new LastAppMessage("demo.exe")) == """{"v":1,"type":"LAST_APP","process":"demo.exe"}""" &&
+               Wire(new LastAppMessage(null)) == """{"v":1,"type":"LAST_APP","process":null}""", "On-demand app reply");
+    }
+
+    private static void TestAutoProfiles()
+    {
+        var config = new AutoProfilesConfig(true, [new("r1", "game", "gaming"), new("r2", "Editor.exe", "work")]);
+        Assert(AutoProfiles.Match(config, "GAME.EXE")?.Id == "r1" && AutoProfiles.Match(config, "editor")?.Id == "r2",
+               "Executable suffix and casing are optional");
+        Assert(AutoProfiles.Match(config, null) is null && AutoProfiles.Match(config, "other.exe") is null &&
+               AutoProfiles.Match(config with { Enabled = false }, "game") is null, "No match or disabled");
+        Assert(PipTracker.IsBrowser("CHROME.EXE") && PipTracker.IsBrowser("brave.exe") &&
+               PipTracker.IsBrowser("msedge.exe") && PipTracker.IsBrowser("whale.exe") &&
+               !PipTracker.IsBrowser("chrome-helper.exe"), "Exclude browser processes");
+        var saved = Settings.Defaults with
+        {
+            AutoProfiles = config, ShowChat = false, Opacity = 0.4,
+            Peek = new PeekConfig(true, "Mouse4", 0.15, 1),
+            Dodge = Settings.Defaults.Dodge with { SafeZones = [new("z", 0, 0, 0.5, 0.5)] }
+        };
+        Settings Apply(string preset) => AutoProfiles.ComputeEffectiveSettings(saved, new("r", "app", preset));
+        Assert(Apply("gaming") is { ClickThrough: true, Opacity: 0.55, Dodge.Enabled: true, Dodge.Style: "move",
+                                    EffectivePeek.Enabled: false, ShowChat: false }, "Gaming preset");
+        Assert(Apply("fps") is { ClickThrough: true, Opacity: 0.7, Dodge.Enabled: false,
+            EffectivePeek: { Enabled: true, Key: "Mouse4", IdleOpacity: 0, ActiveOpacity: 0.8 } }, "FPS preset");
+        Assert(Apply("work") is { ClickThrough: false, Opacity: 0.75, Dodge.Enabled: true, Dodge.Style: "fade",
+                                  EffectivePeek.Enabled: false }, "Work preset");
+        Assert(Apply("stream") is { ClickThrough: false, Opacity: 0.9, Dodge.Enabled: true, Dodge.Style: "move",
+                                    EffectivePeek.Enabled: false, ShowChat: true }, "Stream preset");
+        Assert(Apply("lecture") is { ClickThrough: false, Opacity: 1, Dodge.Enabled: false, EffectivePeek.Enabled: false,
+                                     ShowChat: false }, "Lecture preset");
+        var hidden = Apply("hide");
+        Assert(hidden is { ClickThrough: true, Opacity: 0, AllowZeroAlpha: true, Dodge.Enabled: false, EffectivePeek.Enabled: false }
+               && GhostStyle.ComputeAlpha(hidden.Opacity, hidden.AllowZeroAlpha) == 0, "Hide must be fully transparent");
+        Assert(hidden.Dodge.SafeZones == saved.Dodge.SafeZones && hidden.Hotkeys == saved.Hotkeys &&
+               ReferenceEquals(saved, AutoProfiles.ComputeEffectiveSettings(saved, null)) &&
+               saved is { Opacity: 0.4, EffectivePeek.Enabled: true, Dodge.Enabled: true }, "Original settings survive overlays");
+    }
+
+    private static void TestProtectedDodge()
+    {
+        var cfg = Settings.Defaults.Dodge with { EdgeInsetPx = 10, MarginPx = 0, HoverDelayMs = 0, AutoReturn = false };
+        var area = new DodgeRect(0, 0, 1000, 600);
+        var tl = new DodgeRect(0, 0, 220, 120);
+        var tr = new DodgeRect(780, 0, 1000, 120);
+        var bl = new DodgeRect(0, 480, 220, 600);
+        var br = new DodgeRect(780, 480, 1000, 600);
+        var input = new DodgeInput(1000, new(900, 540), new(200, 100), area);
+        var start = DodgeSolver.InitialState("BR");
+        DodgeStepResult Step(DodgeInput i, DodgeConfig? c = null, DodgeState? s = null) =>
+            DodgeSolver.Step(s ?? start, i, c ?? cfg);
+        Assert(Step(input with { SafeZones = [tl] }).Action == new DodgeAction("move", "BL") &&
+               Step(input with { Obstacles = [tl] }).Action == new DodgeAction("move", "BL") &&
+               Step(input with { SafeZones = [tl], Obstacles = [bl] }).Action == new DodgeAction("move", "TR"),
+               "Keep clear of HUD and neighboring PiPs before considering slots");
+        var allCorners = input with { SafeZones = [tl, tr, bl, br] };
+        Assert(Step(allCorners).Action == new DodgeAction("move", "TL", TargetRect: new(10, 120, 210, 220)),
+               "Farthest clear offset");
+        var slide = Step(allCorners, cfg with { Axis = "horizontal", Allowed = ["BL", "BR"] });
+        Assert(slide.Action == new DodgeAction("move", "BL", TargetRect: new(220, 490, 420, 590)), "Axis-restricted offset");
+        var returning = cfg with { AutoReturn = true, ReturnDelayMs = 0 };
+        var far = input with { Now = 1500, Cursor = new(650, 390) };
+        Assert(Step(far with { Rect = slide.Action.TargetRect }, returning with { Home = "BL" }, slide.State).Action.Corner == "BL",
+               "Return from an offset at home after the blockers disappear");
+        Assert(Step(input with { SafeZones = [area] }).Action == new DodgeAction("fade", On: true) &&
+               Step(input with { Cursor = null, SafeZones = [area] }).Action.Type == "stay", "No clear position");
+        var escape = far with { SafeZones = [br] };
+        Assert(Step(escape).Action.Corner == "TL" && Step(escape with { Cursor = null }).Action.Corner == "TL" &&
+               Step(escape with { AvoidOnly = true }).Action.Corner == "TL", "Evacuate without hover");
+        Assert(Step(escape with { CustomPos = true }).Action.Type == "stay" &&
+               Step(escape, cfg with { Style = "fade" }).Action.Type == "stay" &&
+               Step(escape, cfg with { Enabled = false }).Action.Type == "stay" &&
+               Step(escape, cfg, start with { LastMoveAt = 1400 }).Action.Type == "stay", "Respect manual positions and cooldown");
+        var away = DodgeSolver.InitialState("TL") with { OutsideHomeSince = 0 };
+        Assert(Step(escape, returning, away) is { State.OutsideHomeSince: null, Action.Type: "stay" } &&
+               Step(far with { Obstacles = [br] }, returning, away).Action.Type == "stay" &&
+               Step(far, returning, away).Action.Corner == "BR", "Hold off on blocked return");
+        Assert(new SafeZone("m", 0.25, 0.5, 0.5, 0.5).ToPixels(new(-1000, 20, 0, 620)) == new DodgeRect(-750, 320, -250, 620),
+               "Zones use physical monitor area including negative offsets");
+    }
+
     private static void TestHotkeys()
     {
         string hkVectorsPath = ResolveSharedPath("hotkey-vectors.json");
@@ -667,18 +810,27 @@ public static class SelfTest
         Assert(Hotkeys.TryParseHotkey("Alt+Down", out uint downMods, out uint down) &&
                downMods == Hotkeys.MOD_ALT && down == 0x28, "Alt+Down parsed");
 
-        // Use a message-only window and register only the two navigation keys.
+        // Use a message-only window for the Peek toggle and the two navigation keys.
         const int HWND_MESSAGE = -3;
         nint hwnd = Program.CreateWindowExW(0, "STATIC", "", 0, 0, 0, 0, 0, HWND_MESSAGE, 0, 0, 0);
         Assert(hwnd != 0, "Hotkey self-test window created");
         try
         {
             using var hotkeys = new Hotkeys(hwnd);
-            var config = new HotkeyConfig("", "", "", "Ctrl+Alt", PlayPause: "", SeekBack: "", SeekForward: "");
-            var errors = hotkeys.Apply(config, peek: false, media: true);
+            // A running engine owns Alt+P even at idle. Exercise the same registration with
+            // a test-only chord so packaging can run this test alongside the installed host.
+            var config = new HotkeyConfig("", "", "", "Ctrl+Alt", PlayPause: "", SeekBack: "", SeekForward: "",
+                                          Peek: "Ctrl+Alt+Shift+P");
+            Assert(!Settings.Defaults.EffectivePeek.Enabled && Settings.Defaults.Hotkeys.Peek == "Alt+P",
+                   "The default Peek mode is off with Alt+P configured");
+            var errors = hotkeys.Apply(config, media: false);
+            Assert(hotkeys.IsRegistered(Hotkeys.ID_PEEK),
+                   $"Peek toggle must register with Peek and media off: {string.Join(", ", errors)}");
+            errors = hotkeys.Apply(config, media: true);
             Assert(hotkeys.IsRegistered(Hotkeys.ID_PREV_ITEM) && hotkeys.IsRegistered(Hotkeys.ID_NEXT_ITEM),
                    $"Navigation hotkey registration failed: {string.Join(", ", errors)}");
-            hotkeys.Apply(config, peek: false, media: false);
+            hotkeys.Apply(config, media: false);
+            Assert(hotkeys.IsRegistered(Hotkeys.ID_PEEK), "Disabling media must leave the Peek toggle registered");
             Assert(!hotkeys.IsRegistered(Hotkeys.ID_PREV_ITEM) && !hotkeys.IsRegistered(Hotkeys.ID_NEXT_ITEM),
                    "Navigation hotkeys released when media is disabled");
         }
@@ -796,6 +948,35 @@ public static class SelfTest
         Assert(Program.ChooseUnoccupiedCorner(cfg, ["BR"]) == "TL", "Second window chooses first unoccupied Allowed corner");
         Assert(Program.ChooseUnoccupiedCorner(cfg, ["BR", "TL"]) == "TR", "Third window chooses TR");
         Assert(Program.ChooseUnoccupiedCorner(cfg, ["BR", "TL", "TR"]) == "BL", "Fourth window chooses BL");
+    }
+
+    private static void TestPendingOpenTimeout()
+    {
+        // Dimensions below the candidate minimum cannot match any real desktop window.
+        const string json = """{"v":1,"type":"PIP_RECT_UPDATED","tabId":7,"rect":{"x":9,"y":8,"w":2,"h":3},"dpr":1.25}""";
+        Assert(Protocol.TryParseIncoming(json, out var parsed) &&
+               parsed is PipRectUpdatedMessage { TabId: 7, Rect.W: 2, Dpr: 1.25 }, "Parse pending rect update");
+        var update = (PipRectUpdatedMessage)parsed!;
+        var sent = new List<OutgoingMessage>();
+        long now = 100;
+        using var tracker = new PipTracker(0, new GhostStyle(), sent.Add, () => now);
+        var open = new PipOpenedMessage(7, "document", new PipRect(0, 0, 1, 1), 1);
+        tracker.OnPipOpened(open, now);
+        tracker.OnPipOpened(open with { Rect = update.Rect, Dpr = update.Dpr }, now = 1300);
+        tracker.OnPipOpened(open, now = 2500);
+        tracker.OnPipRectUpdated(update);
+        tracker.Tick(now = 3099);
+        Assert(tracker.HasPending && sent.Count == 0, "Pending until the original three-second deadline");
+        tracker.Tick(now = 3100);
+        tracker.OnPipRectUpdated(update);
+        tracker.Tick(now = 7000);
+        Assert(!tracker.HasPending && sent is [PipLostMessage { TabId: 7, Reason: "not_found" }],
+               "Repeated opens retain StartedAtMs and late geometry cannot revive an expired search");
+        sent.Clear();
+        tracker.OnPipOpened(open, now);
+        tracker.OnPipOpened(open with { TabId = 8 }, now);
+        tracker.Tick(now += 3000);
+        Assert(!tracker.HasPending && sent.Count == 2, "All expired opens are removed together");
     }
 
     private static void TestPointerSession()

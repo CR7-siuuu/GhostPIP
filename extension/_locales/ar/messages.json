@@ -45,7 +45,8 @@
     "message": "العتامة $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "يمكنك أيضًا التمرير فوق الفيديو · أثناء تمرير النقرات استخدم $HOLD$ + العجلة",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "حتى أثناء تمرير النقرات، اضغط مع الاستمرار على $HOLD$ للتحريك أو تغيير الحجم أو ضبط العتامة بعجلة الماوس.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "تعارض في مفاتيح الاختصار: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "إعادة فحص الاتصال"
   },
   "guideEngineNote": {
-    "message": "يُثبَّت المحرك في <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>، ولا يعمل إلا أثناء فتح الوضع الكامل في Chrome، ويُغلق عند إيقاف GhostPiP. لإزالته، شغّل <code>uninstall.bat</code>."
+    "message": "يُثبَّت المحرك في <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. لا تعمل آلية اعتراض أحداث الفأرة ولا المؤقّت إلا أثناء نشاط PiP. عند إيقاف GhostPiP من الإضافة، يُغلَق المحرك. لإزالته، شغّل <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "إذا حظر برنامج مكافحة الفيروسات المحرك"
+    "message": "عند ظهور تحذير أمني"
   },
   "guideAvBody": {
-    "message": "يعرض المحرك نافذة شفافة فوق النوافذ الأخرى ويمرّر إدخال الماوس، لذا قد تصنّف بعض برامج مكافحة الفيروسات (مثل Avast <code>Win64:Evo-gen</code>) الإصدارات غير الموقّعة كتهديد عن طريق الخطأ. لا يستخدم الشبكة أبدًا ولا يجمع أي ملفات."
+    "message": "يعرض المحرك طبقة شفافة فوق النوافذ الأخرى ويمرّر مدخلات الفأرة. يعمل محليًا دون اتصال بالشبكة أو جمع ملفات. قد يعرض SmartScreen أو برنامج مكافحة الفيروسات تحذيرًا للإصدارات غير الموقّعة رقميًا."
   },
   "guideAv1": {
-    "message": "استعد <code>GhostPiP.Engine.exe</code> من الحجر الصحي لبرنامج مكافحة الفيروسات."
+    "message": "تأكّد من تنزيل الإصدار الرسمي من GitHub. قارِن بصمة SHA-256 للملف <code>GhostPiP.Engine.exe</code> بالقيمة المقابلة في ملف <code>SHA256SUMS.txt</code> للإصدار نفسه."
   },
   "guideAv2": {
-    "message": "أضف المجلد <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> إلى استثناءات برنامج مكافحة الفيروسات."
+    "message": "إذا استمر التحذير، فاطلب من مزوّد برنامج الحماية تحليل الملف أو استخدم ميزة PiP المدمجة في المتصفح دون تثبيت المحرك."
   },
   "guideAv3": {
-    "message": "شغّل <code>install.bat</code> مرة أخرى."
+    "message": "لا تُعِد تشغيل <code>install.bat</code> إلا إذا تطابقت البصمتان وسمح برنامج الحماية بتشغيل الملف."
   },
   "guideControlsTitle": {
     "message": "التحكم"
@@ -338,7 +342,8 @@
     "message": "$SEC$ ث",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "الصوت $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "إغلاق"
+  },
+  "quickPresets": {
+    "message": "إعدادات سريعة"
+  },
+  "presetGaming": {
+    "message": "ألعاب"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "عمل"
+  },
+  "presetStream": {
+    "message": "بث مباشر"
+  },
+  "presetLecture": {
+    "message": "محاضرة"
+  },
+  "presetHide": {
+    "message": "إخفاء مؤقت"
+  },
+  "profilesTitle": {
+    "message": "ملفات تعريف التطبيقات"
+  },
+  "profilesEnabled": {
+    "message": "تطبيق ملفات التعريف تلقائيًا"
+  },
+  "profilesHint": {
+    "message": "عند اتصال المحرك، تتكيف إعدادات PiP مع التطبيق النشط. لا تُحفظ إلا القواعد التي تضيفها."
+  },
+  "profileProcessLabel": {
+    "message": "اسم الملف التنفيذي"
+  },
+  "profilePlaceholder": {
+    "message": "مثال: League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "آخر تطبيق"
+  },
+  "profileAdd": {
+    "message": "إضافة"
+  },
+  "profileFps": {
+    "message": "FPS (شفافية عكسية)"
+  },
+  "profileWork": {
+    "message": "البرمجة والعمل"
+  },
+  "profileStream": {
+    "message": "البث والدردشة"
+  },
+  "profileInvalid": {
+    "message": "أدخل اسم الملف التنفيذي في حدود 120 حرفًا."
+  },
+  "profileDuplicate": {
+    "message": "توجد قاعدة لهذا التطبيق بالفعل."
+  },
+  "profileUnavailable": {
+    "message": "لم يتم العثور على تطبيق استُخدم مؤخرًا. يمكنك إدخال اسم الملف التنفيذي يدويًا."
+  },
+  "itemRemove": {
+    "message": "إزالة $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "مناطق HUD المحمية"
+  },
+  "zonesHint": {
+    "message": "اسحب لرسم منطقة، وانقر عليها لإزالتها. يتجنب المحرك هذه المناطق في وضع «الانتقال إلى زاوية أخرى»."
+  },
+  "zoneProtected": {
+    "message": "منطقة محمية"
+  },
+  "zoneLeft": {
+    "message": "الخريطة المصغّرة أسفل اليسار"
+  },
+  "zoneRight": {
+    "message": "الخريطة المصغّرة أسفل اليمين"
+  },
+  "zoneBar": {
+    "message": "شريط المهارات في الأسفل"
+  },
+  "zoneClear": {
+    "message": "مسح الكل"
+  },
+  "zoneFull": {
+    "message": "يمكنك حماية ما يصل إلى 8 مناطق."
+  },
+  "zoneDuplicate": {
+    "message": "هذه المنطقة محمية بالفعل."
+  },
+  "zoneName": {
+    "message": "المنطقة $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "ارسم منطقة لا يقل عرضها ولا ارتفاعها عن 2٪."
+  },
+  "warnForbidden": {
+    "message": "رُفض الوصول إلى المحرك. معرّف الإضافة لا يطابق المعرّف المسجّل لدى المحرك. أعِد تثبيت المحرك لهذه الإضافة."
+  },
+  "diagTitle": {
+    "message": "تشخيص المحرك وPiP"
+  },
+  "diagEngine": {
+    "message": "المحرك"
+  },
+  "diagProtocol": {
+    "message": "البروتوكول"
+  },
+  "diagBindings": {
+    "message": "نوافذ PiP المرتبطة"
+  },
+  "diagHotkeys": {
+    "message": "اختصارات على مستوى النظام"
+  },
+  "diagProfile": {
+    "message": "ملف التعريف النشط"
+  },
+  "diagReconnect": {
+    "message": "إعادة الاتصال"
+  },
+  "diagRebind": {
+    "message": "البحث عن النوافذ مجددًا"
+  },
+  "diagCopy": {
+    "message": "نسخ بيانات التشخيص"
+  },
+  "diagPrivacy": {
+    "message": "لا تتضمن النسخة أسماء التطبيقات أو عناوين URL أو نصوص الترجمة أو رسائل الدردشة."
+  },
+  "diagUnknown": {
+    "message": "غير متاح"
+  },
+  "diagDenied": {
+    "message": "رُفض الوصول"
+  },
+  "diagOffline": {
+    "message": "غير متصل"
+  },
+  "diagMismatch": {
+    "message": "عدم تطابق الإصدارين"
+  },
+  "diagOk": {
+    "message": "سليم"
+  },
+  "diagNone": {
+    "message": "لا يوجد"
+  },
+  "diagConnecting": {
+    "message": "جارٍ إعادة الاتصال…"
+  },
+  "diagRetryCount": {
+    "message": "جارٍ البحث عن نوافذ PiP (العدد: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "تم نسخ بيانات التشخيص."
+  },
+  "diagCopyFailed": {
+    "message": "تعذّر النسخ. تحقّق من إذن الوصول إلى الحافظة."
   }
 }

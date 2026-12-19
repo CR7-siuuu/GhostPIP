@@ -112,6 +112,8 @@ small,
 }
 
 .badge {
+  cursor: pointer;
+  font-family: inherit;
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -563,6 +565,222 @@ details[open] > summary::after {
 .tips strong {
   color: #bae6fd;
 }
+
+/* Quick presets */
+#presetBar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+#presetBar button, .mini-btn, .remove-btn {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+#presetBar button {
+  display: grid;
+  grid-template-rows: 17px 1fr;
+  place-items: center;
+  overflow-wrap: anywhere;
+  gap: 4px;
+  padding: 7px 0 6px;
+  font-size: 11.5px;
+}
+
+#presetBar svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+#presetBar button[data-active], .mini-btn.primary, .item-list [data-active] {
+  color: #bae6fd;
+  border-color: rgba(56, 189, 248, 0.55);
+  background: linear-gradient(125deg, rgba(14, 165, 233, 0.24), rgba(99, 102, 241, 0.18));
+}
+
+#presetBar button[data-active] svg { color: var(--cyan); }
+.badge:hover, .mini-btn:hover:enabled, #presetBar button:hover { border-color: var(--cyan); color: white; }
+.mini-btn { min-height: 30px; padding: 5px 7px; }
+.mini-btn:disabled { opacity: 0.46; cursor: default; }
+
+/* Profile and safe-zone editors */
+.count {
+  margin-inline: auto 12px;
+  color: var(--text-muted);
+  font: 600 11px/1.4 "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.editor { padding: 4px 0 12px; }
+.editor .row-title { white-space: normal; overflow-wrap: anywhere; }
+.editor .hint { display: block; margin: 6px 0 9px; line-height: 1.5; color: #a7b7ce; }
+.editor .row + .hint { margin-top: 0; }
+.feedback { display: block; margin-top: 7px; overflow-wrap: anywhere; color: #7dd3fc; }
+.feedback:empty, .item-list:empty { display: none; }
+.feedback[data-warn] { color: #fcd58a; }
+
+#profileForm, #zoneActions, .diag-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+#profileForm { grid-template-columns: minmax(0, 1fr) auto; }
+#profileForm select { max-width: none; }
+#profileProcess {
+  min-width: 0;
+  padding: 6px 9px;
+  background: var(--surface-strong);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--text);
+}
+
+#profileProcess::placeholder { color: var(--text-muted); }
+.item-list { display: grid; gap: 4px; list-style: none; margin: 10px 0 0; padding: 0; }
+.item-list li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 4px 4px 9px;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  font-size: 12px;
+}
+
+.item-list .name { flex: 1; overflow-wrap: anywhere; }
+.item-list [data-active] .name::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 6px 2px 0;
+  border-radius: 50%;
+  background: #4adea2;
+}
+
+.item-list .tag {
+  flex: none;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #c7d2fe;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove-btn {
+  flex: none;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 17px;
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-muted);
+}
+.remove-btn:hover, #clearZones:hover:enabled { color: #fda4af; background: rgba(244, 63, 94, 0.1); }
+
+#zoneScreen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 7px;
+  overflow: hidden;
+  background:
+    linear-gradient(to right, #94a3b817 1px, transparent 1px) 0 0 / 6.25% 100%,
+    linear-gradient(to bottom, #94a3b817 1px, transparent 1px) 0 0 / 100% 11.1111%,
+    radial-gradient(ellipse, #162542, #0b1326);
+  box-shadow: inset 0 0 0 1px #94a3b842;
+  touch-action: none;
+  cursor: crosshair;
+  user-select: none;
+}
+
+#zoneHome, #zoneLayer > button, #zoneDraft {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  color: #e0f2fe;
+  background: #38bdf836;
+  border: 1px solid #38bdf8;
+  font: 700 11px/1 "Segoe UI", sans-serif;
+}
+
+#zoneHome {
+  width: 15%;
+  height: 15%;
+  pointer-events: none;
+  border: 1px dashed #c4b5fd;
+  background: #8b5cf644;
+}
+#zoneHome[data-corner^="T"] { top: 4%; }
+#zoneHome[data-corner^="B"] { bottom: 4%; }
+#zoneHome[data-corner$="L"] { left: 2.25%; }
+#zoneHome[data-corner$="R"] { right: 2.25%; }
+#zoneLayer > button { cursor: pointer; }
+#zoneLayer > button:hover { background: #f43f5e5e; border-color: #fda4af; }
+#zoneDraft { pointer-events: none; border-style: dashed; background: #38bdf85e; }
+.zone-key {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 7px 0 9px;
+  color: var(--text-sub);
+  font-size: 11px;
+}
+.zone-key span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 6px;
+  margin-inline-end: 5px;
+  border-radius: 2px;
+  border: 1px solid var(--cyan);
+  background: #38bdf836;
+}
+.zone-key span:first-child::before { border: 1px dashed #c4b5fd; background: #8b5cf644; }
+
+/* Engine diagnostics remain accessible when the master switch is off. */
+.diagnostics { margin-top: 10px; }
+.diag-list { margin: 0 0 9px; font-size: 12px; }
+.diag-list > div { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; }
+.diag-list dt { flex: none; color: var(--text-sub); }
+.diag-list dd { margin: 0; text-align: end; overflow-wrap: anywhere; font-weight: 600; }
+.diag-list dt::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.diag-list [data-status="ok"] { --dot: #4adea2; }
+.diag-list [data-status="warn"] { --dot: #fbbf24; }
+.diag-list [data-status="error"] { --dot: #fb7185; }
+#diagCopy { grid-column: 1 / -1; }
+.diagnostics .hint { margin-bottom: 0; }
 
 /* One-time review prompt */
 .review-card {

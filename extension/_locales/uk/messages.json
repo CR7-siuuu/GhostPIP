@@ -45,7 +45,8 @@
     "message": "Непрозорість $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Також можна прокручувати над відео · під час наскрізних кліків використовуйте $HOLD$ + прокручування",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Навіть із наскрізними кліками утримуйте $HOLD$, щоб переміщати, змінювати розмір або непрозорість коліщатком миші.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Конфлікт гарячих клавіш: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Перевірити підключення ще раз"
   },
   "guideEngineNote": {
-    "message": "Рушій установлюється в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, працює лише тоді, коли в Chrome відкрито повний режим, і завершується, коли ви вимикаєте GhostPiP. Щоб видалити його, запустіть <code>uninstall.bat</code>."
+    "message": "Рушій установлюється в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Перехоплення подій миші й таймер працюють лише за активного PiP. Якщо вимкнути GhostPiP у розширенні, рушій завершить роботу. Щоб видалити рушій, запустіть <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Якщо антивірус блокує рушій"
+    "message": "Якщо з’явилося попередження системи безпеки"
   },
   "guideAvBody": {
-    "message": "Рушій показує прозоре вікно поверх інших вікон і передає введення миші, тому деякі антивіруси (напр., Avast <code>Win64:Evo-gen</code>) можуть помилково позначати непідписані збірки. Він ніколи не використовує мережу й не збирає файли."
+    "message": "Рушій накладає прозорий шар поверх інших вікон і передає події миші. Він працює локально, не підключається до мережі й не збирає файлів. SmartScreen або антивірус можуть показати попередження для версій без цифрового підпису."
   },
   "guideAv1": {
-    "message": "Відновіть <code>GhostPiP.Engine.exe</code> з карантину антивіруса."
+    "message": "Переконайтеся, що завантажили офіційний випуск із GitHub. Порівняйте хеш SHA-256 файлу <code>GhostPiP.Engine.exe</code> зі значенням у <code>SHA256SUMS.txt</code> для того самого випуску."
   },
   "guideAv2": {
-    "message": "Додайте папку <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> до винятків антивіруса."
+    "message": "Якщо попередження не зникає, попросіть постачальника захисної програми проаналізувати файл або скористайтеся вбудованим режимом PiP браузера без установлення рушія."
   },
   "guideAv3": {
-    "message": "Знову запустіть <code>install.bat</code>."
+    "message": "Запустіть <code>install.bat</code> повторно, лише якщо хеші збігаються й захисна програма дозволяє запуск файлу."
   },
   "guideControlsTitle": {
     "message": "Керування"
@@ -338,7 +342,8 @@
     "message": "$SEC$ с",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Гучність $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Закрити"
+  },
+  "quickPresets": {
+    "message": "Швидкі налаштування"
+  },
+  "presetGaming": {
+    "message": "Ігри"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Робота"
+  },
+  "presetStream": {
+    "message": "Ефір"
+  },
+  "presetLecture": {
+    "message": "Лекція"
+  },
+  "presetHide": {
+    "message": "Тимчасово приховати"
+  },
+  "profilesTitle": {
+    "message": "Профілі застосунків"
+  },
+  "profilesEnabled": {
+    "message": "Застосовувати профілі автоматично"
+  },
+  "profilesHint": {
+    "message": "Коли рушій підключено, PiP підлаштовується під активний застосунок. Зберігаються лише додані вами правила."
+  },
+  "profileProcessLabel": {
+    "message": "Назва виконуваного файлу"
+  },
+  "profilePlaceholder": {
+    "message": "Наприклад, League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Останній застосунок"
+  },
+  "profileAdd": {
+    "message": "Додати"
+  },
+  "profileFps": {
+    "message": "FPS (Зворотна прозорість)"
+  },
+  "profileWork": {
+    "message": "Програмування й робота"
+  },
+  "profileStream": {
+    "message": "Трансляція й чат"
+  },
+  "profileInvalid": {
+    "message": "Введіть назву виконуваного файлу (до 120 символів)."
+  },
+  "profileDuplicate": {
+    "message": "Для цього застосунку вже є правило."
+  },
+  "profileUnavailable": {
+    "message": "Нещодавно використаний застосунок не знайдено. Назву файлу можна ввести вручну."
+  },
+  "itemRemove": {
+    "message": "Вилучити $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Захищені ділянки HUD"
+  },
+  "zonesHint": {
+    "message": "Протягніть вказівник, щоб позначити ділянку. Клацніть її, щоб вилучити. У режимі «Перейти в інший кут» рушій оминає ці ділянки."
+  },
+  "zoneProtected": {
+    "message": "Захищена ділянка"
+  },
+  "zoneLeft": {
+    "message": "Мінікарта внизу ліворуч"
+  },
+  "zoneRight": {
+    "message": "Мінікарта внизу праворуч"
+  },
+  "zoneBar": {
+    "message": "Панель умінь унизу"
+  },
+  "zoneClear": {
+    "message": "Очистити все"
+  },
+  "zoneFull": {
+    "message": "Можна захистити до 8 ділянок."
+  },
+  "zoneDuplicate": {
+    "message": "Цю ділянку вже захищено."
+  },
+  "zoneName": {
+    "message": "Ділянка $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Позначте ділянку завширшки й заввишки щонайменше 2 %."
+  },
+  "warnForbidden": {
+    "message": "Доступ до рушія заборонено. Ідентифікатор розширення не збігається із зареєстрованим у рушії. Перевстановіть рушій для цього розширення."
+  },
+  "diagTitle": {
+    "message": "Діагностика рушія та PiP"
+  },
+  "diagEngine": {
+    "message": "Рушій"
+  },
+  "diagProtocol": {
+    "message": "Протокол"
+  },
+  "diagBindings": {
+    "message": "Прив’язані вікна PiP"
+  },
+  "diagHotkeys": {
+    "message": "Глобальні сполучення клавіш"
+  },
+  "diagProfile": {
+    "message": "Активний профіль"
+  },
+  "diagReconnect": {
+    "message": "Підключитися знову"
+  },
+  "diagRebind": {
+    "message": "Знову знайти вікна"
+  },
+  "diagCopy": {
+    "message": "Копіювати діагностичні дані"
+  },
+  "diagPrivacy": {
+    "message": "До копії не потрапляють назви застосунків, URL-адреси, субтитри й повідомлення чату."
+  },
+  "diagUnknown": {
+    "message": "Недоступно"
+  },
+  "diagDenied": {
+    "message": "Доступ заборонено"
+  },
+  "diagOffline": {
+    "message": "Відключено"
+  },
+  "diagMismatch": {
+    "message": "Версії не збігаються"
+  },
+  "diagOk": {
+    "message": "У нормі"
+  },
+  "diagNone": {
+    "message": "Немає"
+  },
+  "diagConnecting": {
+    "message": "Повторне підключення…"
+  },
+  "diagRetryCount": {
+    "message": "Пошук вікон PiP (кількість: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Діагностичні дані скопійовано."
+  },
+  "diagCopyFailed": {
+    "message": "Не вдалося скопіювати. Перевірте доступ до буфера обміну."
   }
 }

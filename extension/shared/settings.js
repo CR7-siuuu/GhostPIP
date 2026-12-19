@@ -53,6 +53,75 @@
     ignoreScreenEdgePx: [0, 200],
   });
 
+  const MAX_RULES = 20;
+  const MAX_ZONES = 8;
+  const PRESETS = Object.freeze({
+    gaming: { clickThrough: true, opacity: 0.55, dodge: { enabled: true, style: "move" }, peek: { enabled: false } },
+    fps: { clickThrough: true, opacity: 0.7, dodge: { enabled: false }, peek: { enabled: true, idleOpacity: 0, activeOpacity: 0.8 } },
+    work: { clickThrough: false, opacity: 0.75, dodge: { enabled: true, style: "fade" }, peek: { enabled: false } },
+    stream: { clickThrough: false, opacity: 0.9, showChat: true, dodge: { enabled: true, style: "move" }, peek: { enabled: false } },
+    lecture: { clickThrough: false, opacity: 1, showChat: false, dodge: { enabled: false }, peek: { enabled: false } },
+  });
+  for (const preset of Object.values(PRESETS)) {
+    Object.freeze(preset.dodge);
+    Object.freeze(preset.peek);
+    Object.freeze(preset);
+  }
+
+  function applyPreset(current, presetId) {
+    return Object.hasOwn(PRESETS, presetId) ? patch(current, PRESETS[presetId]).settings : merge(current);
+  }
+
+  function detectPreset(settings) {
+    const matches = (obj, fields) => Object.entries(fields).every(([key, value]) =>
+      typeof value === "object" ? matches(obj?.[key], value) : obj?.[key] === value);
+    return Object.keys(PRESETS).find((id) => matches(settings, PRESETS[id])) ?? null;
+  }
+
+  function normalizeProcess(raw) {
+    if (typeof raw !== "string") return null;
+    // A pasted path contributes only its filename. Never save directory names.
+    const name = raw.split(/[\\/]/).at(-1).replace(/[\x00-\x1f\x7f-\x9f]/g, "").trim().toLowerCase();
+    return !name || name.length > 120 || /[:*?"<>|]/.test(name) || !processKey(name) ? null : name;
+  }
+
+  const processKey = (name) => name.replace(/\.exe$/i, "");
+  const validId = (id) => typeof id === "string" && id.length <= 120 && id.trim() && !/[\x00-\x1f\x7f-\x9f]/.test(id);
+
+  function normalizeRules(items) {
+    const rules = [];
+    const seen = new Set();
+    for (const item of items) {
+      if (!validId(item?.id) || rules.some((r) => r.id === item.id)) continue;
+      const { id, preset } = item;
+      if (typeof preset !== "string" || (preset !== "hide" && !Object.hasOwn(PRESETS, preset))) continue;
+      const process = normalizeProcess(item.process);
+      if (!process || seen.has(processKey(process))) continue;
+      seen.add(processKey(process));
+      rules.push({ id, process, preset });
+      if (rules.length === MAX_RULES) break;
+    }
+    return rules;
+  }
+
+  function normalizeZones(items) {
+    const zones = [];
+    for (const item of items) {
+      if (!validId(item?.id) || zones.some((z) => z.id === item.id)) continue;
+      const { id, x, y, w, h } = item;
+      if (![x, y, w, h].every(Number.isFinite) || x < 0 || x > 1 || y < 0 || y > 1 ||
+          w < 0.02 || w > 1 || h < 0.02 || h > 1) continue;
+      // Keep the drawn origin where possible, reserving the minimum size at the far edges.
+      zones.push({
+        id, x: Math.min(x, 0.98), y: Math.min(y, 0.98),
+        w: x + w > 1 ? Math.max(0.02, 1 - x) : w,
+        h: y + h > 1 ? Math.max(0.02, 1 - y) : h,
+      });
+      if (zones.length === MAX_ZONES) break;
+    }
+    return zones;
+  }
+
   // Mirrors shared/hotkey-vectors.json "reserved"; test/unit asserts they stay equal.
   const RESERVED_HOTKEYS = Object.freeze([
     "Ctrl+A", "Ctrl+C", "Ctrl+V", "Ctrl+X", "Ctrl+Z", "Ctrl+Y", "Ctrl+S", "Ctrl+F", "Ctrl+P",
@@ -67,6 +136,7 @@
     opacity: 0.7,
     showChat: true,
     allSites: true,
+    autoProfiles: { enabled: true, rules: [] },
     dodge: {
       enabled: true,
       axis: "free",
@@ -80,6 +150,7 @@
       cooldownMs: 300,
       style: "move",
       ignoreScreenEdgePx: 0,
+      safeZones: [],
     },
     media: {
       enabled: true,
@@ -288,6 +359,8 @@
     s.opacity = Math.min(1, Math.max(0.1, s.opacity));
     clampDodgeNumbers(s.dodge);
     if (!validDodge(s.dodge)) s.dodge = shaped(DEFAULTS.dodge);
+    s.dodge.safeZones = normalizeZones(s.dodge.safeZones);
+    s.autoProfiles.rules = normalizeRules(s.autoProfiles.rules);
     if (!SEEK_STEPS.includes(s.media.seekSec)) s.media.seekSec = DEFAULTS.media.seekSec;
     if (!validMedia(s.media)) s.media = shaped(DEFAULTS.media);
     s.peek.idleOpacity = Math.min(0.2, Math.max(0, s.peek.idleOpacity));
@@ -310,11 +383,14 @@
       ...base,
       ...partial,
       dodge: { ...base.dodge, ...(partial.dodge || {}) },
+      autoProfiles: { ...base.autoProfiles, ...(partial.autoProfiles || {}) },
       media: { ...base.media, ...(partial.media || {}) },
       peek: { ...base.peek, ...(partial.peek || {}) },
       hotkeys: { ...base.hotkeys, ...(partial.hotkeys || {}) },
     };
     const next = shaped(base, raw);
+    next.dodge.safeZones = normalizeZones(next.dodge.safeZones);
+    next.autoProfiles.rules = normalizeRules(next.autoProfiles.rules);
     next.opacity = Math.min(1, Math.max(0.1, next.opacity));
     clampDodgeNumbers(next.dodge);
     next.peek.idleOpacity = Math.min(0.2, Math.max(0, next.peek.idleOpacity));
@@ -504,6 +580,13 @@
     DODGE_RANGES,
     RESERVED_HOTKEYS,
     DEFAULTS,
+    PRESETS,
+    MAX_RULES,
+    MAX_ZONES,
+    applyPreset,
+    detectPreset,
+    normalizeProcess,
+    processKey,
     isValidDodge,
     isValidHotkey,
     normalizeHotkey,

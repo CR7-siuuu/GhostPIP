@@ -45,7 +45,8 @@
     "message": "不透明度 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "也可在视频上滚动调节 · 点击穿透时请使用 $HOLD$ + 滚动",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "即使在点击穿透时，按住 $HOLD$ 也可以移动、调整大小或用滚轮更改不透明度。",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "快捷键冲突：$KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "重新检查连接"
   },
   "guideEngineNote": {
-    "message": "引擎安装在 <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>，仅在 Chrome 打开完整模式时运行，关闭 GhostPiP 后即退出。如需卸载，请运行 <code>uninstall.bat</code>。"
+    "message": "引擎安装在 <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>。鼠标钩子和定时器仅在 PiP 启用时运行。在扩展程序中关闭 GhostPiP 后，引擎会退出。如需卸载，请运行 <code>uninstall.bat</code>。"
   },
   "guideAvTitle": {
-    "message": "如果杀毒软件拦截了引擎"
+    "message": "出现安全警告时怎么办"
   },
   "guideAvBody": {
-    "message": "引擎会在其他窗口上方显示透明窗口并转发鼠标输入，因此部分杀毒软件（如 Avast <code>Win64:Evo-gen</code>）可能会误报未签名的版本。引擎从不使用网络，也不收集文件。"
+    "message": "引擎在其他窗口上方显示透明叠加层并转发鼠标输入。它在本地离线运行，不连接网络，也不收集文件。对于没有代码签名的版本，SmartScreen 或杀毒软件可能会发出警告。"
   },
   "guideAv1": {
-    "message": "从杀毒软件的隔离区恢复 <code>GhostPiP.Engine.exe</code>。"
+    "message": "请确认文件来自 GitHub 官方发布页，并将 <code>GhostPiP.Engine.exe</code> 的 SHA-256 哈希值与同一版本 <code>SHA256SUMS.txt</code> 中的对应值进行比对。"
   },
   "guideAv2": {
-    "message": "将 <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> 文件夹添加到杀毒软件的排除项。"
+    "message": "如果警告仍然出现，请联系安全软件厂商分析文件，或暂不安装引擎，继续使用浏览器自带的 PiP。"
   },
   "guideAv3": {
-    "message": "再次运行 <code>install.bat</code>。"
+    "message": "仅当哈希值一致且安全软件允许该文件运行后，才可重新运行 <code>install.bat</code>。"
   },
   "guideControlsTitle": {
     "message": "操作方式"
@@ -338,7 +342,8 @@
     "message": "$SEC$秒",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "音量 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "关闭"
+  },
+  "quickPresets": {
+    "message": "快捷预设"
+  },
+  "presetGaming": {
+    "message": "游戏"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "办公"
+  },
+  "presetStream": {
+    "message": "直播"
+  },
+  "presetLecture": {
+    "message": "听课"
+  },
+  "presetHide": {
+    "message": "暂时隐藏"
+  },
+  "profilesTitle": {
+    "message": "应用配置"
+  },
+  "profilesEnabled": {
+    "message": "自动应用配置"
+  },
+  "profilesHint": {
+    "message": "连接引擎后，PiP 会根据当前使用的应用切换设置。仅保存你手动添加的规则。"
+  },
+  "profileProcessLabel": {
+    "message": "可执行文件名"
+  },
+  "profilePlaceholder": {
+    "message": "例如 League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "最近使用的应用"
+  },
+  "profileAdd": {
+    "message": "添加"
+  },
+  "profileFps": {
+    "message": "FPS (反向透明)"
+  },
+  "profileWork": {
+    "message": "编程与办公"
+  },
+  "profileStream": {
+    "message": "直播与聊天"
+  },
+  "profileInvalid": {
+    "message": "请输入可执行文件名，最多 120 个字符。"
+  },
+  "profileDuplicate": {
+    "message": "此应用已有规则。"
+  },
+  "profileUnavailable": {
+    "message": "未找到最近使用的应用。你可以手动输入可执行文件名。"
+  },
+  "itemRemove": {
+    "message": "移除 $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD 保护区域"
+  },
+  "zonesHint": {
+    "message": "拖动鼠标画出区域，点击区域即可删除。自动避让设为“移到其他角落”时，引擎会避开这些区域。"
+  },
+  "zoneProtected": {
+    "message": "保护区域"
+  },
+  "zoneLeft": {
+    "message": "左下角小地图"
+  },
+  "zoneRight": {
+    "message": "右下角小地图"
+  },
+  "zoneBar": {
+    "message": "底部技能栏"
+  },
+  "zoneClear": {
+    "message": "全部清除"
+  },
+  "zoneFull": {
+    "message": "最多可设置 8 个保护区域。"
+  },
+  "zoneDuplicate": {
+    "message": "此区域已受保护。"
+  },
+  "zoneName": {
+    "message": "区域 $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "请画出宽度和高度均不小于 2% 的区域。"
+  },
+  "warnForbidden": {
+    "message": "无法访问引擎。扩展程序 ID 与引擎中注册的 ID 不匹配。请为当前扩展程序重新安装引擎。"
+  },
+  "diagTitle": {
+    "message": "引擎与 PiP 诊断"
+  },
+  "diagEngine": {
+    "message": "引擎"
+  },
+  "diagProtocol": {
+    "message": "协议"
+  },
+  "diagBindings": {
+    "message": "已绑定的 PiP 窗口"
+  },
+  "diagHotkeys": {
+    "message": "全局快捷键"
+  },
+  "diagProfile": {
+    "message": "当前配置"
+  },
+  "diagReconnect": {
+    "message": "重新连接"
+  },
+  "diagRebind": {
+    "message": "重新查找窗口"
+  },
+  "diagCopy": {
+    "message": "复制诊断信息"
+  },
+  "diagPrivacy": {
+    "message": "复制的内容不包含应用名称、网址、字幕或聊天记录。"
+  },
+  "diagUnknown": {
+    "message": "无法获取"
+  },
+  "diagDenied": {
+    "message": "访问被拒绝"
+  },
+  "diagOffline": {
+    "message": "已断开连接"
+  },
+  "diagMismatch": {
+    "message": "版本不匹配"
+  },
+  "diagOk": {
+    "message": "正常"
+  },
+  "diagNone": {
+    "message": "无"
+  },
+  "diagConnecting": {
+    "message": "正在重新连接…"
+  },
+  "diagRetryCount": {
+    "message": "正在查找 $COUNT$ 个 PiP 窗口。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "已复制诊断信息。"
+  },
+  "diagCopyFailed": {
+    "message": "复制失败，请检查剪贴板访问权限。"
   }
 }

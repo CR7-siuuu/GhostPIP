@@ -45,7 +45,8 @@
     "message": "Opasitas $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Anda juga bisa menggulir di atas video · saat klik tembus aktif, gunakan $HOLD$ + gulir",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Bahkan saat klik tembus aktif, tahan $HOLD$ untuk memindahkan, mengubah ukuran, atau mengubah opasitas dengan roda gulir.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Pintasan bentrok: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Periksa koneksi lagi"
   },
   "guideEngineNote": {
-    "message": "Mesin diinstal ke <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, hanya berjalan saat Mode Penuh terbuka di Chrome, dan berhenti saat Anda menonaktifkan GhostPiP. Untuk menghapusnya, jalankan <code>uninstall.bat</code>."
+    "message": "Mesin diinstal di <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Pengait peristiwa mouse dan pengatur waktu hanya berjalan saat PiP aktif. Mesin berhenti saat Anda menonaktifkan GhostPiP di ekstensi. Untuk menghapus instalasinya, jalankan <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Jika antivirus memblokir mesin"
+    "message": "Jika muncul peringatan keamanan"
   },
   "guideAvBody": {
-    "message": "Mesin menampilkan jendela transparan di atas jendela lain dan meneruskan input mouse, sehingga beberapa antivirus (mis. Avast <code>Win64:Evo-gen</code>) dapat keliru menandai build yang tidak ditandatangani. Mesin tidak pernah menggunakan jaringan atau mengumpulkan file."
+    "message": "Mesin menampilkan lapisan transparan di atas jendela lain dan meneruskan input mouse. Mesin bekerja secara lokal tanpa mengakses jaringan atau mengumpulkan berkas. SmartScreen atau antivirus mungkin memberi peringatan untuk rilis tanpa tanda tangan digital."
   },
   "guideAv1": {
-    "message": "Pulihkan <code>GhostPiP.Engine.exe</code> dari karantina antivirus."
+    "message": "Pastikan unduhan berasal dari rilis resmi di GitHub. Bandingkan hash SHA-256 <code>GhostPiP.Engine.exe</code> dengan nilai yang tercantum dalam <code>SHA256SUMS.txt</code> untuk rilis yang sama."
   },
   "guideAv2": {
-    "message": "Tambahkan folder <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ke pengecualian antivirus."
+    "message": "Jika peringatan tetap muncul, minta penyedia perangkat lunak keamanan menganalisis berkas atau gunakan PiP bawaan browser tanpa menginstal mesin."
   },
   "guideAv3": {
-    "message": "Jalankan <code>install.bat</code> lagi."
+    "message": "Jalankan kembali <code>install.bat</code> hanya jika hash cocok dan perangkat lunak keamanan mengizinkan berkas tersebut dijalankan."
   },
   "guideControlsTitle": {
     "message": "Kontrol"
@@ -338,7 +342,8 @@
     "message": "$SEC$ dtk",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volume $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Tutup"
+  },
+  "quickPresets": {
+    "message": "Prasetel cepat"
+  },
+  "presetGaming": {
+    "message": "Gim"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Kerja"
+  },
+  "presetStream": {
+    "message": "Siaran"
+  },
+  "presetLecture": {
+    "message": "Kuliah"
+  },
+  "presetHide": {
+    "message": "Sembunyikan sementara"
+  },
+  "profilesTitle": {
+    "message": "Profil per aplikasi"
+  },
+  "profilesEnabled": {
+    "message": "Terapkan profil secara otomatis"
+  },
+  "profilesHint": {
+    "message": "Saat mesin terhubung, PiP menyesuaikan diri dengan aplikasi yang aktif. Hanya aturan yang Anda tambahkan yang disimpan."
+  },
+  "profileProcessLabel": {
+    "message": "Nama berkas yang dapat dijalankan"
+  },
+  "profilePlaceholder": {
+    "message": "Mis. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Aplikasi terakhir"
+  },
+  "profileAdd": {
+    "message": "Tambah"
+  },
+  "profileFps": {
+    "message": "FPS (Transparansi terbalik)"
+  },
+  "profileWork": {
+    "message": "Pemrograman dan kerja"
+  },
+  "profileStream": {
+    "message": "Siaran dan obrolan"
+  },
+  "profileInvalid": {
+    "message": "Masukkan nama berkas yang dapat dijalankan (maksimal 120 karakter)."
+  },
+  "profileDuplicate": {
+    "message": "Aplikasi ini sudah memiliki aturan."
+  },
+  "profileUnavailable": {
+    "message": "Aplikasi terakhir tidak ditemukan. Anda dapat mengetik nama berkas secara manual."
+  },
+  "itemRemove": {
+    "message": "Hapus $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Area aman HUD"
+  },
+  "zonesHint": {
+    "message": "Seret untuk menggambar area. Klik area untuk menghapusnya. Dalam mode “Pindah ke sudut lain”, mesin menghindari area ini."
+  },
+  "zoneProtected": {
+    "message": "Area terlindungi"
+  },
+  "zoneLeft": {
+    "message": "Peta mini kiri bawah"
+  },
+  "zoneRight": {
+    "message": "Peta mini kanan bawah"
+  },
+  "zoneBar": {
+    "message": "Bilah keahlian di bawah"
+  },
+  "zoneClear": {
+    "message": "Hapus semua"
+  },
+  "zoneFull": {
+    "message": "Anda dapat melindungi hingga 8 area."
+  },
+  "zoneDuplicate": {
+    "message": "Area ini sudah dilindungi."
+  },
+  "zoneName": {
+    "message": "Area $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Gambar area dengan lebar dan tinggi masing-masing minimal 2%."
+  },
+  "warnForbidden": {
+    "message": "Akses ke mesin ditolak. ID ekstensi tidak cocok dengan ID yang terdaftar di mesin. Instal ulang mesin untuk ekstensi ini."
+  },
+  "diagTitle": {
+    "message": "Diagnostik mesin dan PiP"
+  },
+  "diagEngine": {
+    "message": "Mesin"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Jendela PiP tertaut"
+  },
+  "diagHotkeys": {
+    "message": "Pintasan global"
+  },
+  "diagProfile": {
+    "message": "Profil aktif"
+  },
+  "diagReconnect": {
+    "message": "Hubungkan kembali"
+  },
+  "diagRebind": {
+    "message": "Cari ulang jendela"
+  },
+  "diagCopy": {
+    "message": "Salin data diagnostik"
+  },
+  "diagPrivacy": {
+    "message": "Salinan tidak menyertakan nama aplikasi, URL, teks subtitel, atau isi obrolan."
+  },
+  "diagUnknown": {
+    "message": "Tidak tersedia"
+  },
+  "diagDenied": {
+    "message": "Akses ditolak"
+  },
+  "diagOffline": {
+    "message": "Terputus"
+  },
+  "diagMismatch": {
+    "message": "Versi tidak cocok"
+  },
+  "diagOk": {
+    "message": "Normal"
+  },
+  "diagNone": {
+    "message": "Tidak ada"
+  },
+  "diagConnecting": {
+    "message": "Menghubungkan kembali…"
+  },
+  "diagRetryCount": {
+    "message": "Mencari $COUNT$ jendela PiP.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Data diagnostik disalin."
+  },
+  "diagCopyFailed": {
+    "message": "Gagal menyalin. Periksa izin akses papan klip."
   }
 }

@@ -39,6 +39,8 @@
   const PEEK_MATCH = Settings.PEEK_MATCH;
   const peekInput = Settings.createPeekInput();
   let localPeekActive = false;
+  let savedSettings;
+  let profilePreset = null;
 
   const ctx = {
     settings: { ...Settings.merge(undefined), enabled: false },
@@ -96,13 +98,18 @@
   }
 
   function stepOpacity(delta) {
-    const next = Math.round(Math.min(1, Math.max(0.1, ctx.settings.opacity + delta)) * 100) / 100;
-    if (next === ctx.settings.opacity) return next;
-    ctx.settings = { ...ctx.settings, opacity: next };
-    lastSettingsJson = JSON.stringify(ctx.settings);
+    // Profiles can change between the wheel event and this debounced write.
+    const base = savedSettings ?? ctx.settings;
+    const next = Math.round(Math.min(1, Math.max(0.1, base.opacity + delta)) * 100) / 100;
+    if (next === base.opacity) return next;
+    savedSettings = { ...base, opacity: next };
+    if (!profilePreset) {
+      ctx.settings = savedSettings;
+      lastSettingsJson = JSON.stringify(ctx.settings);
+    }
     clearTimeout(opacityPatchTimer);
     opacityPatchTimer = setTimeout(() => {
-      send({ type: "PATCH_SETTINGS", patch: { opacity: ctx.settings.opacity } });
+      send({ type: "PATCH_SETTINGS", patch: { opacity: next } });
     }, 100);
     return next;
   }
@@ -250,6 +257,10 @@
     current.exit();
     const inst = { name: next, exit: noop, settingsChanged: noop, layoutChanged: noop };
     current = inst;
+    if (next === "idle" && profilePreset) {
+      profilePreset = null;
+      applySettings(savedSettings);
+    }
     Object.assign(inst, ENTER[next](arg, () => current === inst && go("idle")));
   }
 
@@ -348,7 +359,8 @@
   }
 
   function applySettings(stored) {
-    const merged = Settings.merge(stored);
+    savedSettings = Settings.merge(stored);
+    const merged = profilePreset ? Settings.applyPreset(savedSettings, profilePreset) : savedSettings;
     const json = JSON.stringify(merged);
     if (json === lastSettingsJson) return;
     lastSettingsJson = json;
@@ -448,6 +460,13 @@
       if (msg?.settings) applySettings(msg.settings);
       return { ok: true };
     },
+    async PROFILE_PRESET_CHANGED(msg) {
+      if (current.name === "docPip") {
+        profilePreset = msg.preset;
+        applySettings(savedSettings);
+      }
+      return { ok: true };
+    },
     async PEEK_STATE(msg) {
       ctx.enginePeekActive = Boolean(msg?.active);
       notifyPeekChanged();
@@ -456,6 +475,10 @@
     async ENGINE_STATE(msg) {
       ctx.engineConnected = Boolean(msg?.connected);
       current.engineStateChanged?.(ctx.engineConnected);
+      return { ok: true };
+    },
+    async PIP_BINDING(msg) {
+      current.bindingChanged?.(Boolean(msg.bound));
       return { ok: true };
     },
     async TAB_MUTE_CHANGED(msg) {

@@ -48,11 +48,9 @@ fs.writeFileSync(jsonPath, JSON.stringify(ALL, null, 2) + "\n", "utf8");
 
 // 2. Write Markdown
 const mdLines = [
-  "# GhostPiP — Chrome Web Store 52개국 상세 설명 (v1.1.2 최신·단축판)",
+  "# GhostPiP — Chrome Web Store 52개 언어 상세 설명",
   "",
-  "- **반영 사항**: 웹 모드 삭제(데스크톱 PiP 단일화), 다중 PiP, 창 위치·크기 기억, 실시간 자막 오버레이(DRM OTT 기본 PiP 포함), 포커스 유지 리모컨(`Alt+Space`, `Alt+←/→`, `Alt+휠`), 역 투명화(`Alt+P`), 사이트·브라우저 기본 PiP 호환, Windows용 GhostPiP Engine 및 SmartScreen·백신 오탐 안내.",
-  "- **분량 단축**: 기존 약 65줄(2,100자)에서 핵심만 남긴 **23줄(약 950~1,100자)** 스캔형 구성.",
-  "- **상표권 정책 준수**: 특정 서드파티 플랫폼명 직접 언급 제거.",
+  "데스크톱 PiP의 주요 기능과 Windows 엔진 설치 방법, 보안 경고 시 공식 릴리스와 SHA-256을 확인하는 절차를 안내합니다.",
   "",
 ];
 

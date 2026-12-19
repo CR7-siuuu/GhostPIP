@@ -45,7 +45,8 @@
     "message": "Độ mờ đục $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Bạn cũng có thể cuộn trên video · khi nhấp xuyên qua, dùng $HOLD$ + cuộn",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Ngay cả khi nhấp xuyên qua, hãy giữ $HOLD$ để di chuyển, đổi kích thước hoặc chỉnh độ mờ đục bằng con lăn chuột.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Xung đột phím tắt: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Kiểm tra lại kết nối"
   },
   "guideEngineNote": {
-    "message": "Engine được cài vào <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, chỉ chạy khi Chrome đang mở chế độ toàn phần và thoát khi bạn tắt GhostPiP. Để gỡ bỏ, hãy chạy <code>uninstall.bat</code>."
+    "message": "Engine được cài vào <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Bộ chặn sự kiện chuột và bộ hẹn giờ chỉ chạy khi PiP hoạt động. Khi bạn tắt GhostPiP trong tiện ích, engine sẽ thoát. Để gỡ cài đặt, hãy chạy <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Nếu phần mềm diệt virus chặn engine"
+    "message": "Khi có cảnh báo bảo mật"
   },
   "guideAvBody": {
-    "message": "Engine hiển thị cửa sổ trong suốt phía trên các cửa sổ khác và chuyển tiếp thao tác chuột, nên một số phần mềm diệt virus (ví dụ Avast <code>Win64:Evo-gen</code>) có thể nhận nhầm các bản dựng chưa ký. Engine không bao giờ dùng mạng hay thu thập tệp."
+    "message": "Engine hiển thị một lớp phủ trong suốt trên các cửa sổ khác và chuyển tiếp thao tác chuột. Engine hoạt động ngoại tuyến, không truy cập mạng hay thu thập tệp. SmartScreen hoặc phần mềm diệt vi-rút có thể cảnh báo đối với bản phát hành chưa ký số."
   },
   "guideAv1": {
-    "message": "Khôi phục <code>GhostPiP.Engine.exe</code> từ khu cách ly của phần mềm diệt virus."
+    "message": "Xác nhận bạn đã tải bản phát hành chính thức từ GitHub. Đối chiếu mã băm SHA-256 của <code>GhostPiP.Engine.exe</code> với giá trị trong <code>SHA256SUMS.txt</code> của cùng bản phát hành."
   },
   "guideAv2": {
-    "message": "Thêm thư mục <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> vào danh sách loại trừ của phần mềm diệt virus."
+    "message": "Nếu cảnh báo vẫn xuất hiện, hãy yêu cầu nhà cung cấp phần mềm bảo mật phân tích tệp hoặc dùng PiP có sẵn trong trình duyệt mà không cài engine."
   },
   "guideAv3": {
-    "message": "Chạy lại <code>install.bat</code>."
+    "message": "Chỉ chạy lại <code>install.bat</code> khi mã băm trùng khớp và phần mềm bảo mật cho phép chạy tệp."
   },
   "guideControlsTitle": {
     "message": "Điều khiển"
@@ -338,7 +342,8 @@
     "message": "$SEC$ giây",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Âm lượng $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Đóng"
+  },
+  "quickPresets": {
+    "message": "Thiết lập nhanh"
+  },
+  "presetGaming": {
+    "message": "Chơi game"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Làm việc"
+  },
+  "presetStream": {
+    "message": "Trực tiếp"
+  },
+  "presetLecture": {
+    "message": "Học tập"
+  },
+  "presetHide": {
+    "message": "Tạm ẩn"
+  },
+  "profilesTitle": {
+    "message": "Hồ sơ theo ứng dụng"
+  },
+  "profilesEnabled": {
+    "message": "Tự động áp dụng hồ sơ"
+  },
+  "profilesHint": {
+    "message": "Khi đã kết nối với engine, PiP thay đổi theo ứng dụng đang được sử dụng. Chỉ những quy tắc bạn thêm mới được lưu."
+  },
+  "profileProcessLabel": {
+    "message": "Tên tệp thực thi"
+  },
+  "profilePlaceholder": {
+    "message": "Ví dụ: League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Ứng dụng gần đây"
+  },
+  "profileAdd": {
+    "message": "Thêm"
+  },
+  "profileFps": {
+    "message": "FPS (Độ trong suốt đảo ngược)"
+  },
+  "profileWork": {
+    "message": "Lập trình và làm việc"
+  },
+  "profileStream": {
+    "message": "Phát trực tiếp và trò chuyện"
+  },
+  "profileInvalid": {
+    "message": "Nhập tên tệp thực thi dài tối đa 120 ký tự."
+  },
+  "profileDuplicate": {
+    "message": "Ứng dụng này đã có quy tắc."
+  },
+  "profileUnavailable": {
+    "message": "Không tìm thấy ứng dụng dùng gần đây. Bạn có thể tự nhập tên tệp thực thi."
+  },
+  "itemRemove": {
+    "message": "Xóa $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Vùng bảo vệ HUD"
+  },
+  "zonesHint": {
+    "message": "Kéo để vẽ một vùng. Nhấp vào vùng đó để xóa. Ở chế độ “Chuyển sang góc khác”, engine sẽ tránh các vùng này."
+  },
+  "zoneProtected": {
+    "message": "Vùng được bảo vệ"
+  },
+  "zoneLeft": {
+    "message": "Bản đồ nhỏ dưới trái"
+  },
+  "zoneRight": {
+    "message": "Bản đồ nhỏ dưới phải"
+  },
+  "zoneBar": {
+    "message": "Thanh kỹ năng phía dưới"
+  },
+  "zoneClear": {
+    "message": "Xóa tất cả"
+  },
+  "zoneFull": {
+    "message": "Bạn có thể bảo vệ tối đa 8 vùng."
+  },
+  "zoneDuplicate": {
+    "message": "Vùng này đã được bảo vệ."
+  },
+  "zoneName": {
+    "message": "Vùng $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Hãy vẽ vùng có chiều rộng và chiều cao đều từ 2% trở lên."
+  },
+  "warnForbidden": {
+    "message": "Quyền truy cập engine bị từ chối. ID tiện ích không khớp với ID đã đăng ký trong engine. Hãy cài lại engine cho tiện ích này."
+  },
+  "diagTitle": {
+    "message": "Chẩn đoán engine và PiP"
+  },
+  "diagEngine": {
+    "message": "Engine"
+  },
+  "diagProtocol": {
+    "message": "Giao thức"
+  },
+  "diagBindings": {
+    "message": "Cửa sổ PiP đã liên kết"
+  },
+  "diagHotkeys": {
+    "message": "Phím tắt toàn hệ thống"
+  },
+  "diagProfile": {
+    "message": "Hồ sơ đang dùng"
+  },
+  "diagReconnect": {
+    "message": "Kết nối lại"
+  },
+  "diagRebind": {
+    "message": "Tìm lại cửa sổ"
+  },
+  "diagCopy": {
+    "message": "Sao chép thông tin chẩn đoán"
+  },
+  "diagPrivacy": {
+    "message": "Bản sao không chứa tên ứng dụng, URL, phụ đề hay nội dung trò chuyện."
+  },
+  "diagUnknown": {
+    "message": "Không có dữ liệu"
+  },
+  "diagDenied": {
+    "message": "Truy cập bị từ chối"
+  },
+  "diagOffline": {
+    "message": "Đã ngắt kết nối"
+  },
+  "diagMismatch": {
+    "message": "Phiên bản không khớp"
+  },
+  "diagOk": {
+    "message": "Bình thường"
+  },
+  "diagNone": {
+    "message": "Không có"
+  },
+  "diagConnecting": {
+    "message": "Đang kết nối lại…"
+  },
+  "diagRetryCount": {
+    "message": "Đang tìm $COUNT$ cửa sổ PiP.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Đã sao chép thông tin chẩn đoán."
+  },
+  "diagCopyFailed": {
+    "message": "Không sao chép được. Hãy kiểm tra quyền truy cập vào bộ nhớ tạm."
   }
 }

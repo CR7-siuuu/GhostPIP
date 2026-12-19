@@ -246,22 +246,22 @@
     "message": "Kontrolli ühendust uuesti"
   },
   "guideEngineNote": {
-    "message": "Mootor installitakse kausta <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, töötab ainult siis, kui Chrome'is on täisrežiim avatud, ja sulgub, kui GhostPiP välja lülitatakse. Eemaldamiseks käivita <code>uninstall.bat</code>."
+    "message": "Mootor paigaldatakse kausta <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Hiire sündmuste püüdur ja taimer töötavad ainult siis, kui PiP on aktiivne. Kui lülitad laienduses GhostPiP välja, sulgub mootor. Eemaldamiseks käivita <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Kui viirusetõrje blokeerib mootori"
+    "message": "Kui kuvatakse turvahoiatus"
   },
   "guideAvBody": {
-    "message": "Mootor kuvab teiste akende kohal läbipaistvat akent ja edastab hiire sisendit, seega võivad mõned viirusetõrjed (nt Avast <code>Win64:Evo-gen</code>) allkirjastamata järke ekslikult märgistada. See ei kasuta kunagi võrku ega kogu faile."
+    "message": "Mootor kuvab teiste akende peal läbipaistva kihi ja edastab hiire sisendi. See töötab kohapeal võrguühenduseta ega kogu faile. SmartScreen või viirusetõrje võib allkirjastamata versiooni kohta hoiatuse kuvada."
   },
   "guideAv1": {
-    "message": "Taasta <code>GhostPiP.Engine.exe</code> viirusetõrje karantiinist."
+    "message": "Veendu, et laadisid faili alla ametlikust GitHubi väljalaskest. Võrdle faili <code>GhostPiP.Engine.exe</code> SHA-256 räsi sama väljalaske failis <code>SHA256SUMS.txt</code> toodud väärtusega."
   },
   "guideAv2": {
-    "message": "Lisa kaust <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> viirusetõrje erandite hulka."
+    "message": "Kui hoiatus püsib, palu turvatarkvara pakkujal faili analüüsida või kasuta brauseri enda PiP-funktsiooni mootorit paigaldamata."
   },
   "guideAv3": {
-    "message": "Käivita <code>install.bat</code> uuesti."
+    "message": "Käivita <code>install.bat</code> uuesti ainult siis, kui räsid ühtivad ja turvatarkvara lubab faili käivitada."
   },
   "guideControlsTitle": {
     "message": "Juhtimine"
@@ -342,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "Helitugevus $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Sulge"
+  },
+  "quickPresets": {
+    "message": "Kiirvalikud"
+  },
+  "presetGaming": {
+    "message": "Mängud"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Töö"
+  },
+  "presetStream": {
+    "message": "Otse"
+  },
+  "presetLecture": {
+    "message": "Loeng"
+  },
+  "presetHide": {
+    "message": "Peida ajutiselt"
+  },
+  "profilesTitle": {
+    "message": "Rakenduste profiilid"
+  },
+  "profilesEnabled": {
+    "message": "Rakenda profiile automaatselt"
+  },
+  "profilesHint": {
+    "message": "Kui mootor on ühendatud, kohandub PiP aktiivse rakendusega. Salvestatakse ainult sinu lisatud reeglid."
+  },
+  "profileProcessLabel": {
+    "message": "Käivitatava faili nimi"
+  },
+  "profilePlaceholder": {
+    "message": "Nt League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Viimatine rakendus"
+  },
+  "profileAdd": {
+    "message": "Lisa"
+  },
+  "profileFps": {
+    "message": "FPS (Pööratud läbipaistvus)"
+  },
+  "profileWork": {
+    "message": "Programmeerimine ja töö"
+  },
+  "profileStream": {
+    "message": "Voogedastus ja vestlus"
+  },
+  "profileInvalid": {
+    "message": "Sisesta käivitatava faili nimi (kuni 120 märki)."
+  },
+  "profileDuplicate": {
+    "message": "Selle rakenduse jaoks on reegel juba olemas."
+  },
+  "profileUnavailable": {
+    "message": "Viimati kasutatud rakendust ei leitud. Võid failinime käsitsi sisestada."
+  },
+  "itemRemove": {
+    "message": "Eemalda $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD-i kaitsealad"
+  },
+  "zonesHint": {
+    "message": "Ala joonistamiseks lohista ja eemaldamiseks klõpsa sellel. Režiimis „Liigu teise nurka“ väldib mootor neid alasid."
+  },
+  "zoneProtected": {
+    "message": "Kaitstud ala"
+  },
+  "zoneLeft": {
+    "message": "Minikaart all vasakul"
+  },
+  "zoneRight": {
+    "message": "Minikaart all paremal"
+  },
+  "zoneBar": {
+    "message": "Oskuste riba all"
+  },
+  "zoneClear": {
+    "message": "Tühjenda kõik"
+  },
+  "zoneFull": {
+    "message": "Kaitsta saab kuni 8 ala."
+  },
+  "zoneDuplicate": {
+    "message": "See ala on juba kaitstud."
+  },
+  "zoneName": {
+    "message": "Ala $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Joonista ala, mille laius ja kõrgus on mõlemad vähemalt 2%."
+  },
+  "warnForbidden": {
+    "message": "Juurdepääs mootorile on keelatud. Laienduse ID ei vasta mootoris registreeritud ID-le. Paigalda mootor selle laienduse jaoks uuesti."
+  },
+  "diagTitle": {
+    "message": "Mootori ja PiP diagnostika"
+  },
+  "diagEngine": {
+    "message": "Mootor"
+  },
+  "diagProtocol": {
+    "message": "Protokoll"
+  },
+  "diagBindings": {
+    "message": "Seotud PiP-aknad"
+  },
+  "diagHotkeys": {
+    "message": "Üldised kiirklahvid"
+  },
+  "diagProfile": {
+    "message": "Aktiivne profiil"
+  },
+  "diagReconnect": {
+    "message": "Ühenda uuesti"
+  },
+  "diagRebind": {
+    "message": "Otsi aknaid uuesti"
+  },
+  "diagCopy": {
+    "message": "Kopeeri diagnostikaandmed"
+  },
+  "diagPrivacy": {
+    "message": "Koopia ei sisalda rakenduste nimesid, URL-e, subtiitreid ega vestlusi."
+  },
+  "diagUnknown": {
+    "message": "Pole saadaval"
+  },
+  "diagDenied": {
+    "message": "Juurdepääs keelatud"
+  },
+  "diagOffline": {
+    "message": "Ühendus puudub"
+  },
+  "diagMismatch": {
+    "message": "Versioonid ei ühti"
+  },
+  "diagOk": {
+    "message": "Korras"
+  },
+  "diagNone": {
+    "message": "Puudub"
+  },
+  "diagConnecting": {
+    "message": "Ühendan uuesti…"
+  },
+  "diagRetryCount": {
+    "message": "Otsin PiP-aknaid (arv: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostikaandmed on kopeeritud."
+  },
+  "diagCopyFailed": {
+    "message": "Kopeerimine nurjus. Kontrolli juurdepääsu lõikelauale."
   }
 }

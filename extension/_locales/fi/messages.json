@@ -246,22 +246,22 @@
     "message": "Tarkista yhteys uudelleen"
   },
   "guideEngineNote": {
-    "message": "Moottori asennetaan kansioon <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, se on käynnissä vain, kun täysi tila on auki Chromessa, ja sulkeutuu, kun GhostPiP poistetaan käytöstä. Poista se suorittamalla <code>uninstall.bat</code>."
+    "message": "Moottorin asennuskansio on <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Hiiritapahtumien sieppaus ja ajastin toimivat vain PiP:n ollessa käytössä. Moottori sulkeutuu, kun poistat GhostPiP:n käytöstä laajennuksessa. Poista asennus suorittamalla <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Jos virustorjunta estää moottorin"
+    "message": "Jos saat suojausvaroituksen"
   },
   "guideAvBody": {
-    "message": "Moottori näyttää läpinäkyvän ikkunan muiden ikkunoiden päällä ja välittää hiiren syötteen, joten jotkin virustorjuntaohjelmat (esim. Avast <code>Win64:Evo-gen</code>) voivat merkitä allekirjoittamattomat versiot virheellisesti. Se ei koskaan käytä verkkoa eikä kerää tiedostoja."
+    "message": "Moottori näyttää läpinäkyvän kerroksen muiden ikkunoiden päällä ja välittää hiiren syötteet. Se toimii paikallisesti ilman verkkoyhteyttä eikä kerää tiedostoja. SmartScreen tai virustorjunta voi varoittaa allekirjoittamattomasta versiosta."
   },
   "guideAv1": {
-    "message": "Palauta <code>GhostPiP.Engine.exe</code> virustorjunnan karanteenista."
+    "message": "Varmista, että tiedosto on peräisin virallisesta GitHub-julkaisusta. Vertaa tiedoston <code>GhostPiP.Engine.exe</code> SHA-256-tiivistettä saman julkaisun tiedostossa <code>SHA256SUMS.txt</code> olevaan arvoon."
   },
   "guideAv2": {
-    "message": "Lisää kansio <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> virustorjunnan poikkeuksiin."
+    "message": "Jos varoitus toistuu, pyydä tietoturvaohjelman toimittajaa tutkimaan tiedosto tai käytä selaimen omaa PiP-toimintoa asentamatta moottoria."
   },
   "guideAv3": {
-    "message": "Suorita <code>install.bat</code> uudelleen."
+    "message": "Suorita <code>install.bat</code> uudelleen vasta, kun tiivisteet täsmäävät ja tietoturvaohjelma sallii tiedoston."
   },
   "guideControlsTitle": {
     "message": "Ohjaus"
@@ -342,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "Äänenvoimakkuus $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Sulje"
+  },
+  "quickPresets": {
+    "message": "Pikavalinnat"
+  },
+  "presetGaming": {
+    "message": "Pelit"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Työ"
+  },
+  "presetStream": {
+    "message": "Live"
+  },
+  "presetLecture": {
+    "message": "Luento"
+  },
+  "presetHide": {
+    "message": "Piilota tilapäisesti"
+  },
+  "profilesTitle": {
+    "message": "Sovellusprofiilit"
+  },
+  "profilesEnabled": {
+    "message": "Käytä profiileja automaattisesti"
+  },
+  "profilesHint": {
+    "message": "Kun moottoriin on yhteys, PiP mukautuu aktiiviseen sovellukseen. Vain lisäämäsi säännöt tallennetaan."
+  },
+  "profileProcessLabel": {
+    "message": "Suoritettavan tiedoston nimi"
+  },
+  "profilePlaceholder": {
+    "message": "Esim. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Viimeisin sovellus"
+  },
+  "profileAdd": {
+    "message": "Lisää"
+  },
+  "profileFps": {
+    "message": "FPS (Käänteinen läpinäkyvyys)"
+  },
+  "profileWork": {
+    "message": "Ohjelmointi ja työ"
+  },
+  "profileStream": {
+    "message": "Suoratoisto ja keskustelu"
+  },
+  "profileInvalid": {
+    "message": "Anna suoritettavan tiedoston nimi (enintään 120 merkkiä)."
+  },
+  "profileDuplicate": {
+    "message": "Sovellukselle on jo sääntö."
+  },
+  "profileUnavailable": {
+    "message": "Viimeksi käytettyä sovellusta ei löytynyt. Voit kirjoittaa tiedostonimen itse."
+  },
+  "itemRemove": {
+    "message": "Poista $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD-suoja-alueet"
+  },
+  "zonesHint": {
+    "message": "Piirrä alue vetämällä ja poista se napsauttamalla. Kun valittuna on ”Siirry toiseen kulmaan”, moottori väistää näitä alueita."
+  },
+  "zoneProtected": {
+    "message": "Suojattu alue"
+  },
+  "zoneLeft": {
+    "message": "Pienoiskartta alavasemmalla"
+  },
+  "zoneRight": {
+    "message": "Pienoiskartta alaoikealla"
+  },
+  "zoneBar": {
+    "message": "Taitopalkki alhaalla"
+  },
+  "zoneClear": {
+    "message": "Tyhjennä kaikki"
+  },
+  "zoneFull": {
+    "message": "Voit suojata enintään 8 aluetta."
+  },
+  "zoneDuplicate": {
+    "message": "Alue on jo suojattu."
+  },
+  "zoneName": {
+    "message": "Alue $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Piirrä alue, jonka leveys ja korkeus ovat kumpikin vähintään 2 %."
+  },
+  "warnForbidden": {
+    "message": "Moottorin käyttö estettiin. Laajennuksen tunnus ei vastaa moottoriin rekisteröityä tunnusta. Asenna moottori uudelleen tälle laajennukselle."
+  },
+  "diagTitle": {
+    "message": "Moottorin ja PiP:n diagnostiikka"
+  },
+  "diagEngine": {
+    "message": "Moottori"
+  },
+  "diagProtocol": {
+    "message": "Yhteyskäytäntö"
+  },
+  "diagBindings": {
+    "message": "Liitetyt PiP-ikkunat"
+  },
+  "diagHotkeys": {
+    "message": "Yleiset pikanäppäimet"
+  },
+  "diagProfile": {
+    "message": "Aktiivinen profiili"
+  },
+  "diagReconnect": {
+    "message": "Yhdistä uudelleen"
+  },
+  "diagRebind": {
+    "message": "Etsi ikkunat uudelleen"
+  },
+  "diagCopy": {
+    "message": "Kopioi diagnostiikkatiedot"
+  },
+  "diagPrivacy": {
+    "message": "Kopio ei sisällä sovellusten nimiä, verkko-osoitteita, tekstityksiä eikä keskusteluviestejä."
+  },
+  "diagUnknown": {
+    "message": "Ei saatavilla"
+  },
+  "diagDenied": {
+    "message": "Käyttö estetty"
+  },
+  "diagOffline": {
+    "message": "Ei yhteyttä"
+  },
+  "diagMismatch": {
+    "message": "Versiot eroavat"
+  },
+  "diagOk": {
+    "message": "Kunnossa"
+  },
+  "diagNone": {
+    "message": "Ei mitään"
+  },
+  "diagConnecting": {
+    "message": "Yhdistetään uudelleen…"
+  },
+  "diagRetryCount": {
+    "message": "Etsitään PiP-ikkunoita ($COUNT$ kpl).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostiikkatiedot kopioitu."
+  },
+  "diagCopyFailed": {
+    "message": "Kopiointi epäonnistui. Tarkista leikepöydän käyttöoikeus."
   }
 }

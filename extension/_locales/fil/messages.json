@@ -246,22 +246,22 @@
     "message": "Suriin muli ang koneksyon"
   },
   "guideEngineNote": {
-    "message": "Nag-i-install ang engine sa <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, tumatakbo lang habang bukas ang Buong mode sa Chrome, at humihinto kapag in-off mo ang GhostPiP. Para alisin ito, patakbuhin ang <code>uninstall.bat</code>."
+    "message": "Naka-install ang engine sa <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Gumagana lang ang mouse hook at timer habang aktibo ang PiP. Nagsasara ang engine kapag pinatay mo ang GhostPiP sa extension. Para alisin ito, patakbuhin ang <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Kung bina-block ng antivirus mo ang engine"
+    "message": "Kapag may babala sa seguridad"
   },
   "guideAvBody": {
-    "message": "Nagpapakita ang engine ng transparent na window sa ibabaw ng ibang window at nagpapasa ng mouse input, kaya maaaring magkamaling i-flag ng ilang antivirus (hal. Avast <code>Win64:Evo-gen</code>) ang mga unsigned build. Hindi ito kailanman gumagamit ng network o nangongolekta ng mga file."
+    "message": "Naglalagay ang engine ng transparent na layer sa ibabaw ng ibang mga window at ipinapasa ang input ng mouse. Gumagana ito offline nang hindi kumokonekta sa network o nangongolekta ng mga file. Maaaring magbabala ang SmartScreen o antivirus kung walang digital na lagda ang bersyon."
   },
   "guideAv1": {
-    "message": "I-restore ang <code>GhostPiP.Engine.exe</code> mula sa quarantine ng antivirus mo."
+    "message": "Tiyaking mula sa opisyal na release sa GitHub ang na-download mo. Ihambing ang SHA-256 hash ng <code>GhostPiP.Engine.exe</code> sa nakasaad sa <code>SHA256SUMS.txt</code> ng parehong release."
   },
   "guideAv2": {
-    "message": "Idagdag ang folder na <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> sa mga exclusion ng antivirus mo."
+    "message": "Kung lumalabas pa rin ang babala, ipasuri ang file sa provider ng iyong security software o gamitin ang built-in na PiP ng browser nang hindi ini-install ang engine."
   },
   "guideAv3": {
-    "message": "Patakbuhin muli ang <code>install.bat</code>."
+    "message": "Patakbuhin lang muli ang <code>install.bat</code> kung magkatugma ang mga hash at pinapayagan ng security software ang file."
   },
   "guideControlsTitle": {
     "message": "Mga kontrol"
@@ -342,7 +342,8 @@
     "message": "$SEC$s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "Volume $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Isara"
+  },
+  "quickPresets": {
+    "message": "Mga mabilisang preset"
+  },
+  "presetGaming": {
+    "message": "Laro"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Trabaho"
+  },
+  "presetStream": {
+    "message": "Live"
+  },
+  "presetLecture": {
+    "message": "Klase"
+  },
+  "presetHide": {
+    "message": "Pansamantalang itago"
+  },
+  "profilesTitle": {
+    "message": "Mga profile ng app"
+  },
+  "profilesEnabled": {
+    "message": "Awtomatikong ilapat ang mga profile"
+  },
+  "profilesHint": {
+    "message": "Kapag nakakonekta ang engine, umaayon ang PiP sa aktibong app. Ang mga panuntunang idinagdag mo lang ang sine-save."
+  },
+  "profileProcessLabel": {
+    "message": "Pangalan ng executable file"
+  },
+  "profilePlaceholder": {
+    "message": "Hal. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Huling app"
+  },
+  "profileAdd": {
+    "message": "Idagdag"
+  },
+  "profileFps": {
+    "message": "FPS (Baligtad na transparency)"
+  },
+  "profileWork": {
+    "message": "Pagko-code at trabaho"
+  },
+  "profileStream": {
+    "message": "Pag-stream at chat"
+  },
+  "profileInvalid": {
+    "message": "Ilagay ang pangalan ng executable file (hanggang 120 character)."
+  },
+  "profileDuplicate": {
+    "message": "May panuntunan na ang app na ito."
+  },
+  "profileUnavailable": {
+    "message": "Walang nakitang app na ginamit kamakailan. Puwede mong i-type ang pangalan ng executable file."
+  },
+  "itemRemove": {
+    "message": "Alisin ang $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Mga protektadong bahagi ng HUD"
+  },
+  "zonesHint": {
+    "message": "I-drag para gumuhit ng bahagi. I-click ito para alisin. Iniiwasan ng engine ang mga bahaging ito sa mode na “Lumipat sa ibang sulok”."
+  },
+  "zoneProtected": {
+    "message": "Protektadong bahagi"
+  },
+  "zoneLeft": {
+    "message": "Maliit na mapa sa kaliwang ibaba"
+  },
+  "zoneRight": {
+    "message": "Maliit na mapa sa kanang ibaba"
+  },
+  "zoneBar": {
+    "message": "Bar ng mga kasanayan sa ibaba"
+  },
+  "zoneClear": {
+    "message": "Burahin lahat"
+  },
+  "zoneFull": {
+    "message": "Hanggang 8 bahagi ang puwedeng protektahan."
+  },
+  "zoneDuplicate": {
+    "message": "Protektado na ang bahaging ito."
+  },
+  "zoneName": {
+    "message": "Bahagi $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Gumuhit ng bahaging may lapad at taas na hindi bababa sa 2% bawat isa."
+  },
+  "warnForbidden": {
+    "message": "Hindi pinayagan ang pag-access sa engine. Hindi tugma ang ID ng extension sa nakarehistrong ID sa engine. I-install muli ang engine para sa extension na ito."
+  },
+  "diagTitle": {
+    "message": "Pagsusuri ng engine at PiP"
+  },
+  "diagEngine": {
+    "message": "Engine"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Mga nakakabit na window ng PiP"
+  },
+  "diagHotkeys": {
+    "message": "Mga shortcut sa buong system"
+  },
+  "diagProfile": {
+    "message": "Aktibong profile"
+  },
+  "diagReconnect": {
+    "message": "Kumonekta muli"
+  },
+  "diagRebind": {
+    "message": "Hanapin muli ang mga window"
+  },
+  "diagCopy": {
+    "message": "Kopyahin ang resulta ng pagsusuri"
+  },
+  "diagPrivacy": {
+    "message": "Hindi kasama sa kopya ang mga pangalan ng app, URL, subtitle, o mensahe sa chat."
+  },
+  "diagUnknown": {
+    "message": "Hindi available"
+  },
+  "diagDenied": {
+    "message": "Tinanggihan ang access"
+  },
+  "diagOffline": {
+    "message": "Hindi nakakonekta"
+  },
+  "diagMismatch": {
+    "message": "Hindi tugma ang mga bersyon"
+  },
+  "diagOk": {
+    "message": "Maayos"
+  },
+  "diagNone": {
+    "message": "Wala"
+  },
+  "diagConnecting": {
+    "message": "Kumokonekta muli…"
+  },
+  "diagRetryCount": {
+    "message": "Naghahanap ng $COUNT$ window ng PiP.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Nakopya ang resulta ng pagsusuri."
+  },
+  "diagCopyFailed": {
+    "message": "Hindi makopya. Tingnan kung may pahintulot na gamitin ang clipboard."
   }
 }

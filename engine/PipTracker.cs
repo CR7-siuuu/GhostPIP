@@ -100,6 +100,9 @@ public sealed unsafe class PipTracker : IDisposable
     [DllImport("user32.dll")]
     public static extern bool IsWindowVisible(nint hWnd);
 
+    [DllImport("user32.dll")]
+    private static extern bool IsIconic(nint hWnd);
+
     [DllImport("user32.dll", SetLastError = true)]
     public static extern bool GetWindowRect(nint hWnd, out RECT lpRect);
 
@@ -151,6 +154,7 @@ public sealed unsafe class PipTracker : IDisposable
     private string _defaultCorner = Settings.Defaults.Dodge.Home;
 
     public IReadOnlyList<TrackedPip> Tracked => _tracked;
+    public bool HasPending => _pendingByTab.Count > 0;
 
     public PipTracker(
         nint ownHwnd,
@@ -241,9 +245,17 @@ public sealed unsafe class PipTracker : IDisposable
             Unbind(existing, sendLost: false);
         }
 
-        _pendingByTab[msg.TabId] = new PendingOpen(msg.TabId, msg.Kind, msg.Rect, msg.Dpr, msg.SavedBounds, nowMs);
+        long startedAt = _pendingByTab.TryGetValue(msg.TabId, out var pending) ? pending.StartedAtMs : nowMs;
+        _pendingByTab[msg.TabId] = new PendingOpen(msg.TabId, msg.Kind, msg.Rect, msg.Dpr, msg.SavedBounds, startedAt);
         TryResolvePending(nowMs);
         SyncShowHook();
+    }
+
+    // Geometry updates may refine a search, but never start one or extend its deadline.
+    public void OnPipRectUpdated(PipRectUpdatedMessage msg)
+    {
+        if (_pendingByTab.TryGetValue(msg.TabId, out var pending))
+            _pendingByTab[msg.TabId] = pending with { Rect = msg.Rect, Dpr = msg.Dpr };
     }
 
     public void OnPipClosed(int tabId)
@@ -279,17 +291,6 @@ public sealed unsafe class PipTracker : IDisposable
             return;
 
         TryResolvePending(nowMs);
-
-        int[] keys = [.. _pendingByTab.Keys];
-        foreach (int key in keys)
-        {
-            if (_pendingByTab.TryGetValue(key, out var p) && nowMs - p.StartedAtMs >= OpenRetryTimeoutMs)
-            {
-                _pendingByTab.Remove(key);
-                _pendingSubtitles.Remove(key);
-                _send(new PipLostMessage(p.TabId, "not_found"));
-            }
-        }
         SyncShowHook();
     }
 
@@ -332,6 +333,23 @@ public sealed unsafe class PipTracker : IDisposable
 
     private void TryResolvePending(long nowMs)
     {
+        // Check the deadline before any match, including window-show events and repeated opens.
+        List<int>? expired = null;
+        foreach (var p in _pendingByTab.Values)
+        {
+            if (nowMs - p.StartedAtMs >= OpenRetryTimeoutMs)
+                (expired ??= []).Add(p.TabId);
+        }
+        if (expired is not null)
+        {
+            foreach (int tabId in expired)
+            {
+                _pendingByTab.Remove(tabId);
+                _pendingSubtitles.Remove(tabId);
+                _send(new PipLostMessage(tabId, "not_found"));
+            }
+        }
+
         if (_pendingByTab.Count == 0 || nowMs - _lastEnumMs < MinEnumIntervalMs)
             return;
         _lastEnumMs = nowMs;
@@ -552,17 +570,41 @@ public sealed unsafe class PipTracker : IDisposable
         if (!HasWindowText(hwnd))
             return false;
 
-        string? exeName = GetProcessExeName(pid);
-        if (string.IsNullOrEmpty(exeName))
+        return IsBrowser(GetProcessExeName(pid));
+    }
+
+    internal static bool IsBrowser(string? name) =>
+        name is not null && BrowserExes.Contains(name, StringComparer.OrdinalIgnoreCase);
+
+    // A managed or engine-owned window must not displace the app underneath it.
+    internal bool TryGetExternalApp(nint hwnd, out string? process)
+    {
+        process = null;
+        if (hwnd == 0 || hwnd == _ownHwnd || FindByHwnd(hwnd) is not null || _ghostStyle.IsManagedWindow(hwnd))
             return false;
+        GetWindowThreadProcessId(hwnd, out uint pid);
+        if (pid == (uint)Environment.ProcessId) return false;
+        process = GetProcessExeName(pid);
+        return true;
+    }
 
-        foreach (string allowedExe in BrowserExes)
+    // Called only by REQUEST_LAST_APP. The extension popup usually owns the foreground.
+    internal string? TopNonBrowserApp(nint foreground)
+    {
+        if (TryGetExternalApp(foreground, out var app) && app is not null && !IsBrowser(app))
+            return app;
+        string? found = null;
+        EnumWindows((hwnd, _) =>
         {
-            if (string.Equals(exeName, allowedExe, StringComparison.OrdinalIgnoreCase))
+            if (hwnd == foreground || !IsWindowVisible(hwnd) || IsIconic(hwnd) ||
+                (GhostStyle.GetWindowLongPtrW(hwnd, GhostStyle.GWL_EXSTYLE) & WS_EX_TOOLWINDOW) != 0 ||
+                GetWindowClassName(hwnd) is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd" or "Progman" or "WorkerW" ||
+                !TryGetExternalApp(hwnd, out var name) || name is null || IsBrowser(name))
                 return true;
-        }
-
-        return false;
+            found = name;
+            return false;
+        }, 0);
+        return found;
     }
 
     // WM_GETTEXTLENGTH goes to another process; a hung browser window must not stall the UI thread.
@@ -593,8 +635,8 @@ public sealed unsafe class PipTracker : IDisposable
             if (!QueryFullProcessImageNameW(hProc, 0, buf, ref size) || size == 0)
                 return null;
 
-            string fullPath = new(buf, 0, (int)size);
-            return Path.GetFileName(fullPath);
+            var path = new ReadOnlySpan<char>(buf, (int)size);
+            return AutoProfiles.NormalizeProcess(Path.GetFileName(path).ToString());
         }
         finally
         {

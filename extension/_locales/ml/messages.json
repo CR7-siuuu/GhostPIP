@@ -45,7 +45,8 @@
     "message": "അതാര്യത $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "വീഡിയോയ്ക്ക് മുകളിൽ സ്ക്രോൾ ചെയ്തും ക്രമീകരിക്കാം · ക്ലിക്ക്-ത്രൂ സമയത്ത് $HOLD$ + സ്ക്രോൾ ഉപയോഗിക്കുക",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "ക്ലിക്ക്-ത്രൂ സമയത്തും, നീക്കാനോ വലുപ്പം മാറ്റാനോ സ്ക്രോൾ വീൽ ഉപയോഗിച്ച് അതാര്യത മാറ്റാനോ $HOLD$ അമർത്തിപ്പിടിക്കുക.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "കുറുക്കുവഴി വൈരുദ്ധ്യം: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "കണക്ഷൻ വീണ്ടും പരിശോധിക്കുക"
   },
   "guideEngineNote": {
-    "message": "എഞ്ചിൻ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> എന്നതിലേക്ക് ഇൻസ്റ്റാൾ ചെയ്യപ്പെടുന്നു, Chrome-ൽ ഫുൾ മോഡ് തുറന്നിരിക്കുമ്പോൾ മാത്രം പ്രവർത്തിക്കുന്നു, GhostPiP ഓഫാക്കുമ്പോൾ അവസാനിക്കുന്നു. നീക്കം ചെയ്യാൻ <code>uninstall.bat</code> റൺ ചെയ്യുക."
+    "message": "എഞ്ചിൻ <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> എന്ന ഫോൾഡറിലാണ് ഇൻസ്റ്റാൾ ചെയ്യുന്നത്. PiP സജീവമായിരിക്കുമ്പോൾ മാത്രം മൗസ് ഹുക്കും ടൈമറും പ്രവർത്തിക്കും. വിപുലീകരണത്തിൽ GhostPiP ഓഫാക്കുമ്പോൾ എഞ്ചിൻ അടയും. നീക്കം ചെയ്യാൻ <code>uninstall.bat</code> പ്രവർത്തിപ്പിക്കുക."
   },
   "guideAvTitle": {
-    "message": "ആന്റിവൈറസ് എഞ്ചിനെ തടയുന്നുവെങ്കിൽ"
+    "message": "സുരക്ഷാ മുന്നറിയിപ്പ് കണ്ടാൽ"
   },
   "guideAvBody": {
-    "message": "എഞ്ചിൻ മറ്റ് വിൻഡോകൾക്ക് മുകളിൽ സുതാര്യമായ വിൻഡോ കാണിക്കുകയും മൗസ് ഇൻപുട്ട് കൈമാറുകയും ചെയ്യുന്നതിനാൽ, ചില ആന്റിവൈറസുകൾ (ഉദാ. Avast <code>Win64:Evo-gen</code>) ഒപ്പിടാത്ത ബിൽഡുകളെ തെറ്റായി ഫ്ലാഗ് ചെയ്തേക്കാം. ഇത് ഒരിക്കലും നെറ്റ്‌വർക്ക് ഉപയോഗിക്കുകയോ ഫയലുകൾ ശേഖരിക്കുകയോ ചെയ്യുന്നില്ല."
+    "message": "എഞ്ചിൻ മറ്റ് വിൻഡോകൾക്ക് മുകളിൽ സുതാര്യമായ പാളി കാണിക്കുകയും മൗസ് ഇൻപുട്ട് കൈമാറുകയും ചെയ്യുന്നു. ഇത് ഓഫ്‌ലൈനായി പ്രവർത്തിക്കുന്നു. നെറ്റ്‌വർക്കിൽ കണക്‌റ്റ് ചെയ്യുകയോ ഫയലുകൾ ശേഖരിക്കുകയോ ഇല്ല. ഡിജിറ്റൽ ഒപ്പില്ലാത്ത പതിപ്പുകൾക്ക് SmartScreen അല്ലെങ്കിൽ ആന്റിവൈറസ് മുന്നറിയിപ്പ് നൽകിയേക്കാം."
   },
   "guideAv1": {
-    "message": "ആന്റിവൈറസ് ക്വാറന്റൈനിൽ നിന്ന് <code>GhostPiP.Engine.exe</code> പുനഃസ്ഥാപിക്കുക."
+    "message": "GitHub-ലെ ഔദ്യോഗിക പതിപ്പാണ് ഡൗൺലോഡ് ചെയ്തതെന്ന് ഉറപ്പാക്കുക. <code>GhostPiP.Engine.exe</code> ഫയലിന്റെ SHA-256 ഹാഷ് അതേ പതിപ്പിലെ <code>SHA256SUMS.txt</code> ഫയലിൽ നൽകിയിരിക്കുന്ന മൂല്യവുമായി താരതമ്യം ചെയ്യുക."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> ഫോൾഡർ ആന്റിവൈറസ് ഒഴിവാക്കലുകളിലേക്ക് ചേർക്കുക."
+    "message": "മുന്നറിയിപ്പ് തുടർന്നാൽ സുരക്ഷാ സോഫ്‌റ്റ്‌വെയർ ദാതാവിനോട് ഫയൽ പരിശോധിക്കാൻ ആവശ്യപ്പെടുക അല്ലെങ്കിൽ എഞ്ചിൻ ഇൻസ്റ്റാൾ ചെയ്യാതെ ബ്രൗസറിലെ PiP ഉപയോഗിക്കുക."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> വീണ്ടും റൺ ചെയ്യുക."
+    "message": "ഹാഷ് പൊരുത്തപ്പെടുകയും സുരക്ഷാ സോഫ്‌റ്റ്‌വെയർ ഫയൽ പ്രവർത്തിപ്പിക്കാൻ അനുവദിക്കുകയും ചെയ്താൽ മാത്രം <code>install.bat</code> വീണ്ടും പ്രവർത്തിപ്പിക്കുക."
   },
   "guideControlsTitle": {
     "message": "നിയന്ത്രണങ്ങൾ"
@@ -338,7 +342,8 @@
     "message": "$SEC$ സെ.",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "വോളിയം $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "അടയ്ക്കുക"
+  },
+  "quickPresets": {
+    "message": "ദ്രുത ക്രമീകരണങ്ങൾ"
+  },
+  "presetGaming": {
+    "message": "ഗെയിം"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "ജോലി"
+  },
+  "presetStream": {
+    "message": "ലൈവ്"
+  },
+  "presetLecture": {
+    "message": "ക്ലാസ്"
+  },
+  "presetHide": {
+    "message": "താൽക്കാലികമായി മറയ്ക്കുക"
+  },
+  "profilesTitle": {
+    "message": "ആപ്പ് പ്രൊഫൈലുകൾ"
+  },
+  "profilesEnabled": {
+    "message": "പ്രൊഫൈലുകൾ സ്വയമേവ പ്രയോഗിക്കുക"
+  },
+  "profilesHint": {
+    "message": "എഞ്ചിൻ കണക്‌റ്റ് ചെയ്‌താൽ ഉപയോഗത്തിലുള്ള ആപ്പിനനുസരിച്ച് PiP ക്രമീകരണങ്ങൾ മാറും. നിങ്ങൾ ചേർക്കുന്ന നിയമങ്ങൾ മാത്രമേ സൂക്ഷിക്കൂ."
+  },
+  "profileProcessLabel": {
+    "message": "എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പേര്"
+  },
+  "profilePlaceholder": {
+    "message": "ഉദാ. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "അവസാന ആപ്പ്"
+  },
+  "profileAdd": {
+    "message": "ചേർക്കുക"
+  },
+  "profileFps": {
+    "message": "FPS (റിവേഴ്സ് സുതാര്യത)"
+  },
+  "profileWork": {
+    "message": "കോഡിങ്ങും ജോലിയും"
+  },
+  "profileStream": {
+    "message": "സ്ട്രീമിങ്ങും ചാറ്റും"
+  },
+  "profileInvalid": {
+    "message": "എക്സിക്യൂട്ടബിൾ ഫയലിന്റെ പേര് നൽകുക (പരമാവധി 120 അക്ഷരങ്ങൾ)."
+  },
+  "profileDuplicate": {
+    "message": "ഈ ആപ്പിന് ഇതിനകം ഒരു നിയമമുണ്ട്."
+  },
+  "profileUnavailable": {
+    "message": "അടുത്തിടെ ഉപയോഗിച്ച ആപ്പ് കണ്ടെത്തിയില്ല. ഫയലിന്റെ പേര് നേരിട്ട് നൽകാം."
+  },
+  "itemRemove": {
+    "message": "$NAME$ നീക്കം ചെയ്യുക",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD സംരക്ഷിത മേഖലകൾ"
+  },
+  "zonesHint": {
+    "message": "മേഖല വരയ്ക്കാൻ മൗസ് വലിക്കുക. നീക്കം ചെയ്യാൻ അതിൽ ക്ലിക്ക് ചെയ്യുക. “മറ്റൊരു കോണിലേക്ക് നീക്കുക” മോഡിൽ എഞ്ചിൻ ഈ മേഖലകൾ ഒഴിവാക്കും."
+  },
+  "zoneProtected": {
+    "message": "സംരക്ഷിത മേഖല"
+  },
+  "zoneLeft": {
+    "message": "താഴെ ഇടതുവശത്തെ മിനി മാപ്പ്"
+  },
+  "zoneRight": {
+    "message": "താഴെ വലതുവശത്തെ മിനി മാപ്പ്"
+  },
+  "zoneBar": {
+    "message": "താഴെയുള്ള സ്കിൽ ബാർ"
+  },
+  "zoneClear": {
+    "message": "എല്ലാം മായ്‌ക്കുക"
+  },
+  "zoneFull": {
+    "message": "പരമാവധി 8 മേഖലകൾ സംരക്ഷിക്കാം."
+  },
+  "zoneDuplicate": {
+    "message": "ഈ മേഖല ഇതിനകം സംരക്ഷിച്ചിട്ടുണ്ട്."
+  },
+  "zoneName": {
+    "message": "മേഖല $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "വീതിയും ഉയരവും കുറഞ്ഞത് 2% വീതമുള്ള മേഖല വരയ്ക്കുക."
+  },
+  "warnForbidden": {
+    "message": "എഞ്ചിനിലേക്കുള്ള ആക്‌സസ് നിഷേധിച്ചു. വിപുലീകരണത്തിന്റെ ഐഡി എഞ്ചിനിൽ രജിസ്റ്റർ ചെയ്ത ഐഡിയുമായി പൊരുത്തപ്പെടുന്നില്ല. ഈ വിപുലീകരണത്തിനായി എഞ്ചിൻ വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുക."
+  },
+  "diagTitle": {
+    "message": "എഞ്ചിൻ, PiP പരിശോധന"
+  },
+  "diagEngine": {
+    "message": "എഞ്ചിൻ"
+  },
+  "diagProtocol": {
+    "message": "പ്രോട്ടോക്കോൾ"
+  },
+  "diagBindings": {
+    "message": "ബന്ധിപ്പിച്ച PiP വിൻഡോകൾ"
+  },
+  "diagHotkeys": {
+    "message": "സിസ്റ്റത്തിലുടനീളമുള്ള കുറുക്കുവഴികൾ"
+  },
+  "diagProfile": {
+    "message": "സജീവ പ്രൊഫൈൽ"
+  },
+  "diagReconnect": {
+    "message": "വീണ്ടും കണക്‌റ്റ് ചെയ്യുക"
+  },
+  "diagRebind": {
+    "message": "വിൻഡോകൾ വീണ്ടും കണ്ടെത്തുക"
+  },
+  "diagCopy": {
+    "message": "പരിശോധനാ വിവരങ്ങൾ പകർത്തുക"
+  },
+  "diagPrivacy": {
+    "message": "പകർപ്പിൽ ആപ്പ് പേരുകൾ, URL-കൾ, സബ്‌ടൈറ്റിലുകൾ, ചാറ്റ് സന്ദേശങ്ങൾ എന്നിവ ഉൾപ്പെടില്ല."
+  },
+  "diagUnknown": {
+    "message": "ലഭ്യമല്ല"
+  },
+  "diagDenied": {
+    "message": "ആക്‌സസ് നിഷേധിച്ചു"
+  },
+  "diagOffline": {
+    "message": "കണക്ഷൻ വിച്ഛേദിച്ചു"
+  },
+  "diagMismatch": {
+    "message": "പതിപ്പുകൾ പൊരുത്തപ്പെടുന്നില്ല"
+  },
+  "diagOk": {
+    "message": "ശരിയാണ്"
+  },
+  "diagNone": {
+    "message": "ഒന്നുമില്ല"
+  },
+  "diagConnecting": {
+    "message": "വീണ്ടും കണക്‌റ്റ് ചെയ്യുന്നു…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP വിൻഡോകൾ തിരയുന്നു.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "പരിശോധനാ വിവരങ്ങൾ പകർത്തി."
+  },
+  "diagCopyFailed": {
+    "message": "പകർത്താനായില്ല. ക്ലിപ്പ്ബോർഡ് ഉപയോഗിക്കാനുള്ള അനുമതി പരിശോധിക്കുക."
   }
 }

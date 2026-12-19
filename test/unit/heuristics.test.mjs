@@ -3,13 +3,47 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 
-const load = (rel) => {
-  const box = {};
+const load = (rel, box = {}) => {
   vm.runInNewContext(fs.readFileSync(new URL(`../../extension/${rel}`, import.meta.url), "utf8"), box);
   return box;
 };
 const H = load("content/heuristics.js").GhostPiPHeuristics;
 const S = load("content/subtitles.js").GhostPiPSubtitles;
+
+test("a generic skip button cannot end a short main video or trigger outside its player", () => {
+  let clicks = 0;
+  let inside = false;
+  let ad = false;
+  const button = {
+    isConnected: true, textContent: "Skip", getAttribute: () => "", matches: () => false,
+    getBoundingClientRect: () => ({ width: 20, height: 10 }),
+    dispatchEvent() {}, click() { clicks++; },
+  };
+  const player = { contains: () => inside, querySelectorAll: () => [] };
+  const video = {
+    currentTime: 15, duration: 300,
+    closest: (sel) => sel.includes(".ad-showing") && !ad ? null : player,
+  };
+  const { GhostPiPHeuristics: h } = load("content/heuristics.js", {
+    window: {}, location: { hostname: "www.youtube.com" }, MouseEvent: class {},
+    document: { querySelectorAll: (sel) => sel.includes(".btn_skip") ? [button] : [] },
+    getComputedStyle: () => ({ opacity: 1 }),
+  });
+  h.triggerSkipAd(video);
+  assert.equal(clicks, 0);
+  assert.equal(video.currentTime, 15);
+  inside = true;
+  h.triggerSkipAd(video);
+  assert.equal(clicks, 1);
+  assert.equal(video.currentTime, 15);
+  button.textContent = "Skip Intro";
+  h.triggerSkipAd(video);
+  assert.equal(clicks, 1);
+  assert.equal(video.currentTime, 15);
+  ad = true;
+  h.triggerSkipAd(video);
+  assert.equal(video.currentTime, 300);
+});
 
 test("ad skip labels need both skip and ad wording", () => {
   for (const label of ["광고 건너뛰기", "광고 건너뛰기 ▶", "광고 스킵", "Skip Ad", "Skip ads", "SKIP AD 5", "Skip sponsor", "Skip advertisement"]) {

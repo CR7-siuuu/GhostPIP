@@ -45,7 +45,8 @@
     "message": "अपारदर्शकता $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "व्हिडिओवर स्क्रोल करूनही बदलू शकता · क्लिक-थ्रू चालू असताना $HOLD$ + स्क्रोल वापरा",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "क्लिक-थ्रू चालू असतानाही, हलवण्यासाठी, आकार बदलण्यासाठी किंवा स्क्रोल व्हीलने अपारदर्शकता बदलण्यासाठी $HOLD$ दाबून ठेवा.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "शॉर्टकट संघर्ष: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "कनेक्शन पुन्हा तपासा"
   },
   "guideEngineNote": {
-    "message": "इंजिन <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> मध्ये इंस्टॉल होते, Chrome मध्ये पूर्ण मोड उघडा असतानाच चालते आणि तुम्ही GhostPiP बंद केल्यावर बाहेर पडते. ते काढण्यासाठी <code>uninstall.bat</code> चालवा."
+    "message": "इंजिन <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> मध्ये इंस्टॉल होते. PiP सक्रिय असतानाच माउस हुक आणि टाइमर चालतात. एक्स्टेंशनमध्ये GhostPiP बंद केल्यावर इंजिनही बंद होते. ते अनइंस्टॉल करण्यासाठी <code>uninstall.bat</code> चालवा."
   },
   "guideAvTitle": {
-    "message": "तुमचा अँटीव्हायरस इंजिन ब्लॉक करत असल्यास"
+    "message": "सुरक्षेचा इशारा दिसल्यास काय करावे"
   },
   "guideAvBody": {
-    "message": "इंजिन इतर विंडोंवर पारदर्शक विंडो दाखवते आणि माउस इनपुट पुढे पाठवते, त्यामुळे काही अँटीव्हायरस (उदा. Avast <code>Win64:Evo-gen</code>) स्वाक्षरी नसलेल्या बिल्डना चुकून धोकादायक ठरवू शकतात. ते कधीही नेटवर्क वापरत नाही किंवा फाइल गोळा करत नाही."
+    "message": "इंजिन इतर विंडोवर पारदर्शक थर दाखवते आणि माउसचे इनपुट पुढे पाठवते. ते ऑफलाइन चालते, नेटवर्कशी जोडले जात नाही आणि फाइल गोळा करत नाही. डिजिटल स्वाक्षरी नसलेल्या आवृत्त्यांसाठी SmartScreen किंवा अँटीव्हायरस इशारा दाखवू शकतो."
   },
   "guideAv1": {
-    "message": "अँटीव्हायरसच्या क्वारंटाइनमधून <code>GhostPiP.Engine.exe</code> पुनर्संचयित करा."
+    "message": "तुम्ही GitHub वरून अधिकृत आवृत्ती डाउनलोड केली आहे याची खात्री करा. <code>GhostPiP.Engine.exe</code> च्या SHA-256 हॅशची तुलना त्याच आवृत्तीच्या <code>SHA256SUMS.txt</code> फाइलमधील मूल्याशी करा."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> फोल्डर अँटीव्हायरस अपवादांमध्ये जोडा."
+    "message": "इशारा कायम राहिल्यास सुरक्षा सॉफ्टवेअर पुरवणाऱ्या कंपनीला फाइलचे विश्लेषण करण्यास सांगा किंवा इंजिन इंस्टॉल न करता ब्राउझरमधील मूळ PiP सुविधा वापरा."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code> पुन्हा चालवा."
+    "message": "हॅश जुळल्यावर आणि सुरक्षा सॉफ्टवेअरने फाइल चालवण्याची परवानगी दिल्यावरच <code>install.bat</code> पुन्हा चालवा."
   },
   "guideControlsTitle": {
     "message": "नियंत्रणे"
@@ -338,7 +342,8 @@
     "message": "$SEC$ से",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "व्हॉल्यूम $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "बंद करा"
+  },
+  "quickPresets": {
+    "message": "झटपट प्रीसेट"
+  },
+  "presetGaming": {
+    "message": "गेम"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "काम"
+  },
+  "presetStream": {
+    "message": "थेट प्रक्षेपण"
+  },
+  "presetLecture": {
+    "message": "वर्ग"
+  },
+  "presetHide": {
+    "message": "तात्पुरते लपवा"
+  },
+  "profilesTitle": {
+    "message": "ॲपनुसार प्रोफाइल"
+  },
+  "profilesEnabled": {
+    "message": "प्रोफाइल आपोआप लागू करा"
+  },
+  "profilesHint": {
+    "message": "इंजिन जोडलेले असताना सक्रिय ॲपनुसार PiP ची सेटिंग्ज बदलतात. तुम्ही जोडलेले नियमच जतन केले जातात."
+  },
+  "profileProcessLabel": {
+    "message": "एक्झिक्युटेबल फाइलचे नाव"
+  },
+  "profilePlaceholder": {
+    "message": "उदा. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "अलीकडील ॲप"
+  },
+  "profileAdd": {
+    "message": "जोडा"
+  },
+  "profileFps": {
+    "message": "FPS (उलट पारदर्शकता)"
+  },
+  "profileWork": {
+    "message": "कोडिंग आणि काम"
+  },
+  "profileStream": {
+    "message": "स्ट्रीमिंग आणि चॅट"
+  },
+  "profileInvalid": {
+    "message": "एक्झिक्युटेबल फाइलचे नाव जास्तीत जास्त १२० अक्षरांत लिहा."
+  },
+  "profileDuplicate": {
+    "message": "या ॲपसाठी आधीच नियम आहे."
+  },
+  "profileUnavailable": {
+    "message": "अलीकडे वापरलेले ॲप सापडले नाही. तुम्ही फाइलचे नाव स्वतः लिहू शकता."
+  },
+  "itemRemove": {
+    "message": "$NAME$ काढा",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD साठी संरक्षित भाग"
+  },
+  "zonesHint": {
+    "message": "भाग आखण्यासाठी माउस ड्रॅग करा. तो काढण्यासाठी त्यावर क्लिक करा. “दुसऱ्या कोपऱ्यात हलवा” मोडमध्ये इंजिन हे भाग टाळते."
+  },
+  "zoneProtected": {
+    "message": "संरक्षित भाग"
+  },
+  "zoneLeft": {
+    "message": "खाली डावीकडील छोटा नकाशा"
+  },
+  "zoneRight": {
+    "message": "खाली उजवीकडील छोटा नकाशा"
+  },
+  "zoneBar": {
+    "message": "खालचा स्किल बार"
+  },
+  "zoneClear": {
+    "message": "सर्व काढा"
+  },
+  "zoneFull": {
+    "message": "तुम्ही जास्तीत जास्त ८ भाग संरक्षित करू शकता."
+  },
+  "zoneDuplicate": {
+    "message": "हा भाग आधीच संरक्षित आहे."
+  },
+  "zoneName": {
+    "message": "भाग $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "रुंदी आणि उंची प्रत्येकी किमान २% असेल असा भाग आखा."
+  },
+  "warnForbidden": {
+    "message": "इंजिनमध्ये प्रवेश नाकारला. एक्स्टेंशनचा आयडी इंजिनमध्ये नोंदवलेल्या आयडीशी जुळत नाही. या एक्स्टेंशनसाठी इंजिन पुन्हा इंस्टॉल करा."
+  },
+  "diagTitle": {
+    "message": "इंजिन आणि PiP चे निदान"
+  },
+  "diagEngine": {
+    "message": "इंजिन"
+  },
+  "diagProtocol": {
+    "message": "प्रोटोकॉल"
+  },
+  "diagBindings": {
+    "message": "जोडलेल्या PiP विंडो"
+  },
+  "diagHotkeys": {
+    "message": "संपूर्ण प्रणालीचे शॉर्टकट"
+  },
+  "diagProfile": {
+    "message": "सक्रिय प्रोफाइल"
+  },
+  "diagReconnect": {
+    "message": "पुन्हा जोडा"
+  },
+  "diagRebind": {
+    "message": "विंडो पुन्हा शोधा"
+  },
+  "diagCopy": {
+    "message": "निदानाची माहिती कॉपी करा"
+  },
+  "diagPrivacy": {
+    "message": "कॉपीमध्ये ॲपची नावे, URL, उपशीर्षके किंवा चॅटमधील मजकूर समाविष्ट नसतो."
+  },
+  "diagUnknown": {
+    "message": "उपलब्ध नाही"
+  },
+  "diagDenied": {
+    "message": "प्रवेश नाकारला"
+  },
+  "diagOffline": {
+    "message": "जोडणी तुटली"
+  },
+  "diagMismatch": {
+    "message": "आवृत्त्या जुळत नाहीत"
+  },
+  "diagOk": {
+    "message": "ठीक आहे"
+  },
+  "diagNone": {
+    "message": "काहीही नाही"
+  },
+  "diagConnecting": {
+    "message": "पुन्हा जोडत आहे…"
+  },
+  "diagRetryCount": {
+    "message": "$COUNT$ PiP विंडो शोधत आहे.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "निदानाची माहिती कॉपी केली."
+  },
+  "diagCopyFailed": {
+    "message": "कॉपी करता आली नाही. क्लिपबोर्ड वापरण्याची परवानगी तपासा."
   }
 }

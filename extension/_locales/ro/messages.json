@@ -45,7 +45,8 @@
     "message": "Opacitate $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Poți derula și deasupra videoclipului · în timpul clic prin folosește $HOLD$ + derulare",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Chiar și în timpul clic prin, ține apăsat $HOLD$ pentru a muta, a redimensiona sau a ajusta opacitatea cu rotița mouse-ului.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Conflict de taste rapide: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Verifică din nou conexiunea"
   },
   "guideEngineNote": {
-    "message": "Motorul se instalează în <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, rulează doar cât timp Chrome are modul complet deschis și se închide când dezactivezi GhostPiP. Pentru a-l elimina, rulează <code>uninstall.bat</code>."
+    "message": "Motorul se instalează în <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Interceptarea evenimentelor mouse-ului și temporizatorul funcționează doar când PiP este activ. Când dezactivezi GhostPiP în extensie, motorul se închide. Pentru dezinstalare, rulează <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Dacă antivirusul blochează motorul"
+    "message": "Dacă apare un avertisment de securitate"
   },
   "guideAvBody": {
-    "message": "Motorul afișează o fereastră transparentă peste alte ferestre și transmite intrarea mouse-ului, așa că unele antivirusuri (de ex. Avast <code>Win64:Evo-gen</code>) pot semnala din greșeală versiunile nesemnate. Nu folosește niciodată rețeaua și nu colectează fișiere."
+    "message": "Motorul afișează un strat transparent peste alte ferestre și transmite comenzile mouse-ului. Funcționează local, fără acces la rețea și fără a colecta fișiere. SmartScreen sau antivirusul poate afișa un avertisment pentru versiunile nesemnate."
   },
   "guideAv1": {
-    "message": "Restaurează <code>GhostPiP.Engine.exe</code> din carantina antivirusului."
+    "message": "Verifică dacă ai descărcat versiunea oficială de pe GitHub. Compară valoarea SHA-256 a fișierului <code>GhostPiP.Engine.exe</code> cu cea din <code>SHA256SUMS.txt</code> pentru aceeași versiune."
   },
   "guideAv2": {
-    "message": "Adaugă dosarul <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> la excepțiile antivirusului."
+    "message": "Dacă avertismentul persistă, cere furnizorului soluției de securitate să analizeze fișierul sau folosește funcția PiP a browserului fără a instala motorul."
   },
   "guideAv3": {
-    "message": "Rulează din nou <code>install.bat</code>."
+    "message": "Rulează din nou <code>install.bat</code> numai dacă valorile coincid și programul de securitate permite rularea fișierului."
   },
   "guideControlsTitle": {
     "message": "Comenzi"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volum $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Închide"
+  },
+  "quickPresets": {
+    "message": "Presetări rapide"
+  },
+  "presetGaming": {
+    "message": "Jocuri"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Lucru"
+  },
+  "presetStream": {
+    "message": "În direct"
+  },
+  "presetLecture": {
+    "message": "Curs"
+  },
+  "presetHide": {
+    "message": "Ascunde temporar"
+  },
+  "profilesTitle": {
+    "message": "Profiluri pentru aplicații"
+  },
+  "profilesEnabled": {
+    "message": "Aplică automat profilurile"
+  },
+  "profilesHint": {
+    "message": "Când motorul este conectat, PiP se adaptează la aplicația activă. Se salvează doar regulile pe care le adaugi."
+  },
+  "profileProcessLabel": {
+    "message": "Numele fișierului executabil"
+  },
+  "profilePlaceholder": {
+    "message": "De ex. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Aplicație recentă"
+  },
+  "profileAdd": {
+    "message": "Adaugă"
+  },
+  "profileFps": {
+    "message": "FPS (Transparență inversă)"
+  },
+  "profileWork": {
+    "message": "Programare și lucru"
+  },
+  "profileStream": {
+    "message": "Transmisiuni și chat"
+  },
+  "profileInvalid": {
+    "message": "Introdu numele executabilului (maximum 120 de caractere)."
+  },
+  "profileDuplicate": {
+    "message": "Există deja o regulă pentru această aplicație."
+  },
+  "profileUnavailable": {
+    "message": "Nu s-a găsit nicio aplicație recentă. Poți introduce manual numele executabilului."
+  },
+  "itemRemove": {
+    "message": "Elimină $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zone protejate ale HUD-ului"
+  },
+  "zonesHint": {
+    "message": "Trage pentru a desena o zonă. Dă clic pe ea pentru a o elimina. În modul „Mută în alt colț”, motorul evită aceste zone."
+  },
+  "zoneProtected": {
+    "message": "Zonă protejată"
+  },
+  "zoneLeft": {
+    "message": "Minihartă în stânga jos"
+  },
+  "zoneRight": {
+    "message": "Minihartă în dreapta jos"
+  },
+  "zoneBar": {
+    "message": "Bară de abilități jos"
+  },
+  "zoneClear": {
+    "message": "Șterge tot"
+  },
+  "zoneFull": {
+    "message": "Poți proteja maximum 8 zone."
+  },
+  "zoneDuplicate": {
+    "message": "Această zonă este deja protejată."
+  },
+  "zoneName": {
+    "message": "Zona $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Desenează o zonă cu lățimea și înălțimea de cel puțin 2% fiecare."
+  },
+  "warnForbidden": {
+    "message": "Acces refuzat la motor. ID-ul extensiei diferă de cel înregistrat în motor. Reinstalează motorul pentru această extensie."
+  },
+  "diagTitle": {
+    "message": "Diagnosticare motor și PiP"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protocol"
+  },
+  "diagBindings": {
+    "message": "Ferestre PiP asociate"
+  },
+  "diagHotkeys": {
+    "message": "Comenzi rapide globale"
+  },
+  "diagProfile": {
+    "message": "Profil activ"
+  },
+  "diagReconnect": {
+    "message": "Reconectează"
+  },
+  "diagRebind": {
+    "message": "Caută din nou ferestrele"
+  },
+  "diagCopy": {
+    "message": "Copiază datele de diagnosticare"
+  },
+  "diagPrivacy": {
+    "message": "Copia nu include nume de aplicații, adrese URL, subtitrări sau mesaje din chat."
+  },
+  "diagUnknown": {
+    "message": "Indisponibil"
+  },
+  "diagDenied": {
+    "message": "Acces refuzat"
+  },
+  "diagOffline": {
+    "message": "Deconectat"
+  },
+  "diagMismatch": {
+    "message": "Versiuni diferite"
+  },
+  "diagOk": {
+    "message": "În regulă"
+  },
+  "diagNone": {
+    "message": "Niciunul"
+  },
+  "diagConnecting": {
+    "message": "Reconectare…"
+  },
+  "diagRetryCount": {
+    "message": "Se caută ferestrele PiP (total: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Datele de diagnosticare au fost copiate."
+  },
+  "diagCopyFailed": {
+    "message": "Copierea a eșuat. Verifică accesul la clipboard."
   }
 }

@@ -45,7 +45,8 @@
     "message": "Krycie $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Możesz też przewijać nad filmem · przy przeklikiwaniu użyj $HOLD$ + przewijanie",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Nawet podczas przeklikiwania przytrzymaj $HOLD$, aby przesuwać, zmieniać rozmiar lub regulować krycie kółkiem myszy.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Konflikt skrótów: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Sprawdź połączenie ponownie"
   },
   "guideEngineNote": {
-    "message": "Silnik instaluje się w <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, działa tylko wtedy, gdy w Chrome jest otwarty tryb pełny, i zamyka się po wyłączeniu GhostPiP. Aby go usunąć, uruchom <code>uninstall.bat</code>."
+    "message": "Silnik instaluje się w folderze <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Przechwytywanie zdarzeń myszy i czasomierz działają tylko przy aktywnym PiP. Wyłączenie GhostPiP w rozszerzeniu zamyka silnik. Aby go odinstalować, uruchom <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Jeśli antywirus blokuje silnik"
+    "message": "Gdy pojawi się ostrzeżenie o zabezpieczeniach"
   },
   "guideAvBody": {
-    "message": "Silnik wyświetla przezroczyste okno nad innymi oknami i przekazuje dane z myszy, dlatego niektóre programy antywirusowe (np. Avast <code>Win64:Evo-gen</code>) mogą omyłkowo oznaczać niepodpisane kompilacje. Silnik nigdy nie korzysta z sieci ani nie zbiera plików."
+    "message": "Silnik wyświetla przezroczystą nakładkę nad innymi oknami i przekazuje zdarzenia myszy. Działa lokalnie, bez dostępu do sieci i bez zbierania plików. SmartScreen lub program antywirusowy może ostrzegać o wersjach bez podpisu cyfrowego."
   },
   "guideAv1": {
-    "message": "Przywróć <code>GhostPiP.Engine.exe</code> z kwarantanny antywirusa."
+    "message": "Upewnij się, że plik pochodzi z oficjalnego wydania w serwisie GitHub. Porównaj sumę SHA-256 pliku <code>GhostPiP.Engine.exe</code> z wartością w pliku <code>SHA256SUMS.txt</code> dla tego samego wydania."
   },
   "guideAv2": {
-    "message": "Dodaj folder <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> do wykluczeń antywirusa."
+    "message": "Jeśli ostrzeżenie nadal się pojawia, poproś dostawcę oprogramowania zabezpieczającego o analizę pliku lub użyj wbudowanego trybu PiP przeglądarki bez instalowania silnika."
   },
   "guideAv3": {
-    "message": "Ponownie uruchom <code>install.bat</code>."
+    "message": "Uruchom <code>install.bat</code> ponownie tylko wtedy, gdy sumy się zgadzają, a oprogramowanie zabezpieczające zezwala na uruchomienie pliku."
   },
   "guideControlsTitle": {
     "message": "Sterowanie"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Głośność $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Zamknij"
+  },
+  "quickPresets": {
+    "message": "Szybkie ustawienia"
+  },
+  "presetGaming": {
+    "message": "Gry"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Praca"
+  },
+  "presetStream": {
+    "message": "Na żywo"
+  },
+  "presetLecture": {
+    "message": "Wykład"
+  },
+  "presetHide": {
+    "message": "Ukryj tymczasowo"
+  },
+  "profilesTitle": {
+    "message": "Profile aplikacji"
+  },
+  "profilesEnabled": {
+    "message": "Stosuj profile automatycznie"
+  },
+  "profilesHint": {
+    "message": "Po połączeniu z silnikiem PiP dostosowuje się do aktywnej aplikacji. Zapisywane są tylko reguły dodane przez Ciebie."
+  },
+  "profileProcessLabel": {
+    "message": "Nazwa pliku wykonywalnego"
+  },
+  "profilePlaceholder": {
+    "message": "Np. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Ostatnia aplikacja"
+  },
+  "profileAdd": {
+    "message": "Dodaj"
+  },
+  "profileFps": {
+    "message": "FPS (Odwrócona przezroczystość)"
+  },
+  "profileWork": {
+    "message": "Programowanie i praca"
+  },
+  "profileStream": {
+    "message": "Transmisja i czat"
+  },
+  "profileInvalid": {
+    "message": "Podaj nazwę pliku wykonywalnego (do 120 znaków)."
+  },
+  "profileDuplicate": {
+    "message": "Ta aplikacja ma już regułę."
+  },
+  "profileUnavailable": {
+    "message": "Nie znaleziono ostatnio używanej aplikacji. Możesz ręcznie wpisać nazwę pliku wykonywalnego."
+  },
+  "itemRemove": {
+    "message": "Usuń $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Chronione obszary HUD"
+  },
+  "zonesHint": {
+    "message": "Przeciągnij, aby zaznaczyć obszar. Kliknij go, aby go usunąć. W trybie „Przesuń do innego narożnika” silnik omija te obszary."
+  },
+  "zoneProtected": {
+    "message": "Obszar chroniony"
+  },
+  "zoneLeft": {
+    "message": "Minimapa na dole po lewej"
+  },
+  "zoneRight": {
+    "message": "Minimapa na dole po prawej"
+  },
+  "zoneBar": {
+    "message": "Pasek umiejętności na dole"
+  },
+  "zoneClear": {
+    "message": "Wyczyść wszystko"
+  },
+  "zoneFull": {
+    "message": "Możesz chronić maksymalnie 8 obszarów."
+  },
+  "zoneDuplicate": {
+    "message": "Ten obszar jest już chroniony."
+  },
+  "zoneName": {
+    "message": "Obszar $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Zaznacz obszar o szerokości i wysokości wynoszących co najmniej 2% każda."
+  },
+  "warnForbidden": {
+    "message": "Odmowa dostępu do silnika. Identyfikator rozszerzenia nie zgadza się z zapisanym w silniku. Zainstaluj ponownie silnik dla tego rozszerzenia."
+  },
+  "diagTitle": {
+    "message": "Diagnostyka silnika i PiP"
+  },
+  "diagEngine": {
+    "message": "Silnik"
+  },
+  "diagProtocol": {
+    "message": "Protokół"
+  },
+  "diagBindings": {
+    "message": "Powiązane okna PiP"
+  },
+  "diagHotkeys": {
+    "message": "Skróty globalne"
+  },
+  "diagProfile": {
+    "message": "Aktywny profil"
+  },
+  "diagReconnect": {
+    "message": "Połącz ponownie"
+  },
+  "diagRebind": {
+    "message": "Wyszukaj okna ponownie"
+  },
+  "diagCopy": {
+    "message": "Kopiuj dane diagnostyczne"
+  },
+  "diagPrivacy": {
+    "message": "Kopia nie zawiera nazw aplikacji, adresów URL, napisów ani treści czatu."
+  },
+  "diagUnknown": {
+    "message": "Niedostępne"
+  },
+  "diagDenied": {
+    "message": "Odmowa dostępu"
+  },
+  "diagOffline": {
+    "message": "Rozłączono"
+  },
+  "diagMismatch": {
+    "message": "Niezgodność wersji"
+  },
+  "diagOk": {
+    "message": "W porządku"
+  },
+  "diagNone": {
+    "message": "Brak"
+  },
+  "diagConnecting": {
+    "message": "Ponowne łączenie…"
+  },
+  "diagRetryCount": {
+    "message": "Wyszukiwanie okien PiP (liczba: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Skopiowano dane diagnostyczne."
+  },
+  "diagCopyFailed": {
+    "message": "Nie udało się skopiować. Sprawdź uprawnienia do schowka."
   }
 }

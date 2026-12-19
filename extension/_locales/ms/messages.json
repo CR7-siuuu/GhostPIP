@@ -45,7 +45,8 @@
     "message": "Kelegapan $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Anda juga boleh menatal di atas video · semasa klik tembus, gunakan $HOLD$ + tatal",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Walaupun semasa klik tembus, tahan $HOLD$ untuk mengalih, mengubah saiz atau menukar kelegapan dengan roda tatal.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Konflik kekunci pintas: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Semak sambungan semula"
   },
   "guideEngineNote": {
-    "message": "Enjin dipasang ke <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, hanya berjalan semasa Mod Penuh dibuka dalam Chrome dan keluar apabila anda mematikan GhostPiP. Untuk membuangnya, jalankan <code>uninstall.bat</code>."
+    "message": "Enjin dipasang dalam <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Pemintas peristiwa tetikus dan pemasa hanya berfungsi ketika PiP aktif. Enjin ditutup apabila anda mematikan GhostPiP dalam sambungan. Untuk menyahpasangnya, jalankan <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Jika antivirus anda menyekat enjin"
+    "message": "Jika amaran keselamatan dipaparkan"
   },
   "guideAvBody": {
-    "message": "Enjin memaparkan tetingkap lut sinar di atas tetingkap lain dan memajukan input tetikus, jadi sesetengah antivirus (cth. Avast <code>Win64:Evo-gen</code>) mungkin tersilap menandakan binaan yang tidak ditandatangani. Ia tidak pernah menggunakan rangkaian atau mengumpul fail."
+    "message": "Enjin memaparkan lapisan lut sinar di atas tetingkap lain dan memajukan input tetikus. Enjin berfungsi di luar talian tanpa mengakses rangkaian atau mengumpulkan fail. SmartScreen atau antivirus mungkin memberi amaran bagi versi tanpa tandatangan digital."
   },
   "guideAv1": {
-    "message": "Pulihkan <code>GhostPiP.Engine.exe</code> daripada kuarantin antivirus anda."
+    "message": "Pastikan anda memuat turun keluaran rasmi daripada GitHub. Bandingkan nilai cincang SHA-256 bagi <code>GhostPiP.Engine.exe</code> dengan nilai dalam <code>SHA256SUMS.txt</code> untuk keluaran yang sama."
   },
   "guideAv2": {
-    "message": "Tambahkan folder <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> pada pengecualian antivirus anda."
+    "message": "Jika amaran berterusan, minta pembekal perisian keselamatan menganalisis fail tersebut atau gunakan PiP terbina dalam pelayar tanpa memasang enjin."
   },
   "guideAv3": {
-    "message": "Jalankan <code>install.bat</code> sekali lagi."
+    "message": "Jalankan <code>install.bat</code> semula hanya jika nilai cincang sepadan dan perisian keselamatan membenarkan fail itu dijalankan."
   },
   "guideControlsTitle": {
     "message": "Kawalan"
@@ -338,7 +342,8 @@
     "message": "$SEC$s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Kelantangan $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Tutup"
+  },
+  "quickPresets": {
+    "message": "Pratetap pantas"
+  },
+  "presetGaming": {
+    "message": "Permainan"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Kerja"
+  },
+  "presetStream": {
+    "message": "Siaran"
+  },
+  "presetLecture": {
+    "message": "Kuliah"
+  },
+  "presetHide": {
+    "message": "Sembunyikan sementara"
+  },
+  "profilesTitle": {
+    "message": "Profil mengikut aplikasi"
+  },
+  "profilesEnabled": {
+    "message": "Gunakan profil secara automatik"
+  },
+  "profilesHint": {
+    "message": "Apabila enjin disambungkan, PiP menyesuaikan diri dengan aplikasi yang aktif. Hanya peraturan yang anda tambah akan disimpan."
+  },
+  "profileProcessLabel": {
+    "message": "Nama fail boleh laku"
+  },
+  "profilePlaceholder": {
+    "message": "Cth. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Aplikasi terkini"
+  },
+  "profileAdd": {
+    "message": "Tambah"
+  },
+  "profileFps": {
+    "message": "FPS (Ketelusan terbalik)"
+  },
+  "profileWork": {
+    "message": "Pengekodan dan kerja"
+  },
+  "profileStream": {
+    "message": "Penstriman dan sembang"
+  },
+  "profileInvalid": {
+    "message": "Masukkan nama fail boleh laku yang tidak melebihi 120 aksara."
+  },
+  "profileDuplicate": {
+    "message": "Aplikasi ini sudah mempunyai peraturan."
+  },
+  "profileUnavailable": {
+    "message": "Tiada aplikasi terkini ditemukan. Anda boleh menaip nama fail boleh laku secara manual."
+  },
+  "itemRemove": {
+    "message": "Alih keluar $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zon selamat HUD"
+  },
+  "zonesHint": {
+    "message": "Seret untuk melukis zon. Klik zon untuk memadamkannya. Dalam mod “Pindah ke sudut lain”, enjin akan mengelakkan zon ini."
+  },
+  "zoneProtected": {
+    "message": "Zon dilindungi"
+  },
+  "zoneLeft": {
+    "message": "Peta mini di kiri bawah"
+  },
+  "zoneRight": {
+    "message": "Peta mini di kanan bawah"
+  },
+  "zoneBar": {
+    "message": "Bar kemahiran di bawah"
+  },
+  "zoneClear": {
+    "message": "Kosongkan semua"
+  },
+  "zoneFull": {
+    "message": "Anda boleh melindungi sehingga 8 zon."
+  },
+  "zoneDuplicate": {
+    "message": "Zon ini sudah dilindungi."
+  },
+  "zoneName": {
+    "message": "Zon $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Lukis zon dengan lebar dan tinggi sekurang-kurangnya 2% setiap satu."
+  },
+  "warnForbidden": {
+    "message": "Akses kepada enjin ditolak. ID sambungan tidak sepadan dengan ID yang didaftarkan pada enjin. Pasang semula enjin untuk sambungan ini."
+  },
+  "diagTitle": {
+    "message": "Diagnostik enjin dan PiP"
+  },
+  "diagEngine": {
+    "message": "Enjin"
+  },
+  "diagProtocol": {
+    "message": "Protokol"
+  },
+  "diagBindings": {
+    "message": "Tetingkap PiP yang dipautkan"
+  },
+  "diagHotkeys": {
+    "message": "Pintasan global"
+  },
+  "diagProfile": {
+    "message": "Profil aktif"
+  },
+  "diagReconnect": {
+    "message": "Sambung semula"
+  },
+  "diagRebind": {
+    "message": "Cari tetingkap semula"
+  },
+  "diagCopy": {
+    "message": "Salin data diagnostik"
+  },
+  "diagPrivacy": {
+    "message": "Salinan tidak mengandungi nama aplikasi, URL, sari kata atau kandungan sembang."
+  },
+  "diagUnknown": {
+    "message": "Tidak tersedia"
+  },
+  "diagDenied": {
+    "message": "Akses ditolak"
+  },
+  "diagOffline": {
+    "message": "Terputus"
+  },
+  "diagMismatch": {
+    "message": "Versi tidak sepadan"
+  },
+  "diagOk": {
+    "message": "Baik"
+  },
+  "diagNone": {
+    "message": "Tiada"
+  },
+  "diagConnecting": {
+    "message": "Menyambung semula…"
+  },
+  "diagRetryCount": {
+    "message": "Mencari $COUNT$ tetingkap PiP.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Data diagnostik disalin."
+  },
+  "diagCopyFailed": {
+    "message": "Gagal menyalin. Semak kebenaran akses papan keratan."
   }
 }

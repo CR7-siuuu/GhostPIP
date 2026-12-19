@@ -1,10 +1,10 @@
-# GhostPiP — Master Technical Specification (v2.3 / App v1.1.1)
+# GhostPiP — Master Technical Specification (v2.3 / App v1.2.0)
 
 > v2.2 대비 변경점: 브라우저 탭 내부에 갇혀 동작하던 구 '웹 모드(In-Tab 플로팅 및 탭 간 캔버스 오버레이)'를 완전히 제거하고, 데스크톱 PiP(Document PiP · 다중 PiP 팝업 창 · DRM 기본 PiP) 단일 모드로 일원화.
 
 ## 1. 개요
 - **이름**: GhostPiP (고스트핍)
-- **버전**: `1.1.1` (확장 및 Windows 엔진 공통)
+- **버전**: `1.2.0` (확장 및 Windows 엔진 공통)
 - **스토어 제목**: GhostPiP - 화면을 안 가리는 투명/클릭통과/자동회피 PIP / GhostPiP - Transparent, Click-Through & Auto-Dodge PiP
 - **핵심**: 데스크톱 영상 PiP 창을 (1) 반투명, (2) 클릭 통과, (3) 커서 접근 시 자동 회피(금지 코너 지원), (4) 실시간 자막·리모컨·역 투명화(Peek) 지원
 - **플랫폼**: Chrome MV3 (`minimum_chrome_version: 116`) + Windows 10/11 엔진
@@ -131,7 +131,7 @@ GhostPIP/
 │   ├── popup/{popup.html, popup.css, popup.js}
 │   └── guide/{guide.html, guide.css, guide.js}
 ├── engine/
-│   ├── GhostPiP.Engine.csproj       # net10.0-windows, PublishAot, v1.1.1
+│   ├── GhostPiP.Engine.csproj       # net10.0-windows, PublishAot, v1.2.0
 │   ├── app.manifest                 # asInvoker, PerMonitorV2
 │   ├── Program.cs                   # 진입점, 메시지 루프, 핫키/트레이, 종료 정리
 │   ├── Program.Pointer.cs           # 저수준 마우스 훅, 스냅샷 히트 테스트, 드래그/리사이즈/휠

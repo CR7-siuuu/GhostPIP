@@ -70,6 +70,7 @@
     showChat,
     {
       ctx,
+      send,
       persistLayout,
       onClosePip,
       onToggleChat,
@@ -325,6 +326,10 @@
       }
     });
 
+    const chatSession = Protocol.createChatSession(send, () => {
+      if (!win.closed && frame && !frame.isConnected) doc.body.append(frame);
+    });
+
     function syncChat(enabled, resizeWin = false) {
       if (!chatUrl) return;
       const nextShown = Boolean(enabled);
@@ -352,10 +357,10 @@
             } catch {}
           });
         }
-        if (!frame.isConnected) doc.body.append(frame);
       } else if (frame) {
         frame.remove();
       }
+      chatSession.setVisible(nextShown);
       if (resizeWin && changed) {
         togglingUntil = performance.now() + 800;
         onResizeChat?.(nextShown ? chatH : -prevActiveH);
@@ -394,6 +399,7 @@
       pipSubtitles,
       controls,
       syncChat,
+      chatSession,
       setFeatureEnabled,
       toggleChatOpen,
       hover,
@@ -646,6 +652,7 @@
         latestSubtitle = text;
         setSubtitle?.(text);
       },
+      { shouldSuppressNativeTracks: () => Boolean(setSubtitle && win && !win.closed) },
     );
 
     function showHud(text) {
@@ -707,6 +714,7 @@
       win = w;
       const built = buildPipDocument(w, stream, chatUrl, Boolean(ctx.settings.showChat), {
         ctx,
+        send,
         persistLayout,
         onClosePip: () => {
           send({ type: "FOCUS_SOURCE_TAB", sourceTabId: ctx.myTabId });
@@ -795,6 +803,7 @@
       setSkipAdVisible = built.setSkipAdVisible;
       setSubtitle = built.setSubtitle;
       setChatOpacity = built.setChatOpacity;
+      subObs?.refresh?.();
       setSubtitle(latestSubtitle);
       setSkipAdVisible(canSkipAd(video));
       syncMediaState();
@@ -854,7 +863,7 @@
         if (ac.signal.aborted) return;
         const readRect = () => ({ x: w.screenX, y: w.screenY, w: w.outerWidth, h: w.outerHeight });
         let lastRectPos = { x: w.screenX, y: w.screenY };
-        send({
+        built.chatSession.open({
           type: "PIP_OPENED",
           kind: "document",
           rect: readRect(),
@@ -878,13 +887,13 @@
         });
         for (const delay of [400, 900]) {
           setTimeout(() => {
-            if (!ac.signal.aborted && !w.closed) send({ type: "PIP_RECT_UPDATED", rect: readRect() });
+            if (!ac.signal.aborted && !w.closed) send({ type: "PIP_RECT_UPDATED", rect: readRect(), dpr: w.devicePixelRatio });
           }, delay);
         }
         rectSyncTimer = setInterval(() => {
           if (!ac.signal.aborted && !w.closed) {
             const cur = readRect();
-            send({ type: "PIP_RECT_UPDATED", rect: cur });
+            send({ type: "PIP_RECT_UPDATED", rect: cur, dpr: w.devicePixelRatio });
             if (
               !engineConnected &&
               performance.now() - openedAt >= 1200 &&
@@ -1099,6 +1108,7 @@
     let pipWindow = null;
     let videoAc = new AbortController();
     let opened = false;
+    let engineBound = false;
     let currentSubtitle = "";
     let holdVideo = null;
     let holdAc = null;
@@ -1228,15 +1238,24 @@
       return holdPending;
     }
 
+    const canOverlay = () => opened && ctx.engineConnected && engineBound;
     const subObs = Subtitles?.observe?.(
       () => video,
       (text) => {
         currentSubtitle = text;
-        if (opened) {
-          send({ type: "PIP_SUBTITLE", text });
-        }
+        if (canOverlay()) send({ type: "PIP_SUBTITLE", text });
       },
+      { shouldSuppressNativeTracks: canOverlay },
     );
+
+    function refreshOverlay() {
+      const before = currentSubtitle;
+      subObs?.refresh?.();
+      // Rebinding needs the current cue even if it hasn't changed since disconnect.
+      if (canOverlay() && before && before === currentSubtitle) {
+        send({ type: "PIP_SUBTITLE", text: currentSubtitle });
+      }
+    }
 
     function readNativeRect(pw) {
       const fallbackH = Math.max(120, Math.round(DEFAULT_FLOAT_WIDTH * videoRatio(video)));
@@ -1252,13 +1271,14 @@
         "resize",
         () => {
           if (pw === pipWindow && pw.width > 0 && pw.height > 0) {
-            send({ type: "PIP_RECT_UPDATED", rect: readNativeRect(pw) });
+            send({ type: "PIP_RECT_UPDATED", rect: readNativeRect(pw), dpr: devicePixelRatio || 1 });
           }
         },
         { signal: ac.signal },
       );
       if (opened) return;
       opened = true;
+      subObs?.refresh?.();
       scheduleMediaSessionBind();
       // The native PiP window's screen position is not exposed to pages; the opener's position is a
       // placeholder and the engine matches on size.
@@ -1267,11 +1287,6 @@
         kind: "native",
         rect: readNativeRect(pw),
         dpr: devicePixelRatio || 1,
-      }).then(() => {
-        const sub = currentSubtitle || subObs?.refresh?.() || "";
-        if (sub && !ac.signal.aborted) {
-          send({ type: "PIP_SUBTITLE", text: sub });
-        }
       });
     }
     function bindVideo() {
@@ -1349,6 +1364,15 @@
     }
     Promise.resolve(request).then(reportOpened, leave);
     return {
+      engineStateChanged(connected) {
+        ctx.engineConnected = connected;
+        if (!connected) engineBound = false;
+        refreshOverlay();
+      },
+      bindingChanged(bound) {
+        engineBound = bound;
+        refreshOverlay();
+      },
       rebindVideo,
       isTransitioning: () => isHolding() || nav.isTransitioning(),
       navigate: nav.navigate,

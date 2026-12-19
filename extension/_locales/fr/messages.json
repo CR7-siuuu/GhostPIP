@@ -246,22 +246,22 @@
     "message": "Revérifier la connexion"
   },
   "guideEngineNote": {
-    "message": "Le moteur s'installe dans <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, ne s'exécute que lorsque le mode complet est ouvert dans Chrome et se ferme quand vous désactivez GhostPiP. Pour le supprimer, exécutez <code>uninstall.bat</code>."
+    "message": "Le moteur s’installe dans <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. L’interception des événements de souris et le minuteur ne fonctionnent que lorsque le PiP est actif. Désactiver GhostPiP dans l’extension arrête le moteur. Pour le désinstaller, lancez <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Si votre antivirus bloque le moteur"
+    "message": "En cas d’alerte de sécurité"
   },
   "guideAvBody": {
-    "message": "Le moteur affiche une fenêtre transparente par-dessus les autres et transmet les entrées de la souris : certains antivirus (p. ex. Avast <code>Win64:Evo-gen</code>) peuvent donc signaler à tort les versions non signées. Il n'utilise jamais le réseau et ne collecte aucun fichier."
+    "message": "Le moteur superpose une couche transparente aux autres fenêtres et transmet les actions de la souris. Il fonctionne hors ligne, sans accès au réseau ni collecte de fichiers. SmartScreen ou un antivirus peut afficher une alerte pour les versions non signées."
   },
   "guideAv1": {
-    "message": "Restaurez <code>GhostPiP.Engine.exe</code> depuis la quarantaine de votre antivirus."
+    "message": "Vérifiez que le fichier provient de la publication officielle sur GitHub. Comparez l’empreinte SHA-256 de <code>GhostPiP.Engine.exe</code> à celle indiquée dans <code>SHA256SUMS.txt</code> pour cette version."
   },
   "guideAv2": {
-    "message": "Ajoutez le dossier <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> aux exclusions de votre antivirus."
+    "message": "Si l’alerte persiste, demandez à l’éditeur de votre logiciel de sécurité d’analyser le fichier ou utilisez le PiP intégré au navigateur sans installer le moteur."
   },
   "guideAv3": {
-    "message": "Exécutez de nouveau <code>install.bat</code>."
+    "message": "Ne relancez <code>install.bat</code> que si les empreintes correspondent et que votre logiciel de sécurité autorise le fichier."
   },
   "guideControlsTitle": {
     "message": "Commandes"
@@ -342,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -374,7 +375,8 @@
     "message": "Volume $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -398,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Fermer"
+  },
+  "quickPresets": {
+    "message": "Préréglages rapides"
+  },
+  "presetGaming": {
+    "message": "Jeu"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Travail"
+  },
+  "presetStream": {
+    "message": "Direct"
+  },
+  "presetLecture": {
+    "message": "Cours"
+  },
+  "presetHide": {
+    "message": "Masquer temporairement"
+  },
+  "profilesTitle": {
+    "message": "Profils par application"
+  },
+  "profilesEnabled": {
+    "message": "Appliquer les profils automatiquement"
+  },
+  "profilesHint": {
+    "message": "Lorsque le moteur est connecté, le PiP s’adapte à l’application active. Seules les règles que vous ajoutez sont enregistrées."
+  },
+  "profileProcessLabel": {
+    "message": "Nom du fichier exécutable"
+  },
+  "profilePlaceholder": {
+    "message": "Ex. : League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Appli récente"
+  },
+  "profileAdd": {
+    "message": "Ajouter"
+  },
+  "profileFps": {
+    "message": "FPS (Transparence inversée)"
+  },
+  "profileWork": {
+    "message": "Programmation et travail"
+  },
+  "profileStream": {
+    "message": "Diffusion et chat"
+  },
+  "profileInvalid": {
+    "message": "Saisissez le nom du fichier exécutable (120 caractères maximum)."
+  },
+  "profileDuplicate": {
+    "message": "Une règle existe déjà pour cette application."
+  },
+  "profileUnavailable": {
+    "message": "Aucune application récente trouvée. Vous pouvez saisir le nom de l’exécutable manuellement."
+  },
+  "itemRemove": {
+    "message": "Supprimer $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zones protégées du HUD"
+  },
+  "zonesHint": {
+    "message": "Tracez une zone en faisant glisser la souris. Cliquez dessus pour la supprimer. En mode « Aller dans un autre coin », le moteur évite ces zones."
+  },
+  "zoneProtected": {
+    "message": "Zone protégée"
+  },
+  "zoneLeft": {
+    "message": "Mini-carte en bas à gauche"
+  },
+  "zoneRight": {
+    "message": "Mini-carte en bas à droite"
+  },
+  "zoneBar": {
+    "message": "Barre de compétences en bas"
+  },
+  "zoneClear": {
+    "message": "Tout effacer"
+  },
+  "zoneFull": {
+    "message": "Vous pouvez protéger jusqu’à 8 zones."
+  },
+  "zoneDuplicate": {
+    "message": "Cette zone est déjà protégée."
+  },
+  "zoneName": {
+    "message": "Zone $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Tracez une zone d’au moins 2 % en largeur et en hauteur."
+  },
+  "warnForbidden": {
+    "message": "Accès au moteur refusé. L’identifiant de l’extension ne correspond pas à celui enregistré auprès du moteur. Réinstallez le moteur pour cette extension."
+  },
+  "diagTitle": {
+    "message": "Diagnostic du moteur et du PiP"
+  },
+  "diagEngine": {
+    "message": "Moteur"
+  },
+  "diagProtocol": {
+    "message": "Protocole"
+  },
+  "diagBindings": {
+    "message": "Fenêtres PiP associées"
+  },
+  "diagHotkeys": {
+    "message": "Raccourcis globaux"
+  },
+  "diagProfile": {
+    "message": "Profil actif"
+  },
+  "diagReconnect": {
+    "message": "Se reconnecter"
+  },
+  "diagRebind": {
+    "message": "Rechercher à nouveau les fenêtres"
+  },
+  "diagCopy": {
+    "message": "Copier le diagnostic"
+  },
+  "diagPrivacy": {
+    "message": "La copie ne contient ni noms d’applications, ni URL, ni sous-titres, ni messages de chat."
+  },
+  "diagUnknown": {
+    "message": "Indisponible"
+  },
+  "diagDenied": {
+    "message": "Accès refusé"
+  },
+  "diagOffline": {
+    "message": "Déconnecté"
+  },
+  "diagMismatch": {
+    "message": "Versions incompatibles"
+  },
+  "diagOk": {
+    "message": "Fonctionnel"
+  },
+  "diagNone": {
+    "message": "Aucun"
+  },
+  "diagConnecting": {
+    "message": "Reconnexion en cours…"
+  },
+  "diagRetryCount": {
+    "message": "Recherche de fenêtres PiP en cours (nombre : $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostic copié."
+  },
+  "diagCopyFailed": {
+    "message": "Échec de la copie. Vérifiez l’accès au presse-papiers."
   }
 }

@@ -260,27 +260,25 @@
     "message": "Check connection again"
   },
   "guideEngineNote": {
-    "message": "The engine installs to <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, runs only while Chrome has Full mode open, and exits when you turn GhostPiP off. To remove it, run <code>uninstall.bat</code>.",
+    "message": "The engine is installed in <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Its mouse hook and timer run only while PiP is active. Turning off GhostPiP in the extension stops the engine. To remove it, run <code>uninstall.bat</code>.",
     "description": "Keep the HTML tags and paths."
   },
   "guideAvTitle": {
-    "message": "If your antivirus blocks the engine"
+    "message": "If you see a security warning"
   },
   "guideAvBody": {
-    "message": "The engine shows a transparent window over other windows and forwards mouse input, so some antivirus products (e.g. Avast <code>Win64:Evo-gen</code>) may flag unsigned builds by mistake. It never uses the network or collects files.",
-    "description": "Keep the HTML tags."
+    "message": "The engine displays a transparent overlay over other windows and forwards mouse input. It works offline without accessing the network or collecting files. SmartScreen or antivirus software may warn you about unsigned releases."
   },
   "guideAv1": {
-    "message": "Restore <code>GhostPiP.Engine.exe</code> from your antivirus quarantine.",
-    "description": "Keep the HTML tags."
+    "message": "Verify that you downloaded the official GhostPiP release from GitHub. Compare the SHA-256 hash of <code>GhostPiP.Engine.exe</code> with its entry in that release’s <code>SHA256SUMS.txt</code>.",
+    "description": "Keep the HTML tags and file names."
   },
   "guideAv2": {
-    "message": "Add the <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> folder to your antivirus exclusions.",
-    "description": "Keep the HTML tags."
+    "message": "If the warning persists, ask your security vendor to analyze the file or use your browser’s built-in PiP without installing the engine."
   },
   "guideAv3": {
-    "message": "Run <code>install.bat</code> again.",
-    "description": "Keep the HTML tags."
+    "message": "Run <code>install.bat</code> again only if the hash matches and your security software allows the file.",
+    "description": "Keep the HTML tags and file names."
   },
   "guideControlsTitle": {
     "message": "Controls"
@@ -427,5 +425,179 @@
   "reviewPromptDismiss": {
     "message": "Dismiss",
     "description": "Accessible label for closing the one-time review prompt."
+  },
+  "quickPresets": {
+    "message": "Quick presets"
+  },
+  "presetGaming": {
+    "message": "Gaming"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Work"
+  },
+  "presetStream": {
+    "message": "Stream"
+  },
+  "presetLecture": {
+    "message": "Lecture"
+  },
+  "presetHide": {
+    "message": "Hide temporarily"
+  },
+  "profilesTitle": {
+    "message": "App profiles"
+  },
+  "profilesEnabled": {
+    "message": "Apply profiles automatically"
+  },
+  "profilesHint": {
+    "message": "With the engine connected, the app in focus controls PiP. Only rules you add are saved."
+  },
+  "profileProcessLabel": {
+    "message": "Executable name"
+  },
+  "profilePlaceholder": {
+    "message": "e.g. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Recent app"
+  },
+  "profileAdd": {
+    "message": "Add"
+  },
+  "profileFps": {
+    "message": "FPS (Peek)"
+  },
+  "profileWork": {
+    "message": "Coding & work"
+  },
+  "profileStream": {
+    "message": "Streaming & chat"
+  },
+  "profileInvalid": {
+    "message": "Enter an executable name with up to 120 characters."
+  },
+  "profileDuplicate": {
+    "message": "This app already has a rule."
+  },
+  "profileUnavailable": {
+    "message": "No recent app found. You can enter the executable name manually."
+  },
+  "itemRemove": {
+    "message": "Remove $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD safe zones"
+  },
+  "zonesHint": {
+    "message": "Drag to draw an area. Click an area to remove it. The engine avoids these areas in Move mode."
+  },
+  "zoneProtected": {
+    "message": "Protected area"
+  },
+  "zoneLeft": {
+    "message": "Bottom-left minimap"
+  },
+  "zoneRight": {
+    "message": "Bottom-right minimap"
+  },
+  "zoneBar": {
+    "message": "Bottom skill bar"
+  },
+  "zoneClear": {
+    "message": "Clear all"
+  },
+  "zoneFull": {
+    "message": "You can protect up to 8 areas."
+  },
+  "zoneDuplicate": {
+    "message": "This area is already protected."
+  },
+  "zoneName": {
+    "message": "Zone $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Draw an area at least 2% wide and 2% high."
+  },
+  "warnForbidden": {
+    "message": "Engine access denied. The extension ID doesn’t match the ID registered with the engine. Reinstall the engine for this extension."
+  },
+  "diagTitle": {
+    "message": "Engine & PiP diagnostics"
+  },
+  "diagEngine": {
+    "message": "Engine"
+  },
+  "diagProtocol": {
+    "message": "Protocol"
+  },
+  "diagBindings": {
+    "message": "PiP windows bound"
+  },
+  "diagHotkeys": {
+    "message": "Global shortcuts"
+  },
+  "diagProfile": {
+    "message": "Active profile"
+  },
+  "diagReconnect": {
+    "message": "Reconnect"
+  },
+  "diagRebind": {
+    "message": "Find windows again"
+  },
+  "diagCopy": {
+    "message": "Copy diagnostics"
+  },
+  "diagPrivacy": {
+    "message": "The copy excludes app names, URLs, subtitles and chat."
+  },
+  "diagUnknown": {
+    "message": "Unavailable"
+  },
+  "diagDenied": {
+    "message": "Access denied"
+  },
+  "diagOffline": {
+    "message": "Disconnected"
+  },
+  "diagMismatch": {
+    "message": "Version mismatch"
+  },
+  "diagOk": {
+    "message": "OK"
+  },
+  "diagNone": {
+    "message": "None"
+  },
+  "diagConnecting": {
+    "message": "Reconnecting…"
+  },
+  "diagRetryCount": {
+    "message": "Searching for $COUNT$ PiP windows.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnostics copied."
+  },
+  "diagCopyFailed": {
+    "message": "Couldn’t copy. Check clipboard access."
   }
 }

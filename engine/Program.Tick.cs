@@ -48,7 +48,7 @@ public static unsafe partial class Program
         if (_testPeek is bool tp)
             return tp;
 
-        return _settings.EffectivePeek.Key switch
+        return EffectiveSettings.EffectivePeek.Key switch
         {
             "Alt" => (GetAsyncKeyState(VK_MENU) & 0x8000) != 0,
             "Mouse4" => (GetAsyncKeyState(VK_XBUTTON1) & 0x8000) != 0,
@@ -63,10 +63,12 @@ public static unsafe partial class Program
 
     private static bool SyncSessionAndPeekState()
     {
-        ApplyHotkeys();
+        RefreshForegroundProfile();
+        if (_mediaKeysActive != MediaHotkeysWanted())
+            SendHello(ApplyHotkeys());
 
         bool hasSession = _settings.Enabled && HasActiveMediaSession();
-        bool peekNow = hasSession && _settings.EffectivePeek.Enabled && IsPeekDown();
+        bool peekNow = hasSession && EffectiveSettings.EffectivePeek.Enabled && IsPeekDown();
         if (peekNow != _lastPeekEmitted)
         {
             _lastPeekEmitted = peekNow;
@@ -81,8 +83,8 @@ public static unsafe partial class Program
         if (_pipTracker is null || _pipTracker.Tracked.Count == 0)
             return;
 
-        bool effectiveClickThrough = IsPassThroughActive() && !_wasInteractive;
-        bool allowZero = _settings.EffectivePeek.Enabled;
+        bool effectiveClickThrough = ProfileHidden || (IsPassThroughActive() && !_wasInteractive);
+        bool allowZero = EffectiveSettings.AllowZeroAlpha;
 
         for (int i = 0; i < _pipTracker.Tracked.Count; i++)
         {
@@ -98,6 +100,11 @@ public static unsafe partial class Program
 
     private static void UpdateSubtitleFromWindow(TrackedPip pip, double effectiveOpacity)
     {
+        if (ProfileHidden)
+        {
+            pip.Subtitle?.Hide();
+            return;
+        }
         if (string.Equals(pip.Kind, "native", StringComparison.Ordinal) &&
             pip.Subtitle is not null &&
             TryGetLogicalRect(pip.Hwnd, out var rect))
@@ -119,17 +126,20 @@ public static unsafe partial class Program
 
     private static double ComputeEffectiveOpacity(TrackedPip pip, bool isInteractive, bool isPeeking)
     {
+        if (ProfileHidden) return 0;
         if (isInteractive && !pip.WheelPreview)
             return 1.0;
 
-        if (_settings.EffectivePeek.Enabled)
+        var settings = EffectiveSettings;
+        var peek = settings.EffectivePeek;
+        if (peek.Enabled)
         {
             return isPeeking
-                ? (pip.DodgeState.Faded ? Math.Min(0.1, _settings.EffectivePeek.ActiveOpacity) : _settings.EffectivePeek.ActiveOpacity)
-                : _settings.EffectivePeek.IdleOpacity;
+                ? (pip.DodgeState.Faded ? Math.Min(0.1, peek.ActiveOpacity) : peek.ActiveOpacity)
+                : peek.IdleOpacity;
         }
 
-        return pip.DodgeState.Faded ? 0.1 : _settings.Opacity;
+        return pip.DodgeState.Faded ? 0.1 : settings.Opacity;
     }
 
     public static string ChooseUnoccupiedCorner(DodgeConfig cfg, IReadOnlyList<string> occupiedCorners)
@@ -169,12 +179,13 @@ public static unsafe partial class Program
         if (_pipTracker is null)
             return _settings.Dodge.Home;
 
+        nint monitor = PipMonitor(current);
         var occupied = new List<string>(4);
         var tracked = _pipTracker.Tracked;
         for (int i = 0; i < tracked.Count; i++)
         {
             var other = tracked[i];
-            if (other == current || !other.Initialized)
+            if (other == current || !other.Initialized || PipMonitor(other) != monitor)
                 continue;
 
             if (!other.CustomPos)
@@ -196,6 +207,31 @@ public static unsafe partial class Program
         return ChooseUnoccupiedCorner(_settings.Dodge, occupied);
     }
 
+    private static nint PipMonitor(TrackedPip pip) =>
+        MonitorFromWindow(_ghostStyle.GetLogicalTopHwnd(pip.Hwnd), MONITOR_DEFAULTTONEAREST);
+
+    private static IReadOnlyList<DodgeRect>? OtherPips(IReadOnlyList<TrackedPip> tracked, TrackedPip current, nint monitor)
+    {
+        if (tracked.Count < 2) return null;
+        List<DodgeRect>? obstacles = null;
+        for (int i = 0; i < tracked.Count; i++)
+        {
+            var other = tracked[i];
+            if (other == current || !other.Initialized || other.LastKnownRect is not { W: > 0, H: > 0 } rect ||
+                PipMonitor(other) != monitor) continue;
+            (obstacles ??= new(tracked.Count - 1)).Add(rect);
+        }
+        return obstacles;
+    }
+
+    private static DodgeRect[]? PixelZones(DodgeConfig cfg, DodgeRect area)
+    {
+        if (cfg.SafeZones is not { Count: > 0 } zones) return null;
+        var pixels = new DodgeRect[zones.Count];
+        for (int i = 0; i < zones.Count; i++) pixels[i] = zones[i].ToPixels(area);
+        return pixels;
+    }
+
     private static void ClearTrackedFade()
     {
         if (_pipTracker is null)
@@ -214,9 +250,13 @@ public static unsafe partial class Program
             return;
 
         long nowMs = _clock.ElapsedMilliseconds;
+        _testInputPending = false;
         _pipTracker.Tick(nowMs);
 
         bool peekNow = SyncSessionAndPeekState();
+        SyncActiveHooksAndTimer();
+        if (_tickTimer == 0)
+            return;
 
         var tracked = _pipTracker.Tracked;
         if (tracked.Count == 0)
@@ -228,7 +268,7 @@ public static unsafe partial class Program
             return;
         }
 
-        bool holdDown = IsHoldDown();
+        bool holdDown = !ProfileHidden && IsHoldDown();
         bool lButton = _lButtonDown || (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
 
         int activeCount = tracked.Count;
@@ -283,9 +323,10 @@ public static unsafe partial class Program
 
         DodgePoint? cursor = GetVisibleCursor();
 
-        bool isPeekHidden = _settings.EffectivePeek.Enabled && !peekNow;
-        bool skipDodgeForPeek = isPeekHidden && _settings.EffectivePeek.IdleOpacity <= 0.05;
-        bool allowZeroAlpha = _settings.EffectivePeek.Enabled;
+        var settings = EffectiveSettings;
+        bool isPeekHidden = settings.EffectivePeek.Enabled && !peekNow;
+        bool skipDodgeForPeek = isPeekHidden && settings.EffectivePeek.IdleOpacity <= 0.05;
+        bool allowZeroAlpha = settings.AllowZeroAlpha;
 
         for (int i = 0; i < activeCount; i++)
         {
@@ -294,8 +335,9 @@ public static unsafe partial class Program
                 continue;
 
             var winSize = new DodgeSize(winRect.W, winRect.H);
-            var mon = GetMonitor(pip.Hwnd);
-            var dodgeCfg = mon.Scaled(_settings.Dodge);
+            nint monitor = PipMonitor(pip);
+            var mon = ContextOf(monitor, pip.Hwnd);
+            var dodgeCfg = mon.Scaled(settings.Dodge);
 
             if (!pip.WasMouseDown && lButton)
             {
@@ -324,7 +366,11 @@ public static unsafe partial class Program
             }
             pip.WasMouseDown = lButton;
 
-            if (!holdRes.IsInteractive && !holdRes.DragEnded && IsPassThroughActive() && !skipDodgeForPeek)
+            bool passThrough = IsPassThroughActive();
+            bool protect = !pip.CustomPos && dodgeCfg.Enabled && dodgeCfg.Style == "move" &&
+                           (dodgeCfg.SafeZones is { Count: > 0 } || activeCount > 1);
+            if (!holdRes.IsInteractive && !holdRes.DragEnded && !ProfileHidden && !skipDodgeForPeek &&
+                (passThrough || (protect && !lButton)))
             {
                 int m = dodgeCfg.MarginPx;
                 bool cursorInCurrent = cursor is DodgePoint p &&
@@ -339,7 +385,7 @@ public static unsafe partial class Program
                         pip.WaitCursorLeave = false;
                 }
 
-                if (!pip.WaitCursorLeave)
+                if (!pip.WaitCursorLeave || protect)
                 {
                     var stepCfg = dodgeCfg;
                     if (pip.CustomPos && stepCfg.AutoReturn)
@@ -355,14 +401,17 @@ public static unsafe partial class Program
 
                     var stepRes = DodgeSolver.Step(
                         pip.DodgeState,
-                        new DodgeInput(nowMs, cursor, winSize, mon.Area, winRect),
+                        new DodgeInput(nowMs, cursor, winSize, mon.Area, winRect,
+                            PixelZones(stepCfg, mon.Area), OtherPips(tracked, pip, monitor), pip.CustomPos,
+                            AvoidOnly: !passThrough || pip.WaitCursorLeave),
                         stepCfg);
                     pip.DodgeState = stepRes.State;
 
                     if (stepRes.Action.Type == "move" && stepRes.Action.Corner is string targetCorner)
                     {
                         pip.CustomPos = false;
-                        var targetRect = DodgeSolver.CornerRect(targetCorner, winSize, mon.Area, dodgeCfg.EdgeInsetPx);
+                        var targetRect = stepRes.Action.TargetRect ??
+                            DodgeSolver.CornerRect(targetCorner, winSize, mon.Area, dodgeCfg.EdgeInsetPx);
                         winRect = targetRect;
                         _ghostStyle.MoveLogicalWindow(pip.Hwnd, targetRect.L, targetRect.T);
                     }
@@ -392,7 +441,7 @@ public static unsafe partial class Program
 
             _ghostStyle.Apply(pip.Hwnd, effectiveOpacity, effectiveClickThrough, hideHeader: true, allowZeroAlpha: allowZeroAlpha);
 
-            if (string.Equals(pip.Kind, "native", StringComparison.Ordinal))
+            if (!ProfileHidden && string.Equals(pip.Kind, "native", StringComparison.Ordinal))
             {
                 if (!string.IsNullOrWhiteSpace(pip.SubtitleText) && pip.Subtitle is null)
                     pip.Subtitle = new SubtitleOverlay();

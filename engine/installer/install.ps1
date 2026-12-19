@@ -47,8 +47,11 @@ if ([string]::IsNullOrWhiteSpace($ExePath)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($ExePath) -or -not (Test-Path -LiteralPath $ExePath)) {
-    Write-Error ("GhostPiP.Engine.exe not found next to the installer. If your antivirus quarantined it, " +
-        "restore it from quarantine (it is a false positive for unsigned builds) and run install.bat again.")
+    Write-Error ("GhostPiP.Engine.exe not found. Check that the archive was fully extracted and review any security alerts. " +
+        "Verify the download came from https://github.com/CR7-siuuu/GhostPIP/releases and compare the SHA-256 of " +
+        "GhostPiP.Engine.exe with SHA256SUMS.txt for that release. Unsigned builds may trigger a warning. " +
+        "If it persists, ask your security vendor to analyze the file or use the browser's built-in PiP without the engine. " +
+        "Run install.bat again only if the hash matches and your security software allows the file.")
 }
 
 Stop-GhostPiPEngine

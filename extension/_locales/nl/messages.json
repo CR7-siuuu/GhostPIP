@@ -45,7 +45,8 @@
     "message": "Dekking $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Je kunt ook boven de video scrollen · tijdens doorklikken $HOLD$ + scrollen",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Houd ook tijdens doorklikken $HOLD$ ingedrukt om te verplaatsen, het formaat te wijzigen of de dekking met het scrollwiel aan te passen.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Sneltoetsconflict: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Verbinding opnieuw controleren"
   },
   "guideEngineNote": {
-    "message": "De engine wordt geïnstalleerd in <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, draait alleen als Chrome de volledige modus open heeft en stopt als je GhostPiP uitschakelt. Voer <code>uninstall.bat</code> uit om de engine te verwijderen."
+    "message": "De engine wordt geïnstalleerd in <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. De muishook en timer werken alleen als PiP actief is. Als je GhostPiP in de extensie uitschakelt, sluit de engine af. Voer <code>uninstall.bat</code> uit om de engine te verwijderen."
   },
   "guideAvTitle": {
-    "message": "Als je antivirus de engine blokkeert"
+    "message": "Bij een beveiligingswaarschuwing"
   },
   "guideAvBody": {
-    "message": "De engine toont een transparant venster boven andere vensters en stuurt muisinvoer door, waardoor sommige antivirusprogramma's (bijv. Avast <code>Win64:Evo-gen</code>) niet-ondertekende builds per vergissing kunnen markeren. De engine gebruikt nooit het netwerk en verzamelt geen bestanden."
+    "message": "De engine legt een transparante laag over andere vensters en geeft muisinvoer door. Hij werkt offline, maakt geen netwerkverbinding en verzamelt geen bestanden. SmartScreen of je antivirusprogramma kan waarschuwen voor niet-ondertekende versies."
   },
   "guideAv1": {
-    "message": "Zet <code>GhostPiP.Engine.exe</code> terug uit de quarantaine van je antivirus."
+    "message": "Controleer of de download afkomstig is van de officiële GitHub-release. Vergelijk de SHA-256-hash van <code>GhostPiP.Engine.exe</code> met de waarde in <code>SHA256SUMS.txt</code> van die versie."
   },
   "guideAv2": {
-    "message": "Voeg de map <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> toe aan de uitzonderingen van je antivirus."
+    "message": "Blijft de waarschuwing verschijnen? Vraag de leverancier van je beveiligingssoftware om het bestand te analyseren of gebruik de ingebouwde PiP-functie van je browser zonder de engine te installeren."
   },
   "guideAv3": {
-    "message": "Voer <code>install.bat</code> opnieuw uit."
+    "message": "Voer <code>install.bat</code> pas opnieuw uit als de hash overeenkomt en je beveiligingssoftware het bestand toestaat."
   },
   "guideControlsTitle": {
     "message": "Bediening"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volume $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Sluiten"
+  },
+  "quickPresets": {
+    "message": "Snelle voorinstellingen"
+  },
+  "presetGaming": {
+    "message": "Gamen"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Werk"
+  },
+  "presetStream": {
+    "message": "Stream"
+  },
+  "presetLecture": {
+    "message": "Les"
+  },
+  "presetHide": {
+    "message": "Tijdelijk verbergen"
+  },
+  "profilesTitle": {
+    "message": "App-profielen"
+  },
+  "profilesEnabled": {
+    "message": "Profielen automatisch toepassen"
+  },
+  "profilesHint": {
+    "message": "Als de engine is verbonden, past PiP zich aan de actieve app aan. Alleen regels die je zelf toevoegt worden opgeslagen."
+  },
+  "profileProcessLabel": {
+    "message": "Naam van het uitvoerbare bestand"
+  },
+  "profilePlaceholder": {
+    "message": "Bijv. League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Recente app"
+  },
+  "profileAdd": {
+    "message": "Toevoegen"
+  },
+  "profileFps": {
+    "message": "FPS (Omgekeerde transparantie)"
+  },
+  "profileWork": {
+    "message": "Programmeren en werken"
+  },
+  "profileStream": {
+    "message": "Streamen en chatten"
+  },
+  "profileInvalid": {
+    "message": "Voer de naam van het uitvoerbare bestand in (maximaal 120 tekens)."
+  },
+  "profileDuplicate": {
+    "message": "Er is al een regel voor deze app."
+  },
+  "profileUnavailable": {
+    "message": "Geen recente app gevonden. Je kunt de bestandsnaam handmatig invoeren."
+  },
+  "itemRemove": {
+    "message": "$NAME$ verwijderen",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Beschermde HUD-zones"
+  },
+  "zonesHint": {
+    "message": "Sleep om een zone te tekenen. Klik erop om de zone te verwijderen. In de stand ‘Naar andere hoek verplaatsen’ vermijdt de engine deze zones."
+  },
+  "zoneProtected": {
+    "message": "Beschermde zone"
+  },
+  "zoneLeft": {
+    "message": "Minikaart linksonder"
+  },
+  "zoneRight": {
+    "message": "Minikaart rechtsonder"
+  },
+  "zoneBar": {
+    "message": "Vaardighedenbalk onderaan"
+  },
+  "zoneClear": {
+    "message": "Alles wissen"
+  },
+  "zoneFull": {
+    "message": "Je kunt maximaal 8 zones beschermen."
+  },
+  "zoneDuplicate": {
+    "message": "Deze zone is al beschermd."
+  },
+  "zoneName": {
+    "message": "Zone $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Teken een zone die minstens 2% breed en 2% hoog is."
+  },
+  "warnForbidden": {
+    "message": "Toegang tot de engine geweigerd. De extensie-ID komt niet overeen met de geregistreerde ID. Installeer de engine opnieuw voor deze extensie."
+  },
+  "diagTitle": {
+    "message": "Diagnose van engine en PiP"
+  },
+  "diagEngine": {
+    "message": "Engine"
+  },
+  "diagProtocol": {
+    "message": "Protocol"
+  },
+  "diagBindings": {
+    "message": "Gekoppelde PiP-vensters"
+  },
+  "diagHotkeys": {
+    "message": "Algemene sneltoetsen"
+  },
+  "diagProfile": {
+    "message": "Actief profiel"
+  },
+  "diagReconnect": {
+    "message": "Opnieuw verbinden"
+  },
+  "diagRebind": {
+    "message": "Vensters opnieuw zoeken"
+  },
+  "diagCopy": {
+    "message": "Diagnose kopiëren"
+  },
+  "diagPrivacy": {
+    "message": "De kopie bevat geen appnamen, URL’s, ondertitels of chatberichten."
+  },
+  "diagUnknown": {
+    "message": "Niet beschikbaar"
+  },
+  "diagDenied": {
+    "message": "Toegang geweigerd"
+  },
+  "diagOffline": {
+    "message": "Niet verbonden"
+  },
+  "diagMismatch": {
+    "message": "Versies verschillen"
+  },
+  "diagOk": {
+    "message": "In orde"
+  },
+  "diagNone": {
+    "message": "Geen"
+  },
+  "diagConnecting": {
+    "message": "Opnieuw verbinden…"
+  },
+  "diagRetryCount": {
+    "message": "PiP-vensters zoeken (aantal: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Diagnose gekopieerd."
+  },
+  "diagCopyFailed": {
+    "message": "Kopiëren mislukt. Controleer de toegang tot het klembord."
   }
 }

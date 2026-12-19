@@ -45,7 +45,8 @@
     "message": "Непрозрачность $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "Можно также прокручивать колесо над видео · при сквозном клике используйте $HOLD$ + колесо",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Даже при сквозном клике удерживайте $HOLD$, чтобы перемещать окно, менять размер или регулировать непрозрачность колесом мыши.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Конфликт горячих клавиш: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Проверить подключение снова"
   },
   "guideEngineNote": {
-    "message": "Движок устанавливается в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, работает только пока в Chrome открыт полный режим, и завершается при отключении GhostPiP. Чтобы удалить его, запустите <code>uninstall.bat</code>."
+    "message": "Движок устанавливается в <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. Перехват событий мыши и таймер работают только при активном PiP. Если выключить GhostPiP в расширении, движок завершит работу. Для удаления запустите <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Если антивирус блокирует движок"
+    "message": "Если появилось предупреждение системы безопасности"
   },
   "guideAvBody": {
-    "message": "Движок показывает прозрачное окно поверх других окон и передаёт ввод мыши, поэтому некоторые антивирусы (например, Avast <code>Win64:Evo-gen</code>) могут ошибочно помечать неподписанные сборки. Он никогда не использует сеть и не собирает файлы."
+    "message": "Движок накладывает прозрачный слой поверх других окон и передаёт события мыши. Он работает локально, не подключается к сети и не собирает файлы. SmartScreen или антивирус могут предупредить о версии без цифровой подписи."
   },
   "guideAv1": {
-    "message": "Восстановите <code>GhostPiP.Engine.exe</code> из карантина антивируса."
+    "message": "Убедитесь, что скачали официальный релиз с GitHub. Сравните хеш SHA-256 файла <code>GhostPiP.Engine.exe</code> со значением в <code>SHA256SUMS.txt</code> из того же релиза."
   },
   "guideAv2": {
-    "message": "Добавьте папку <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> в исключения антивируса."
+    "message": "Если предупреждение не исчезает, попросите разработчика защитного ПО проверить файл или используйте встроенный режим PiP браузера без установки движка."
   },
   "guideAv3": {
-    "message": "Снова запустите <code>install.bat</code>."
+    "message": "Повторно запускайте <code>install.bat</code> только при совпадении хешей и если защитное ПО разрешает запуск файла."
   },
   "guideControlsTitle": {
     "message": "Управление"
@@ -338,7 +342,8 @@
     "message": "$SEC$ с",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Громкость $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Закрыть"
+  },
+  "quickPresets": {
+    "message": "Быстрые настройки"
+  },
+  "presetGaming": {
+    "message": "Игры"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Работа"
+  },
+  "presetStream": {
+    "message": "Эфир"
+  },
+  "presetLecture": {
+    "message": "Лекция"
+  },
+  "presetHide": {
+    "message": "Временно скрыть"
+  },
+  "profilesTitle": {
+    "message": "Профили приложений"
+  },
+  "profilesEnabled": {
+    "message": "Применять профили автоматически"
+  },
+  "profilesHint": {
+    "message": "При подключённом движке настройки PiP зависят от активного приложения. Сохраняются только добавленные вами правила."
+  },
+  "profileProcessLabel": {
+    "message": "Имя исполняемого файла"
+  },
+  "profilePlaceholder": {
+    "message": "Например, League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "Последнее приложение"
+  },
+  "profileAdd": {
+    "message": "Добавить"
+  },
+  "profileFps": {
+    "message": "FPS (Обратная прозрачность)"
+  },
+  "profileWork": {
+    "message": "Программирование и работа"
+  },
+  "profileStream": {
+    "message": "Трансляция и чат"
+  },
+  "profileInvalid": {
+    "message": "Введите имя исполняемого файла (до 120 символов)."
+  },
+  "profileDuplicate": {
+    "message": "Для этого приложения уже есть правило."
+  },
+  "profileUnavailable": {
+    "message": "Недавнее приложение не найдено. Можно ввести имя исполняемого файла вручную."
+  },
+  "itemRemove": {
+    "message": "Удалить $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Защищённые области HUD"
+  },
+  "zonesHint": {
+    "message": "Выделите область мышью. Чтобы удалить её, щёлкните по ней. В режиме «Перемещение в другой угол» движок избегает этих областей."
+  },
+  "zoneProtected": {
+    "message": "Защищённая область"
+  },
+  "zoneLeft": {
+    "message": "Мини-карта внизу слева"
+  },
+  "zoneRight": {
+    "message": "Мини-карта внизу справа"
+  },
+  "zoneBar": {
+    "message": "Панель навыков внизу"
+  },
+  "zoneClear": {
+    "message": "Очистить всё"
+  },
+  "zoneFull": {
+    "message": "Можно защитить до 8 областей."
+  },
+  "zoneDuplicate": {
+    "message": "Эта область уже защищена."
+  },
+  "zoneName": {
+    "message": "Область $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Ширина и высота выделенной области должны составлять не менее 2 % каждая."
+  },
+  "warnForbidden": {
+    "message": "Доступ к движку запрещён. Идентификатор расширения не совпадает с зарегистрированным в движке. Переустановите движок для этого расширения."
+  },
+  "diagTitle": {
+    "message": "Диагностика движка и PiP"
+  },
+  "diagEngine": {
+    "message": "Движок"
+  },
+  "diagProtocol": {
+    "message": "Протокол"
+  },
+  "diagBindings": {
+    "message": "Привязанные окна PiP"
+  },
+  "diagHotkeys": {
+    "message": "Глобальные сочетания клавиш"
+  },
+  "diagProfile": {
+    "message": "Активный профиль"
+  },
+  "diagReconnect": {
+    "message": "Подключиться заново"
+  },
+  "diagRebind": {
+    "message": "Снова найти окна"
+  },
+  "diagCopy": {
+    "message": "Копировать данные диагностики"
+  },
+  "diagPrivacy": {
+    "message": "В копию не включаются названия приложений, URL, субтитры и сообщения чата."
+  },
+  "diagUnknown": {
+    "message": "Недоступно"
+  },
+  "diagDenied": {
+    "message": "Доступ запрещён"
+  },
+  "diagOffline": {
+    "message": "Нет подключения"
+  },
+  "diagMismatch": {
+    "message": "Версии не совпадают"
+  },
+  "diagOk": {
+    "message": "В норме"
+  },
+  "diagNone": {
+    "message": "Нет"
+  },
+  "diagConnecting": {
+    "message": "Повторное подключение…"
+  },
+  "diagRetryCount": {
+    "message": "Идёт поиск окон PiP (всего: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "Данные диагностики скопированы."
+  },
+  "diagCopyFailed": {
+    "message": "Не удалось скопировать. Проверьте доступ к буферу обмена."
   }
 }

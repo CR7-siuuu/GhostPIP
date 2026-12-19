@@ -45,7 +45,8 @@
     "message": "투명도 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "영상 위 휠로도 조절 · 클릭 통과 중엔 $HOLD$ + 휠",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "클릭 통과 중에도 $HOLD$를 누르고 있으면 창 이동·크기 조절·휠 투명도 조절이 됩니다.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "단축키 충돌: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "연결 다시 확인"
   },
   "guideEngineNote": {
-    "message": "엔진은 <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>에 설치되며 크롬이 전체 모드를 열 때만 실행되고, 확장에서 GhostPiP를 끄면 함께 종료됩니다. 제거는 <code>uninstall.bat</code>."
+    "message": "엔진은 <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>에 설치됩니다. PiP가 활성 상태일 때만 마우스 훅과 타이머가 작동하며, 확장에서 GhostPiP를 끄면 엔진이 종료됩니다. 제거하려면 <code>uninstall.bat</code>을 실행하세요."
   },
   "guideAvTitle": {
-    "message": "백신이 엔진을 막을 때"
+    "message": "보안 경고가 표시될 때"
   },
   "guideAvBody": {
-    "message": "엔진은 다른 창 위에 투명 창을 띄우고 마우스 입력을 전달하는 프로그램이라, 코드 서명이 없는 빌드는 일부 백신(예: Avast <code>Win64:Evo-gen</code>)이 오탐할 수 있습니다. 네트워크 통신이나 파일 수집은 하지 않습니다."
+    "message": "엔진은 다른 창 위에 투명 오버레이를 표시하고 마우스 입력을 전달합니다. 오프라인으로 동작하며 네트워크에 접속하거나 파일을 수집하지 않습니다. 코드 서명이 없는 버전에서는 SmartScreen이나 백신이 경고를 표시할 수 있습니다."
   },
   "guideAv1": {
-    "message": "백신의 격리함(검역소)에서 <code>GhostPiP.Engine.exe</code>를 복원합니다."
+    "message": "공식 GitHub 릴리스에서 받은 파일인지 확인하세요. <code>GhostPiP.Engine.exe</code>의 SHA-256 해시를 같은 릴리스의 <code>SHA256SUMS.txt</code>에 적힌 값과 비교하세요."
   },
   "guideAv2": {
-    "message": "<code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> 폴더를 백신 예외에 추가합니다."
+    "message": "경고가 계속되면 보안 업체에 파일 분석을 요청하거나 엔진을 설치하지 않고 브라우저 기본 PiP를 사용하세요."
   },
   "guideAv3": {
-    "message": "<code>install.bat</code>을 다시 실행합니다."
+    "message": "해시가 일치하고 보안 프로그램이 파일을 허용한 경우에만 <code>install.bat</code>을 다시 실행하세요."
   },
   "guideControlsTitle": {
     "message": "조작법"
@@ -338,7 +342,8 @@
     "message": "$SEC$초",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "볼륨 $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "닫기"
+  },
+  "quickPresets": {
+    "message": "빠른 프리셋"
+  },
+  "presetGaming": {
+    "message": "게임"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "작업"
+  },
+  "presetStream": {
+    "message": "방송"
+  },
+  "presetLecture": {
+    "message": "강의"
+  },
+  "presetHide": {
+    "message": "임시 숨김"
+  },
+  "profilesTitle": {
+    "message": "앱별 자동 프로필"
+  },
+  "profilesEnabled": {
+    "message": "자동 프로필 사용"
+  },
+  "profilesHint": {
+    "message": "엔진 연결 시 사용 중인 앱에 맞춰 PiP가 바뀝니다. 직접 추가한 규칙만 저장합니다."
+  },
+  "profileProcessLabel": {
+    "message": "실행 파일 이름"
+  },
+  "profilePlaceholder": {
+    "message": "예) League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "최근 앱"
+  },
+  "profileAdd": {
+    "message": "추가"
+  },
+  "profileFps": {
+    "message": "FPS (Peek)"
+  },
+  "profileWork": {
+    "message": "코딩·작업"
+  },
+  "profileStream": {
+    "message": "방송·채팅"
+  },
+  "profileInvalid": {
+    "message": "실행 파일 이름을 120자 이내로 입력하세요."
+  },
+  "profileDuplicate": {
+    "message": "이미 규칙이 있는 앱입니다."
+  },
+  "profileUnavailable": {
+    "message": "최근 앱을 찾지 못했습니다. 실행 파일 이름을 직접 입력할 수 있습니다."
+  },
+  "itemRemove": {
+    "message": "$NAME$ 삭제",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "HUD 보호 영역"
+  },
+  "zonesHint": {
+    "message": "드래그해 영역을 만들고 클릭해 삭제하세요. 엔진은 자동 회피가 ‘코너 이동’일 때 이 영역을 피합니다."
+  },
+  "zoneProtected": {
+    "message": "보호 영역"
+  },
+  "zoneLeft": {
+    "message": "좌하단 미니맵"
+  },
+  "zoneRight": {
+    "message": "우하단 미니맵"
+  },
+  "zoneBar": {
+    "message": "하단 스킬바"
+  },
+  "zoneClear": {
+    "message": "전체 지우기"
+  },
+  "zoneFull": {
+    "message": "보호 영역은 최대 8개까지 지정할 수 있습니다."
+  },
+  "zoneDuplicate": {
+    "message": "이미 지정한 보호 영역입니다."
+  },
+  "zoneName": {
+    "message": "보호 영역 $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "너비와 높이가 각각 2% 이상이 되도록 그려 주세요."
+  },
+  "warnForbidden": {
+    "message": "엔진 접근이 거부되었습니다. 확장 프로그램 ID가 엔진에 등록된 ID와 다릅니다. 현재 확장 프로그램에 맞게 엔진을 다시 설치하세요."
+  },
+  "diagTitle": {
+    "message": "엔진 및 PiP 진단 센터"
+  },
+  "diagEngine": {
+    "message": "엔진"
+  },
+  "diagProtocol": {
+    "message": "프로토콜"
+  },
+  "diagBindings": {
+    "message": "PiP 창 연결"
+  },
+  "diagHotkeys": {
+    "message": "전역 단축키"
+  },
+  "diagProfile": {
+    "message": "활성 프로필"
+  },
+  "diagReconnect": {
+    "message": "다시 연결"
+  },
+  "diagRebind": {
+    "message": "창 다시 찾기"
+  },
+  "diagCopy": {
+    "message": "진단 정보 복사"
+  },
+  "diagPrivacy": {
+    "message": "복사본에 앱 이름, URL, 자막, 채팅 내용은 포함되지 않습니다."
+  },
+  "diagUnknown": {
+    "message": "확인 불가"
+  },
+  "diagDenied": {
+    "message": "접근 거부"
+  },
+  "diagOffline": {
+    "message": "연결 끊김"
+  },
+  "diagMismatch": {
+    "message": "버전 불일치"
+  },
+  "diagOk": {
+    "message": "정상"
+  },
+  "diagNone": {
+    "message": "없음"
+  },
+  "diagConnecting": {
+    "message": "다시 연결하는 중…"
+  },
+  "diagRetryCount": {
+    "message": "PiP 창 $COUNT$개를 다시 찾는 중입니다.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "진단 정보를 복사했습니다."
+  },
+  "diagCopyFailed": {
+    "message": "복사하지 못했습니다. 클립보드 접근 권한을 확인하세요."
   }
 }

@@ -2,6 +2,7 @@
 // Usage: node scripts/check-locales.mjs
 import fs from "node:fs";
 import path from "node:path";
+import { isDeepStrictEqual } from "node:util";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
 const EXT = path.join(ROOT, "extension");
@@ -44,9 +45,9 @@ for (const loc of STORE_LOCALES) {
     const en = master[key];
     if (tags(m) !== tags(en.message)) errors.push(`${loc}.${key}: HTML tags differ from en`);
     if (tokens(m) !== tokens(en.message)) errors.push(`${loc}.${key}: placeholders differ from en`);
-    const enPh = Object.keys(en.placeholders ?? {}).sort().join(",");
-    const ph = Object.keys(msgs[key].placeholders ?? {}).sort().join(",");
-    if (enPh !== ph) errors.push(`${loc}.${key}: placeholders object differs from en`);
+    if (!isDeepStrictEqual(msgs[key].placeholders, en.placeholders)) {
+      errors.push(`${loc}.${key}: placeholders object differs from en`);
+    }
   }
   for (const key of Object.keys(msgs)) if (!(key in master)) errors.push(`${loc}.${key}: not in en`);
   if (!/^GhostPiP\b/.test(msgs.extName.message)) errors.push(`${loc}.extName: must start with "GhostPiP"`);

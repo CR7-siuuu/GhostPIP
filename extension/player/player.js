@@ -265,6 +265,10 @@
   });
   document.body.append(...handles);
 
+  const chatSession = Protocol.createChatSession(send, () => {
+    if (alive && frame && !frame.isConnected) document.body.append(frame);
+  });
+
   function syncChat(enabled, resizeWin = false) {
     if (!chatUrl) return;
     const nextShown = Boolean(enabled);
@@ -281,11 +285,11 @@
         frame = document.createElement("iframe");
         frame.src = chatUrl;
       }
-      if (!frame.isConnected) document.body.append(frame);
       syncPipOpacity(false);
     } else if (frame) {
       frame.remove();
     }
+    chatSession.setVisible(nextShown);
     if (resizeWin && changed) {
       togglingUntil = performance.now() + 800;
       handleResizeChat(nextShown ? chatH : -prevActiveH);
@@ -426,11 +430,8 @@
       send(act.type === "MEDIA_ACTION" ? { ...act, sourceTabId } : act);
     },
     onVisibility: (visible) => {
-      if (receiverPort && Number.isFinite(sourceTabId)) {
-        try {
-          receiverPort.postMessage({ type: "RECEIVER_STATE", visible, sourceTabId });
-        } catch {}
-      }
+      reportReceiverState();
+      if (visible) requestFrame();
     },
   });
   window.addEventListener("keydown", (e) => controls?.handleKeydown?.(e));
@@ -465,13 +466,17 @@
       e.stopPropagation();
       if (!e.deltaY) return;
       const delta = e.deltaY < 0 ? WHEEL_OPACITY_STEP : -WHEEL_OPACITY_STEP;
-      const next = Math.round(Math.min(1, Math.max(0.1, settings.opacity + delta)) * 100) / 100;
-      if (next !== settings.opacity) {
-        settings = { ...settings, opacity: next };
-        lastSettingsJson = JSON.stringify(settings);
+      const base = savedSettings ?? settings;
+      const next = Math.round(Math.min(1, Math.max(0.1, base.opacity + delta)) * 100) / 100;
+      if (next !== base.opacity) {
+        savedSettings = { ...base, opacity: next };
+        if (!profilePreset) {
+          settings = savedSettings;
+          lastSettingsJson = JSON.stringify(settings);
+        }
         clearTimeout(opacityTimer);
         opacityTimer = setTimeout(() => {
-          send({ type: "PATCH_SETTINGS", patch: { opacity: settings.opacity } });
+          send({ type: "PATCH_SETTINGS", patch: { opacity: next } });
         }, 100);
       }
       syncPipOpacity(true);
@@ -487,27 +492,63 @@
   let pulling = false;
   let lastPullAt = 0;
   let pullTimer = null;
+  let reconnectTimer = null;
+  let reconnectAttempt = 0;
+  let rtcRetryTimer = null;
+
+  function reportReceiverState() {
+    if (!alive || !receiverPort) return;
+    try {
+      receiverPort.postMessage({ type: "RECEIVER_STATE", visible: !document.hidden, rtcReady, sourceTabId });
+    } catch {}
+  }
 
   function stopRtc() {
-    rtcReady = false;
-    if (rtcPeer) {
-      try {
-        rtcPeer.close();
-      } catch {}
-      rtcPeer = null;
+    const pc = rtcPeer;
+    rtcPeer = null; // Ignore close/ended callbacks from the previous negotiation.
+    try {
+      pc?.close();
+    } catch {}
+    if (rtcReady) {
+      rtcReady = false;
+      reportReceiverState();
     }
+    pulling = false;
+    clearTimeout(pullTimer);
+    clearTimeout(rtcRetryTimer);
     stageVideo.srcObject = null;
     stageVideo.hidden = true;
     stageCanvas.hidden = false;
+  }
+
+  function initRtc() {
+    if (!alive || !receiverPort || rtcReady) return;
+    clearTimeout(rtcRetryTimer);
+    try {
+      receiverPort.postMessage({ type: "RTC_INIT", sourceTabId });
+    } catch {}
+    // The sender may still be reconnecting or waiting for its first video track.
+    rtcRetryTimer = setTimeout(initRtc, 5000);
   }
 
   async function handleRtcOffer(sdp) {
     if (rtcPeer) controls?.cancelInteraction();
     stopRtc();
     if (!alive || !receiverPort) return;
+    let pc;
     try {
-      const pc = new RTCPeerConnection();
+      pc = new RTCPeerConnection();
       rtcPeer = pc;
+      const recover = () => {
+        if (!alive || rtcPeer !== pc) return;
+        stopRtc();
+        requestFrame();
+        initRtc();
+      };
+      const failed = (state) => ["failed", "disconnected", "closed"].includes(state);
+      pc.onconnectionstatechange = () => { if (failed(pc.connectionState)) recover(); };
+      pc.oniceconnectionstatechange = () => { if (failed(pc.iceConnectionState)) recover(); };
+      rtcRetryTimer = setTimeout(recover, 8000);
       pc.onicecandidate = (e) => {
         if (e.candidate && receiverPort && rtcPeer === pc) {
           try {
@@ -516,6 +557,8 @@
         }
       };
       pc.ontrack = (e) => {
+        if (!alive || rtcPeer !== pc) return;
+        e.track.addEventListener("ended", recover, { once: true });
         stageVideo.srcObject = e.streams[0] ?? new MediaStream([e.track]);
         stageVideo.play().catch(() => {});
       };
@@ -526,23 +569,29 @@
       if (rtcPeer === pc && receiverPort) {
         receiverPort.postMessage({ type: "RTC_ANSWER", sdp: boosted, sourceTabId });
       }
-    } catch {}
+    } catch {
+      if (!alive || (pc && rtcPeer !== pc)) return;
+      stopRtc();
+      requestFrame();
+      rtcRetryTimer = setTimeout(initRtc, 1000);
+    }
   }
 
   const promoteRtcVideo = () => {
-    if (stageVideo.videoWidth > 0 && stageVideo.readyState >= 2) {
+    if (alive && rtcPeer && stageVideo.srcObject && stageVideo.videoWidth > 0 && stageVideo.readyState >= 2) {
+      clearTimeout(rtcRetryTimer);
+      clearTimeout(pullTimer);
+      pulling = false;
       rtcReady = true;
       stageVideo.hidden = false;
       stageCanvas.hidden = true;
+      reportReceiverState();
     }
   };
-  stageVideo.addEventListener("loadeddata", promoteRtcVideo);
   stageVideo.addEventListener("playing", promoteRtcVideo);
 
   function requestFrame() {
-    if (!alive || rtcReady) return;
-    if (!receiverPort) connectReceiver();
-    if (!receiverPort) return;
+    if (!alive || rtcReady || document.hidden || !receiverPort) return;
     const now = performance.now();
     if (pulling && now - lastPullAt < 220) return;
     pulling = true;
@@ -556,13 +605,11 @@
   }
 
   async function handleFrame(msg) {
-    if (msg && typeof msg.hasAd === "boolean") {
-      pipSkipAd.hidden = !msg.hasAd;
-    }
     if (!alive || !msg?.dataUrl || rtcReady) {
       pulling = false;
       return;
     }
+    if (typeof msg.hasAd === "boolean") pipSkipAd.hidden = !msg.hasAd;
     try {
       const comma = msg.dataUrl.indexOf(",");
       const b64 = comma >= 0 ? msg.dataUrl.slice(comma + 1) : msg.dataUrl;
@@ -591,6 +638,14 @@
     }
   }
 
+  function scheduleReceiverReconnect() {
+    if (!alive || reconnectTimer !== null) return;
+    reconnectTimer = setTimeout(() => {
+      reconnectTimer = null;
+      connectReceiver();
+    }, Math.min(2000, 100 * 2 ** reconnectAttempt++));
+  }
+
   function connectReceiver() {
     if (!alive || receiverPort || !Number.isFinite(sourceTabId)) return;
     try {
@@ -598,12 +653,14 @@
       const port = chrome.runtime.connect({ name: portName });
       receiverPort = port;
       port.onMessage.addListener((msg) => {
-        if (!msg) return;
+        if (!msg || !alive || receiverPort !== port) return;
+        reconnectAttempt = 0;
         if (msg.type === "FRAME") {
           handleFrame(msg);
         } else if (msg.type === "SUBTITLE") {
           setSubtitle(msg.text);
         } else if (msg.type === "MEDIA_STATE" && msg.state) {
+          if (typeof msg.state.hasAd === "boolean") pipSkipAd.hidden = !msg.state.hasAd;
           controls?.update?.(msg.state);
         } else if (msg.type === "MEDIA_HUD") {
           showHudToast(msg.text);
@@ -617,18 +674,26 @@
         void chrome.runtime.lastError;
         if (receiverPort === port) {
           receiverPort = null;
-          pulling = false;
+          stopRtc();
+          scheduleReceiverReconnect();
         }
       });
-      port.postMessage({ type: "RECEIVER_STATE", visible: !document.hidden, sourceTabId });
-      port.postMessage({ type: "RTC_INIT", sourceTabId });
-    } catch {}
+      reportReceiverState();
+      requestFrame();
+      initRtc();
+    } catch {
+      receiverPort = null;
+      scheduleReceiverReconnect();
+    }
   }
 
   let lastShowChatSetting = true;
   let lastSettingsJson = "";
+  let savedSettings;
+  let profilePreset = null;
   function applySettingsState(raw) {
-    const merged = Settings.merge(raw);
+    savedSettings = Settings.merge(raw);
+    const merged = profilePreset ? Settings.applyPreset(savedSettings, profilePreset) : savedSettings;
     const json = JSON.stringify(merged);
     if (json === lastSettingsJson) return;
     lastSettingsJson = json;
@@ -652,6 +717,11 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     if (!msg) return false;
+    if (msg.type === "PROFILE_PRESET_CHANGED") {
+      profilePreset = msg.preset;
+      if (savedSettings) applySettingsState(savedSettings);
+      return false;
+    }
     if (msg.type === "PIP_HOVER") {
       hover.setEngineHovered(msg.hovered);
       sendResponse({ ok: true });
@@ -731,20 +801,23 @@
       } catch {}
 
       connectReceiver();
-      requestFrame();
       controls?.flashIntro?.();
 
       setTimeout(() => {
         if (!alive) return;
         const r0 = readRect();
         lastKnownPos = { x: r0.x, y: r0.y };
-        send({
+        chatSession.open({
           type: "PIP_OPENED",
           kind: "popup",
           sourceTabId,
           rect: r0,
           dpr: window.devicePixelRatio || 1,
         }).then((res) => {
+          if (res?.profilePreset) {
+            profilePreset = res.profilePreset;
+            applySettingsState(savedSettings);
+          }
           if (typeof res?.peekActive === "boolean") {
             enginePeekActive = res.peekActive;
           }
@@ -756,7 +829,7 @@
 
         for (const delay of [400, 900]) {
           setTimeout(() => {
-            if (alive && !window.closed) send({ type: "PIP_RECT_UPDATED", rect: readRect() });
+            if (alive && !window.closed) send({ type: "PIP_RECT_UPDATED", rect: readRect(), dpr: window.devicePixelRatio });
           }, delay);
         }
 
@@ -764,7 +837,7 @@
           if (!alive || window.closed) return;
           if (!rtcReady) requestFrame();
           const cur = readRect();
-          send({ type: "PIP_RECT_UPDATED", rect: cur });
+          send({ type: "PIP_RECT_UPDATED", rect: cur, dpr: window.devicePixelRatio });
           if (
             !engineConnected &&
             performance.now() - openedAt >= 1200 &&
@@ -783,6 +856,7 @@
     alive = false;
     controls?.destroy?.();
     clearInterval(rectSyncTimer);
+    clearTimeout(reconnectTimer);
     stopRtc();
     if (receiverPort) {
       try {

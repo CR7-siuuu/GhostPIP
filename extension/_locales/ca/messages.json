@@ -45,7 +45,8 @@
     "message": "Opacitat $PCT$ %",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "70"
       }
     }
   },
@@ -92,7 +93,8 @@
     "message": "També pots desplaçar sobre el vídeo · amb el clic a través, fes servir $HOLD$ + roda",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -169,7 +171,8 @@
     "message": "Fins i tot amb el clic a través, mantén premut $HOLD$ per moure, canviar la mida o ajustar l'opacitat amb la roda del ratolí.",
     "placeholders": {
       "hold": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Ctrl+Alt"
       }
     }
   },
@@ -192,7 +195,8 @@
     "message": "Conflicte de dreceres: $KEYS$",
     "placeholders": {
       "keys": {
-        "content": "$1"
+        "content": "$1",
+        "example": "Alt+G"
       }
     }
   },
@@ -242,22 +246,22 @@
     "message": "Torna a comprovar la connexió"
   },
   "guideEngineNote": {
-    "message": "El motor s'instal·la a <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>, només s'executa mentre Chrome té obert el mode complet i es tanca quan desactives GhostPiP. Per eliminar-lo, executa <code>uninstall.bat</code>."
+    "message": "El motor s’instal·la a <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code>. La captura d’esdeveniments del ratolí i el temporitzador només funcionen quan el PiP està actiu. Si desactives GhostPiP a l’extensió, el motor es tanca. Per desinstal·lar-lo, executa <code>uninstall.bat</code>."
   },
   "guideAvTitle": {
-    "message": "Si l'antivirus bloqueja el motor"
+    "message": "Si apareix un avís de seguretat"
   },
   "guideAvBody": {
-    "message": "El motor mostra una finestra transparent sobre altres finestres i reenvia l'entrada del ratolí, de manera que alguns antivirus (p. ex., Avast <code>Win64:Evo-gen</code>) poden marcar per error les compilacions sense signar. Mai no fa servir la xarxa ni recull fitxers."
+    "message": "El motor superposa una capa transparent a altres finestres i reenvia les accions del ratolí. Funciona sense connexió, no accedeix a la xarxa ni recull fitxers. L’SmartScreen o l’antivirus poden mostrar avisos per a les versions sense signatura digital."
   },
   "guideAv1": {
-    "message": "Restaura <code>GhostPiP.Engine.exe</code> de la quarantena de l'antivirus."
+    "message": "Comprova que la baixada prové de la versió oficial publicada a GitHub. Compara el resum SHA-256 de <code>GhostPiP.Engine.exe</code> amb el valor que figura a <code>SHA256SUMS.txt</code> de la mateixa versió."
   },
   "guideAv2": {
-    "message": "Afegeix la carpeta <code>%LOCALAPPDATA%\\Programs\\GhostPiP</code> a les exclusions de l'antivirus."
+    "message": "Si l’avís persisteix, demana al proveïdor del programari de seguretat que analitzi el fitxer o fes servir el PiP del navegador sense instal·lar el motor."
   },
   "guideAv3": {
-    "message": "Torna a executar <code>install.bat</code>."
+    "message": "Torna a executar <code>install.bat</code> només si els valors coincideixen i el programari de seguretat permet executar el fitxer."
   },
   "guideControlsTitle": {
     "message": "Controls"
@@ -338,7 +342,8 @@
     "message": "$SEC$ s",
     "placeholders": {
       "sec": {
-        "content": "$1"
+        "content": "$1",
+        "example": "5"
       }
     }
   },
@@ -370,7 +375,8 @@
     "message": "Volum $PCT$%",
     "placeholders": {
       "pct": {
-        "content": "$1"
+        "content": "$1",
+        "example": "80"
       }
     }
   },
@@ -394,5 +400,179 @@
   },
   "reviewPromptDismiss": {
     "message": "Tanca"
+  },
+  "quickPresets": {
+    "message": "Preajustos ràpids"
+  },
+  "presetGaming": {
+    "message": "Jocs"
+  },
+  "presetFps": {
+    "message": "FPS"
+  },
+  "presetWork": {
+    "message": "Feina"
+  },
+  "presetStream": {
+    "message": "Directe"
+  },
+  "presetLecture": {
+    "message": "Classe"
+  },
+  "presetHide": {
+    "message": "Amaga temporalment"
+  },
+  "profilesTitle": {
+    "message": "Perfils per aplicació"
+  },
+  "profilesEnabled": {
+    "message": "Aplica els perfils automàticament"
+  },
+  "profilesHint": {
+    "message": "Quan el motor està connectat, el PiP s’adapta a l’aplicació activa. Només es desen les regles que hi afegeixes."
+  },
+  "profileProcessLabel": {
+    "message": "Nom del fitxer executable"
+  },
+  "profilePlaceholder": {
+    "message": "P. ex., League of Legends.exe"
+  },
+  "profileRecent": {
+    "message": "App recent"
+  },
+  "profileAdd": {
+    "message": "Afegeix"
+  },
+  "profileFps": {
+    "message": "FPS (Transparència inversa)"
+  },
+  "profileWork": {
+    "message": "Programació i feina"
+  },
+  "profileStream": {
+    "message": "Emissions i xat"
+  },
+  "profileInvalid": {
+    "message": "Escriu el nom de l’executable (màxim 120 caràcters)."
+  },
+  "profileDuplicate": {
+    "message": "Aquesta aplicació ja té una regla."
+  },
+  "profileUnavailable": {
+    "message": "No s’ha trobat cap aplicació recent. Pots escriure el nom de l’executable manualment."
+  },
+  "itemRemove": {
+    "message": "Suprimeix $NAME$",
+    "placeholders": {
+      "name": {
+        "content": "$1"
+      }
+    }
+  },
+  "zonesTitle": {
+    "message": "Zones protegides del HUD"
+  },
+  "zonesHint": {
+    "message": "Arrossega el ratolí per dibuixar una zona. Fes-hi clic per suprimir-la. En el mode «Mou a una altra cantonada», el motor evita aquestes zones."
+  },
+  "zoneProtected": {
+    "message": "Zona protegida"
+  },
+  "zoneLeft": {
+    "message": "Minimapa inferior esquerre"
+  },
+  "zoneRight": {
+    "message": "Minimapa inferior dret"
+  },
+  "zoneBar": {
+    "message": "Barra d’habilitats inferior"
+  },
+  "zoneClear": {
+    "message": "Esborra-ho tot"
+  },
+  "zoneFull": {
+    "message": "Pots protegir fins a 8 zones."
+  },
+  "zoneDuplicate": {
+    "message": "Aquesta zona ja està protegida."
+  },
+  "zoneName": {
+    "message": "Zona $NUMBER$",
+    "placeholders": {
+      "number": {
+        "content": "$1"
+      }
+    }
+  },
+  "zoneTooSmall": {
+    "message": "Dibuixa una zona amb un mínim del 2 % d’amplada i del 2 % d’alçada."
+  },
+  "warnForbidden": {
+    "message": "S’ha denegat l’accés al motor. L’ID de l’extensió no coincideix amb el que hi ha registrat al motor. Torna a instal·lar el motor per a aquesta extensió."
+  },
+  "diagTitle": {
+    "message": "Diagnòstic del motor i del PiP"
+  },
+  "diagEngine": {
+    "message": "Motor"
+  },
+  "diagProtocol": {
+    "message": "Protocol"
+  },
+  "diagBindings": {
+    "message": "Finestres PiP vinculades"
+  },
+  "diagHotkeys": {
+    "message": "Dreceres globals"
+  },
+  "diagProfile": {
+    "message": "Perfil actiu"
+  },
+  "diagReconnect": {
+    "message": "Torna a connectar"
+  },
+  "diagRebind": {
+    "message": "Torna a cercar finestres"
+  },
+  "diagCopy": {
+    "message": "Copia el diagnòstic"
+  },
+  "diagPrivacy": {
+    "message": "La còpia no inclou noms d’aplicacions, URL, subtítols ni missatges del xat."
+  },
+  "diagUnknown": {
+    "message": "No disponible"
+  },
+  "diagDenied": {
+    "message": "Accés denegat"
+  },
+  "diagOffline": {
+    "message": "Desconnectat"
+  },
+  "diagMismatch": {
+    "message": "Versions diferents"
+  },
+  "diagOk": {
+    "message": "Correcte"
+  },
+  "diagNone": {
+    "message": "Cap"
+  },
+  "diagConnecting": {
+    "message": "S’està tornant a connectar…"
+  },
+  "diagRetryCount": {
+    "message": "S’estan cercant finestres PiP (total: $COUNT$).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "diagCopied": {
+    "message": "S’ha copiat el diagnòstic."
+  },
+  "diagCopyFailed": {
+    "message": "No s’ha pogut copiar. Comprova l’accés al porta-retalls."
   }
 }
