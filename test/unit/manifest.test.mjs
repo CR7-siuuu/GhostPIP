@@ -53,7 +53,8 @@ test("every site's own hosts cover the URLs its pattern accepts", () => {
     youtubeShorts: ["https://www.youtube.com/shorts/a", "https://m.youtube.com/shorts/a"],
     instagram: ["https://www.instagram.com/reels/a/", "https://instagram.com/p/a/"],
     tiktok: ["https://www.tiktok.com/@a/video/1", "https://m.tiktok.com/"],
-    soop: ["https://play.sooplive.co.kr/x/1", "https://vod.sooplive.com/player/1"],
+    soop: ["https://play.sooplive.com/x", "https://play.sooplive.co.kr/x/1"],
+    soopVod: ["https://vod.sooplive.com/player/1", "https://vod.sooplive.co.kr/player/1"],
     primevideo: ["https://www.amazon.co.jp/gp/video/detail/x", "https://www.primevideo.com/detail/x"],
     max: ["https://play.max.com/video/x", "https://hbomax.com/x"],
     disneyplus: ["https://disneyplus.com/x", "https://www.disneyplus.com/x"],
@@ -73,8 +74,30 @@ test("chat framing is no longer a static, unscoped ruleset", () => {
   for (const r of P.chatFramingRules("x")) assert.ok(r.condition.initiatorDomains?.length, `rule ${r.id} lacks initiator scope`);
 });
 
-test("chat-frame content script only targets the framed chat pages", () => {
+const soopLiveHosts = ["https://play.sooplive.com/*", "https://play.sooplive.co.kr/*"];
+
+test("chat-frame loads at document start on chat paths and SOOP live hosts", () => {
   const chat = manifest.content_scripts[1];
   assert.deepEqual(chat.js, ["content/chat-frame.js"]);
-  for (const m of chat.matches) assert.ok(/(chzzk\.naver\.com|youtube\.com|twitch\.tv)\//.test(m), m);
+  assert.deepEqual(chat.css, ["content/chat-frame.css"]);
+  assert.equal(chat.all_frames, true);
+  assert.equal(chat.run_at, "document_start");
+  assert.deepEqual(chat.matches, [
+    "https://chzzk.naver.com/live/*/chat",
+    "https://www.youtube.com/live_chat*",
+    "https://www.twitch.tv/popout/*/chat*",
+    ...soopLiveHosts,
+  ]);
+});
+
+test("the SOOP opener bridge runs in MAIN only on live hosts at document start", () => {
+  assert.deepEqual(manifest.content_scripts[2], {
+    matches: soopLiveHosts,
+    js: ["content/soop-chat-bridge.js"],
+    all_frames: true,
+    run_at: "document_start",
+    world: "MAIN",
+  });
+  assert.deepEqual(cfg.sites.soop.hosts, soopLiveHosts);
+  assert.deepEqual(cfg.sites.soopVod.hosts, ["https://vod.sooplive.com/*", "https://vod.sooplive.co.kr/*"]);
 });

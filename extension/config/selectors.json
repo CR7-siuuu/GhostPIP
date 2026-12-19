@@ -40,11 +40,19 @@
       "chatPopoutUrl": null
     },
     "soop": {
-      "match": "^https://(play|vod)\\.sooplive\\.(com|co\\.kr)/",
+      "match": "^https://play\\.sooplive\\.(com|co\\.kr)/[^/?#]+",
       "hosts": [
         "https://play.sooplive.com/*",
+        "https://play.sooplive.co.kr/*"
+      ],
+      "video": "video.af_video",
+      "chatPopoutUrl": "{origin}/{channelId}/{broadNo}?vtype=chat",
+      "idFrom": { "pathIndex": 1 }
+    },
+    "soopVod": {
+      "match": "^https://vod\\.sooplive\\.(com|co\\.kr)/",
+      "hosts": [
         "https://vod.sooplive.com/*",
-        "https://play.sooplive.co.kr/*",
         "https://vod.sooplive.co.kr/*"
       ],
       "video": "video.af_video",

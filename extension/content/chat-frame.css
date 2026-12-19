@@ -4,3 +4,8 @@ html[data-ghostpip-embed] aside[class*="_is_popup_chat_"] > div:has(> [class*="_
 html[data-ghostpip-embed] aside[class*="_is_popup_chat_"] > div:has(> [class*="_ranking_close_"]) {
   display: none !important;
 }
+
+html[data-ghostpip-embed] body.popout_chat #chat_ad,
+html[data-ghostpip-embed] body.popout_chat #setbox_close {
+  display: none !important;
+}

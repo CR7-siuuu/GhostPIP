@@ -1000,7 +1000,7 @@
       nav,
       canSkipAd,
       triggerSkipAd,
-      getChatUrl: () => chatUrlFor(ctx.site),
+      getChatUrl: () => (ctx.siteId === "soop" ? null : chatUrlFor(ctx.site)),
       isLiveHint: () => detectIsLiveStream(ctx, chatUrl),
       allowSeek: () =>
         Protocol.canSeekOnSite(ctx.siteId, location.hostname, location.pathname, {
@@ -1390,17 +1390,23 @@
       return go("nativePip", video.requestPictureInPicture());
     }
     const chatUrl = chatUrlFor(ctx.site);
-    const showChat = Boolean(ctx.settings.showChat && chatUrl);
     const prefW = ctx.layout.pipWidth ?? DEFAULT_FLOAT_WIDTH;
     const maxHeight = videoRatio(video) > 1.1
       ? Math.min(MAX_FLOAT_HEIGHT, Math.max(420, Math.round((window.screen?.availHeight || 900) * 0.56)))
       : Math.max(prefW, MAX_FLOAT_HEIGHT);
     const size = floatSize(video, prefW, maxHeight);
-    const height = size.h + (showChat ? (ctx.layout.pipChatHeight ?? PIP_CHAT_HEIGHT) : 0);
     if (ctx.activeDocPipTabId != null && ctx.activeDocPipTabId !== ctx.myTabId) {
       for (const tr of stream.getTracks()) tr.stop();
-      return go("popupPip", { width: size.w, height, ratio: videoRatio(video), chatUrl, showChat });
+      // The extension's player page cannot bridge SOOP chat to the broadcast tab.
+      const popupChatUrl = ctx.siteId === "soop" ? null : chatUrl;
+      const popupShowChat = Boolean(ctx.settings.showChat && popupChatUrl);
+      const popupHeight = size.h + (popupShowChat ? (ctx.layout.pipChatHeight ?? PIP_CHAT_HEIGHT) : 0);
+      return go("popupPip", {
+        width: size.w, height: popupHeight, ratio: videoRatio(video), chatUrl: popupChatUrl, showChat: popupShowChat,
+      });
     }
+    const showChat = Boolean(ctx.settings.showChat && chatUrl);
+    const height = size.h + (showChat ? (ctx.layout.pipChatHeight ?? PIP_CHAT_HEIGHT) : 0);
     go("docPip", { stream, chatUrl, win: documentPictureInPicture.requestWindow({ width: size.w, height }) });
   }
 

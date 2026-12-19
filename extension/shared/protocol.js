@@ -11,12 +11,23 @@
   const RECONNECT_BASE_MS = 1000;
   const RECONNECT_MAX_MS = 60000;
 
-  const CHAT_FRAME_REGEX =
-    "^https://(chzzk\\.naver\\.com/live/[^/?#]+/chat|www\\.youtube\\.com/live_chat|www\\.twitch\\.tv/popout/[^/?#]+/chat)";
+  // Chrome's DNR rejects the combined regex (memoryLimitExceeded). Register the two
+  // groups separately and use their union for the JavaScript allowlist.
+  const CHAT_FRAME_PATTERNS = [
+    "chzzk\\.naver\\.com/live/[^/?#]+/chat|www\\.youtube\\.com/live_chat|www\\.twitch\\.tv/popout/[^/?#]+/chat",
+    "play\\.sooplive\\.(com|co\\.kr)/[^/?#]+(/\\d+)?\\?vtype=chat$",
+  ];
+  const CHAT_FRAME_REGEX = "^https://(" + CHAT_FRAME_PATTERNS.join("|") + ")";
   // Only chzzk's chat sends CSP, and its whole policy is frame-ancestors, so removing it loses nothing else.
   const CHAT_CSP_REGEX = "^https://chzzk\\.naver\\.com/live/[^/?#]+/chat";
-  const CHAT_HOST_DOMAINS = Object.freeze(["youtube.com", "chzzk.naver.com", "twitch.tv"]);
-  const CHAT_ORIGINS = Object.freeze(["https://chzzk.naver.com", "https://www.youtube.com", "https://www.twitch.tv"]);
+  const CHAT_HOST_DOMAINS = Object.freeze(["youtube.com", "chzzk.naver.com", "twitch.tv", "sooplive.com", "sooplive.co.kr"]);
+  const CHAT_ORIGINS = Object.freeze([
+    "https://chzzk.naver.com",
+    "https://www.youtube.com",
+    "https://www.twitch.tv",
+    "https://play.sooplive.com",
+    "https://play.sooplive.co.kr",
+  ]);
   const chatFrameRe = new RegExp(CHAT_FRAME_REGEX);
 
   const ALL_SITES_ORIGINS = Object.freeze(["http://*/*", "https://*/*"]);
@@ -154,28 +165,25 @@
   }
 
   function chatFramingRules(extensionId, tabIds = []) {
-    const remove = (...headers) => ({
-      type: "modifyHeaders",
-      responseHeaders: headers.map((header) => ({ header, operation: "remove" })),
-    });
     const scopes = [{ initiatorDomains: [...CHAT_HOST_DOMAINS, extensionId] }];
     if (tabIds.length) scopes.push({ tabIds: [...tabIds] });
     const rules = [];
     for (const scope of scopes) {
-      rules.push(
-        {
+      const remove = (regexFilter, ...headers) => {
+        rules.push({
           id: rules.length + 1,
           priority: 1,
-          action: remove("x-frame-options", "frame-options"),
-          condition: { regexFilter: CHAT_FRAME_REGEX, resourceTypes: ["sub_frame"], ...scope },
-        },
-        {
-          id: rules.length + 2,
-          priority: 1,
-          action: remove("content-security-policy"),
-          condition: { regexFilter: CHAT_CSP_REGEX, resourceTypes: ["sub_frame"], ...scope },
-        },
-      );
+          action: {
+            type: "modifyHeaders",
+            responseHeaders: headers.map((header) => ({ header, operation: "remove" })),
+          },
+          condition: { regexFilter, resourceTypes: ["sub_frame"], ...scope },
+        });
+      };
+      for (const pattern of CHAT_FRAME_PATTERNS) {
+        remove("^https://(" + pattern + ")", "x-frame-options", "frame-options");
+      }
+      remove(CHAT_CSP_REGEX, "content-security-policy");
     }
     return rules;
   }
@@ -203,9 +211,14 @@
     } catch {
       return null;
     }
+    if (url.searchParams.get("vtype") === "chat") return null;
     const id = siteIdFrom(site, url);
     if (!id) return null;
-    const out = site.chatPopoutUrl.replace(/\{(?:videoId|channelId|channel)\}/g, encodeURIComponent(id));
+    const broadNo = url.pathname.split("/")[2];
+    const out = site.chatPopoutUrl
+      .replace("{origin}", url.origin)
+      .replace("/{broadNo}", /^\d+$/.test(broadNo) ? `/${broadNo}` : "")
+      .replace(/\{(?:videoId|channelId|channel)\}/g, encodeURIComponent(id));
     return isAllowedChatUrl(out) ? out : null;
   }
 

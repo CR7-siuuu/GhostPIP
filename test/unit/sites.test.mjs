@@ -21,8 +21,12 @@ const SUPPORTED = {
   "https://tiktok.com/": "tiktok",
   "https://chzzk.naver.com/live/64a90ba95d1f9feb0a798a20bbf0f40c": "chzzk",
   "https://chzzk.naver.com/video/1234567": "chzzkVod",
+  "https://play.sooplive.com/streamer/299403167": "soop",
+  "https://play.sooplive.com/streamer": "soop",
   "https://play.sooplive.co.kr/streamer/123456789": "soop",
-  "https://vod.sooplive.co.kr/player/123456": "soop",
+  "https://play.sooplive.co.kr/streamer?from=live": "soop",
+  "https://vod.sooplive.com/player/123456": "soopVod",
+  "https://vod.sooplive.co.kr/player/123456": "soopVod",
   "https://www.twitch.tv/somechannel": "twitch",
   "https://www.twitch.tv/somechannel?sr=a": "twitch",
   "https://www.twitch.tv/videos/2283746123": "twitchVod",
@@ -51,6 +55,10 @@ const NOT_SUPPORTED = [
   "https://www.instagram.com/explore/",
   "https://www.instagram.com.example/reels/a",
   "https://eviltiktok.com/",
+  "https://play.sooplive.com/",
+  "https://play.sooplive.co.kr/?vtype=chat",
+  "https://play.sooplive.com.example/streamer/123",
+  "https://vod.sooplive.co.kr.example/player/123",
   "https://example.com/shorts/abc",
   "https://www.reddit.com/r/videos/",
   "https://x.com/someone/status/1",
@@ -72,6 +80,15 @@ test("short feeds use video selectors without chat popouts", () => {
     assert.equal(cfg.sites[id].chatPopoutUrl, null);
   }
   assert.match(cfg.sites.youtubeShorts.video, /ytd-reel-video-renderer\[is-active\] video/);
+});
+
+test("SOOP live and VOD share the video selector but only live offers chat", () => {
+  const { soop, soopVod } = cfg.sites;
+  assert.equal(soop.video, "video.af_video");
+  assert.equal(soopVod.video, soop.video);
+  assert.equal(soop.chatPopoutUrl, "{origin}/{channelId}/{broadNo}?vtype=chat");
+  assert.deepEqual(soop.idFrom, { pathIndex: 1 });
+  assert.equal(soopVod.chatPopoutUrl, null);
 });
 
 test("every entry anchors its pattern and declares chatPopoutUrl", () => {

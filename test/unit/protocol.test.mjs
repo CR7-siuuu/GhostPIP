@@ -166,6 +166,54 @@ test("chatUrlFor builds chat URLs from selectors.json, including /live/ and m.yo
   assert.equal(chatFor("https://www.twitch.tv/somechannel"), "https://www.twitch.tv/popout/somechannel/chat");
 });
 
+test("SOOP chat keeps the live origin and only includes a numeric broadcast number", () => {
+  for (const domain of ["sooplive.com", "sooplive.co.kr"]) {
+    const base = `https://play.${domain}/streamer`;
+    for (const suffix of ["", "/", "?from=live", "/123abc", "/not-a-number/123"]) {
+      assert.equal(chatFor(base + suffix), base + "?vtype=chat", base + suffix);
+    }
+    assert.equal(chatFor(base + "/299403167?from=live#x"), base + "/299403167?vtype=chat");
+    assert.equal(chatFor(base + "?vtype=chat"), null);
+    assert.equal(chatFor(base + "/299403167?from=live&vtype=chat"), null);
+    assert.equal(chatFor(`https://play.${domain}/`), null);
+    assert.equal(chatFor(`https://vod.${domain}/player/299403167`), null);
+    // Even a caller that already picked the live selector cannot inject another origin.
+    assert.equal(P.chatUrlFor(cfg.sites.soop, `https://play.${domain}.example/streamer/123`), null);
+  }
+});
+
+test("SOOP framing allows only the official chat URL and never strips its CSP", () => {
+  const frame = new RegExp(P.CHAT_FRAME_REGEX);
+  const csp = new RegExp(P.CHAT_CSP_REGEX);
+  const filters = P.chatFramingRules("id").map((rule) => new RegExp(rule.condition.regexFilter));
+  assert.ok(csp.test("https://chzzk.naver.com/live/abc/chat"));
+  for (const domain of ["sooplive.com", "sooplive.co.kr"]) {
+    const origin = `https://play.${domain}`;
+    for (const path of ["/streamer?vtype=chat", "/streamer/299403167?vtype=chat"]) {
+      const url = origin + path;
+      assert.match(url, frame);
+      assert.doesNotMatch(url, csp);
+      assert.equal(filters.filter((re) => re.test(url)).length, 1, url);
+      assert.equal(P.isAllowedChatUrl(url), true, url);
+    }
+    for (const bad of [
+      origin + "/?vtype=chat",
+      origin + "/streamer/123",
+      origin + "/streamer/123a?vtype=chat",
+      origin + "/streamer/123/456?vtype=chat",
+      origin + "/streamer?vtype=chat&other=1",
+      origin + "/streamer?vtype=chat#other",
+      origin + ".example/streamer?vtype=chat",
+      `https://vod.${domain}/streamer?vtype=chat`,
+      `http://play.${domain}/streamer?vtype=chat`,
+    ]) {
+      assert.doesNotMatch(bad, frame);
+      assert.ok(filters.every((re) => !re.test(bad)), bad);
+      assert.equal(P.isAllowedChatUrl(bad), false, bad);
+    }
+  }
+});
+
 test("chatUrlFor returns null where the page has no chat", () => {
   for (const href of [
     "https://www.twitch.tv/directory",
@@ -207,11 +255,29 @@ test("chat framing rules are scoped by initiator or tab and strip only framing h
     assert.deepEqual(plain(c.resourceTypes), ["sub_frame"]);
     for (const h of r.action.responseHeaders) {
       assert.ok(["x-frame-options", "frame-options", "content-security-policy"].includes(h.header), h.header);
-      if (h.header === "content-security-policy") assert.equal(c.regexFilter, P.CHAT_CSP_REGEX);
+      assert.equal(h.operation, "remove");
+      assert.equal(c.regexFilter === P.CHAT_CSP_REGEX, h.header === "content-security-policy");
     }
   }
-  assert.deepEqual(plain(rules[0].condition.initiatorDomains), ["youtube.com", "chzzk.naver.com", "twitch.tv", "abcdefghijklmnopabcdefghijklmnop"]);
-  assert.equal(P.chatFramingRules("id").length, 2);
+  assert.deepEqual(plain(rules[0].condition.initiatorDomains), [
+    "youtube.com", "chzzk.naver.com", "twitch.tv", "sooplive.com", "sooplive.co.kr", "abcdefghijklmnopabcdefghijklmnop",
+  ]);
+  assert.equal(P.chatFramingRules("id").length, 3);
+  for (const scope of ["initiatorDomains", "tabIds"]) {
+    const filters = rules.filter((r) => r.condition[scope] && r.condition.regexFilter !== P.CHAT_CSP_REGEX)
+      .map((r) => new RegExp(r.condition.regexFilter));
+    // Chrome rejects a single DNR filter for all four sites.
+    assert.equal(filters.length, 2);
+    for (const url of [
+      "https://www.youtube.com/live_chat?v=a",
+      "https://www.twitch.tv/popout/x/chat",
+      "https://chzzk.naver.com/live/abc/chat",
+      "https://play.sooplive.com/x/1?vtype=chat",
+      "https://play.sooplive.co.kr/x?vtype=chat",
+    ]) {
+      assert.equal(filters.filter((re) => re.test(url)).length, 1, url);
+    }
+  }
 });
 
 test("media target candidates prefer the mapped source, then the newest PiP", () => {
@@ -400,7 +466,7 @@ test("readVideoMediaState and seekTimeFromRatio handle VOD, live, live DVR, and 
   assert.equal(P.canSeekOnSite("twitch", "www.twitch.tv", "/channel"), false);
   assert.equal(P.canSeekOnSite("twitchVod", "www.twitch.tv", "/videos/123"), true);
   assert.equal(P.canSeekOnSite("soop", "play.sooplive.co.kr", "/x/1"), false);
-  assert.equal(P.canSeekOnSite("soop", "vod.sooplive.co.kr", "/player/1"), true);
+  assert.equal(P.canSeekOnSite("soopVod", "vod.sooplive.co.kr", "/player/1"), true);
   assert.equal(P.canSeekOnSite("youtube", "www.youtube.com", "/watch"), true);
 
   const restrictedLive = P.readVideoMediaState(

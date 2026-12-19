@@ -1,5 +1,7 @@
-// Runs only inside chat popout frames. GhostPiP embeds these pages in its own PiP/overlay, so the
-// marker lets chat-frame.css trim site chrome there without touching a popout the user opens directly.
+// Only mark embedded chats. SOOP uses the same path for broadcasts and chat popouts.
 if (window.top !== window) {
-  document.documentElement.setAttribute("data-ghostpip-embed", "");
+  const isSoop = location.hostname === "play.sooplive.com" || location.hostname === "play.sooplive.co.kr";
+  if (!isSoop || new URLSearchParams(location.search).get("vtype") === "chat") {
+    document.documentElement.setAttribute("data-ghostpip-embed", "");
+  }
 }
